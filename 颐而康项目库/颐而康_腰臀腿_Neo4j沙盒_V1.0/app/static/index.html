@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>腰臀腿智能辅助演示 · 颐而康</title>
-<!-- Cytoscape.js: 本地优先，CDN 备用 -->
+<title>颐而康 · 疼痛服务助手</title>
 <script>
 (function(){
   var s = document.createElement('script');
@@ -20,1675 +19,409 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f0f4f9;--surface:#fff;--primary:#2a9d8f;--primary-l:#e8f5f3;
-  --accent:#264653;--blue:#457b9d;--blue-l:#eaf3f8;
+  --bg:#f5f7fa;--surface:#fff;--primary:#2a9d8f;--primary-l:#e8f5f3;
+  --accent:#1a3a4a;--blue:#457b9d;--blue-l:#eaf3f8;
   --warn:#e76f51;--warn-l:#fef1ec;--ok:#2a9d8f;--ok-l:#e8f5f3;
   --gray:#8d99ae;--gray-l:#f0f4f8;--border:#dde4ed;--text:#1d3461;--text-sub:#5a6a7a;
   --purple:#7b5ea7;--purple-l:#f0ebf8;--orange:#e9773b;--orange-l:#fef3eb;
   --yellow:#d97706;--yellow-l:#fffbeb;--red:#dc2626;--red-l:#fef2f2;
   --green:#16a34a;--green-l:#f0fdf4;
-  --radius:10px;--shadow:0 2px 10px rgba(42,157,143,.09);
-  --topbar:48px;--stagebar:44px;font-size:14px;
+  --radius:10px;--shadow:0 2px 12px rgba(26,58,74,.08);font-size:15px;
 }
 body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
-  background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+  background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
 
-/* ── 顶部状态栏 ──────────────────────────────────────────────────────── */
+/* ── 顶部 ──────────────── */
 #topbar{
-  height:var(--topbar);background:var(--accent);color:#e0eaf0;
-  display:flex;align-items:center;padding:0 18px;gap:16px;flex-shrink:0;
-  font-size:13px;z-index:200;
+  height:52px;background:var(--accent);color:#c8d6e0;
+  display:flex;align-items:center;padding:0 20px;gap:20px;flex-shrink:0;font-size:14px;z-index:100;
 }
-#topbar .logo{font-size:18px;font-weight:800;color:#fff;letter-spacing:.02em;flex-shrink:0}
-#topbar .sep{opacity:.3}
-#topbar .info-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
-#topbar .info-item .dot{width:7px;height:7px;border-radius:50%;background:#aaa;transition:background .3s}
-#topbar .info-item .dot.ok{background:#4ade80}
-#topbar .info-item .dot.err{background:#f87171}
-#topbar .spacer{flex:1}
-#topbar .session-id{font-size:11px;opacity:.5;font-family:monospace}
+#topbar .logo{font-size:18px;font-weight:700;color:#fff;letter-spacing:.03em;}
+.mode-btns{display:flex;gap:4px;margin-left:auto;}
+.mode-btn{padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid transparent;
+  cursor:pointer;transition:all .2s;color:#c8d6e0;background:transparent;}
+.mode-btn:hover{color:#fff;border-color:rgba(255,255,255,.3);}
+.mode-btn.active{color:var(--accent);background:#fff;border-color:#fff;}
 
-/* ── 阶段导航条 ──────────────────────────────────────────────────────── */
-#stagebar{
-  height:var(--stagebar);background:var(--surface);border-bottom:1.5px solid var(--border);
-  display:flex;align-items:stretch;flex-shrink:0;z-index:100;overflow-x:auto;
-}
-.stage-item{
-  flex:1;min-width:90px;display:flex;align-items:center;justify-content:center;
-  gap:6px;font-size:12px;font-weight:600;color:var(--gray);
-  padding:0 10px;cursor:pointer;transition:all .2s;border-bottom:3px solid transparent;
-  white-space:nowrap;user-select:none;
-}
-.stage-item:hover{color:var(--primary);background:var(--primary-l)}
-.stage-item.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-l)}
-.stage-item.done{color:var(--ok)}
-.stage-item .stage-num{
-  width:20px;height:20px;border-radius:50%;background:var(--gray-l);
-  display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;
-  transition:all .2s;
-}
-.stage-item.active .stage-num,.stage-item.done .stage-num{background:var(--primary);color:#fff}
+/* ── 主布局 ─────────────── */
+#main-layout{flex:1;display:flex;overflow:hidden;}
+.page-mode{display:none;flex:1;width:100%;}
+.page-active{display:flex!important;}
 
-/* ── 主体三列布局 ────────────────────────────────────────────────────── */
-#main-layout{
-  flex:1;display:grid;
-  grid-template-columns:260px 1fr 320px;
-  gap:0;overflow:hidden;
-  height:calc(100vh - var(--topbar) - var(--stagebar));
-}
-@media(max-width:1200px){
-  #main-layout{grid-template-columns:220px 1fr 280px}
-}
+/* Customer 三列 */
+.col-left{width:300px;background:var(--surface);border-right:1.5px solid var(--border);padding:20px 18px 40px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;}
+.col-center{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+.col-right{width:340px;background:var(--surface);border-left:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
 
-/* ── 左侧输入区 ──────────────────────────────────────────────────────── */
-#col-left{
-  background:var(--surface);border-right:1.5px solid var(--border);
-  display:flex;flex-direction:column;overflow-y:auto;
-  padding:14px 14px 80px;gap:12px;
-}
-.section-title{
-  font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:6px;
-}
+/* Technician 布局 */
+.col-tech-left{width:340px;background:var(--surface);border-right:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+.col-tech-center{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;}
+.col-tech-right{width:320px;background:var(--surface);border-left:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
 
-textarea#input-text{
-  width:100%;min-height:90px;border:1.5px solid var(--border);border-radius:8px;
-  padding:10px 12px;font-size:13px;font-family:inherit;color:var(--text);
-  resize:vertical;outline:none;transition:border-color .2s;line-height:1.7;
-}
-textarea#input-text:focus{border-color:var(--primary)}
+/* Developer 三列 */
+#dev-grid{flex:1;display:grid;grid-template-columns:260px 1fr 320px;gap:0;overflow:hidden;}
+.col-dev-left{background:var(--surface);border-right:1.5px solid var(--border);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;}
+.col-dev-center{overflow:hidden;position:relative;}
+.col-dev-right{background:var(--surface);border-left:1.5px solid var(--border);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
 
-.btn-primary{
-  width:100%;background:var(--primary);color:#fff;border:none;
-  border-radius:8px;padding:11px;font-size:14px;font-weight:600;
-  cursor:pointer;transition:background .2s;
-}
-.btn-primary:hover{background:#228b7e}
-.btn-primary:disabled{background:var(--gray);cursor:not-allowed}
+/* 通用 */
+.section-title{font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.05em;margin-bottom:6px;}
+textarea{width:100%;min-height:90px;border:1.5px solid var(--border);border-radius:8px;
+  padding:10px 12px;font-size:14px;font-family:inherit;color:var(--text);resize:vertical;outline:none;}
+textarea:focus{border-color:var(--primary);}
+.btn{width:100%;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:#228b7e;}
+.btn-primary:disabled{background:var(--gray);cursor:not-allowed;}
+.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
+.btn-outline:hover{background:var(--blue-l);}
 
-.btn-secondary{
-  flex:1;background:#fff;color:var(--blue);border:1.5px solid var(--blue);
-  border-radius:7px;padding:8px;font-size:12px;font-weight:600;
-  cursor:pointer;transition:all .15s;text-align:center;
-}
-.btn-secondary:hover{background:var(--blue-l)}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;}
+.card-header{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.card-body{font-size:13px;line-height:1.8;color:var(--text-sub);}
+.tag-list{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{padding:4px 10px;border-radius:16px;font-size:12px;font-weight:500;
+  background:var(--primary-l);color:var(--primary);border:1px solid #b8e0db;}
+.tag.green{background:var(--green-l);color:var(--green);border-color:#a7d7b5;}
+.tag.red{background:var(--red-l);color:var(--red);border-color:#ef9a9a;}
+.tag.orange{background:var(--orange-l);color:var(--orange);border-color:#ffcc80;}
+.tag.blue{background:var(--blue-l);color:var(--blue);border-color:#c0d8eb;}
 
-.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.fact-item{
-  display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub);
-  padding:5px 7px;border-radius:6px;border:1.5px solid var(--border);
-  cursor:pointer;transition:all .15s;user-select:none;
-}
-.fact-item:hover{background:var(--primary-l);border-color:var(--primary)}
-.fact-item input{accent-color:var(--primary)}
-.fact-item.checked{background:var(--primary-l);border-color:var(--primary);color:var(--primary);font-weight:600}
+.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.fact-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub);
+  padding:5px 7px;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;}
+.fact-item.checked{background:var(--primary-l);border-color:var(--primary);color:var(--primary);}
 
-.role-selector{display:flex;gap:6px}
-.role-btn{
-  flex:1;padding:7px;border-radius:7px;border:1.5px solid var(--border);
-  background:var(--gray-l);color:var(--text-sub);font-size:12px;font-weight:500;
-  cursor:pointer;text-align:center;transition:all .15s;
-}
-.role-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.preset-btn{width:100%;text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;
+  background:#fff;cursor:pointer;font-size:12px;color:var(--text-sub);transition:all .15s;margin-bottom:4px;}
+.preset-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-l);}
 
-.preset-list{display:flex;flex-direction:column;gap:4px}
-.preset-btn{
-  width:100%;text-align:left;padding:7px 10px;border-radius:7px;
-  border:1.5px solid var(--border);background:var(--gray-l);
-  font-size:12px;color:var(--text-sub);cursor:pointer;transition:all .15s;line-height:1.4;
-}
-.preset-btn:hover{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
-.preset-btn .cn{font-weight:700;color:var(--primary);margin-right:4px}
+.main-img-box{width:100%;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  background:var(--gray-l);min-height:200px;display:flex;align-items:center;justify-content:center;position:relative;}
+.main-img-box img{width:100%;max-height:420px;object-fit:contain;display:block;}
+.img-status{position:absolute;top:8px;right:8px;font-size:11px;padding:3px 8px;border-radius:10px;
+  background:rgba(0,0,0,.6);color:#fff;}
 
-/* 百科追问 */
-#knowledge-section textarea{
-  width:100%;min-height:60px;border:1.5px solid var(--border);border-radius:7px;
-  padding:8px 10px;font-size:12px;font-family:inherit;resize:vertical;
-  outline:none;transition:border-color .2s;
-}
-#knowledge-section textarea:focus{border-color:var(--blue)}
-#knowledge-result{
-  display:none;margin-top:8px;border-radius:8px;
-  border-left:3px solid var(--primary);
-  padding:9px 11px;background:var(--primary-l);font-size:12px;
-}
+.status-msg{font-size:14px;font-weight:600;padding:12px 16px;border-radius:var(--radius);text-align:center;}
+.status-blocked{background:var(--red-l);color:var(--red);}
+.status-limited{background:var(--warn-l);color:var(--warn);}
+.status-pending{background:var(--yellow-l);color:var(--yellow);}
+.status-allowed{background:var(--green-l);color:var(--green);}
 
-/* ── 中间图谱区 ──────────────────────────────────────────────────────── */
-#col-mid{
-  display:flex;flex-direction:column;background:var(--bg);overflow:hidden;
-  position:relative;
-}
-#graph-toolbar{
-  height:42px;background:var(--surface);border-bottom:1.5px solid var(--border);
-  display:flex;align-items:center;padding:0 14px;gap:8px;flex-shrink:0;z-index:10;
-}
-.graph-btn{
-  display:flex;align-items:center;gap:4px;padding:5px 10px;
-  border-radius:6px;border:1.5px solid var(--border);
-  background:var(--gray-l);color:var(--text-sub);font-size:12px;
-  cursor:pointer;transition:all .15s;white-space:nowrap;
-}
-.graph-btn:hover{background:var(--primary-l);border-color:var(--primary);color:var(--primary)}
-.graph-btn.active{background:var(--primary-l);border-color:var(--primary);color:var(--primary)}
-#graph-status{margin-left:auto;font-size:11px;color:var(--gray)}
-#cy-container{flex:1;position:relative;background:var(--bg)}
-#cy{width:100%;height:100%}
-#graph-empty{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;color:var(--gray);gap:10px;
-}
-#graph-empty .empty-icon{font-size:48px;opacity:.3}
-#graph-loading{
-  display:none;position:absolute;inset:0;
-  background:rgba(240,244,249,.8);backdrop-filter:blur(2px);
-  flex-direction:column;align-items:center;justify-content:center;gap:12px;
-}
-#graph-loading.show{display:flex}
-.loader{
-  width:40px;height:40px;border:4px solid var(--primary-l);
-  border-top-color:var(--primary);border-radius:50%;
-  animation:spin .8s linear infinite;
-}
+.op-card{border:2px solid var(--primary);border-radius:var(--radius);padding:16px;}
+.op-card h3{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--primary-l);}
+.op-item{padding:6px 0;font-size:13px;display:flex;gap:8px;align-items:flex-start;}
+.op-item .n{color:var(--primary);font-weight:700;}
+.stop-cond{background:var(--red-l);border:1.5px solid var(--red);border-radius:var(--radius);padding:12px 16px;font-size:13px;color:var(--red);margin-top:8px;}
+
+#cy-container{width:100%;height:100%;position:relative;}
+#cy{width:100%;height:100%;}
+
+.loader{width:30px;height:30px;border:3px solid var(--gray-l);border-top-color:var(--primary);
+  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;}
 @keyframes spin{to{transform:rotate(360deg)}}
-.loading-text{font-size:13px;color:var(--primary);font-weight:500;
-  animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.loading-ov{display:none;position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.loading-ov.show{display:flex;}
 
-/* ── 节点详情侧边浮层 ────────────────────────────────────────────────── */
-#node-detail-panel{
-  position:absolute;top:54px;right:8px;width:240px;
-  background:var(--surface);border-radius:var(--radius);
-  border:1.5px solid var(--border);box-shadow:var(--shadow);
-  z-index:50;display:none;flex-direction:column;overflow:hidden;
-  max-height:calc(100% - 70px);
-}
-#node-detail-panel.show{display:flex}
-#node-detail-header{
-  padding:10px 14px;background:var(--primary);color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;
-}
-#node-detail-header .close-btn{
-  margin-left:auto;cursor:pointer;opacity:.7;font-size:16px;
-}
-#node-detail-header .close-btn:hover{opacity:1}
-#node-detail-body{padding:12px 14px;overflow-y:auto;font-size:12px;line-height:1.7}
-.detail-row{margin-bottom:8px}
-.detail-label{font-size:11px;color:var(--gray);font-weight:700;margin-bottom:2px}
-.detail-value{color:var(--text)}
-.detail-badge{
-  display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;margin-top:2px;
-}
-.badge-ready{background:#dcfce7;color:#15803d}
-.badge-need{background:#fff8e7;color:#b45309}
-.badge-candidate{background:var(--blue-l);color:var(--blue)}
-.badge-supported{background:var(--ok-l);color:var(--ok)}
-.badge-active{background:var(--green-l);color:var(--green)}
-.badge-inactive{background:var(--gray-l);color:var(--gray)}
+#dev-tabbar{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1.5px solid var(--border);padding-bottom:8px;margin-bottom:8px;}
+.dtab{padding:5px 10px;border-radius:5px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:11px;color:var(--text-sub);}
+.dtab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
 
-/* ── 右侧结果 Tab 区 ─────────────────────────────────────────────────── */
-#col-right{
-  background:var(--surface);border-left:1.5px solid var(--border);
-  display:flex;flex-direction:column;overflow:hidden;
-}
-#tab-bar{
-  display:flex;border-bottom:1.5px solid var(--border);flex-shrink:0;
-  overflow-x:auto;background:var(--gray-l);
-}
-.tab-btn{
-  flex:1;min-width:70px;padding:10px 8px;font-size:11px;font-weight:700;
-  color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;
-  transition:all .15s;white-space:nowrap;text-align:center;
-  background:transparent;border-top:none;border-left:none;border-right:none;
-}
-.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--surface)}
-#tab-content{flex:1;overflow-y:auto;padding:14px}
-.tab-panel{display:none}
-.tab-panel.active{display:block}
-
-/* 结果卡通用 */
-.result-card{
-  background:var(--surface);border:1.5px solid var(--border);
-  border-radius:var(--radius);margin-bottom:10px;overflow:hidden;
-}
-.result-card-header{
-  padding:8px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;
-  background:var(--gray-l);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:6px;
-}
-.result-card-body{padding:10px 12px}
-.tag-list{display:flex;flex-wrap:wrap;gap:5px}
-.tag{
-  padding:3px 9px;border-radius:16px;font-size:11px;font-weight:500;
-  background:var(--primary-l);color:var(--primary);border:1px solid #b8e0db;
-}
-.tag.blue{background:var(--blue-l);color:var(--blue);border-color:#c0d8eb}
-.tag.gray{background:var(--gray-l);color:var(--gray);border-color:var(--border)}
-.tag.warn{background:var(--warn-l);color:var(--warn);border-color:#f5cdbd}
-.tag.need-review{background:#fff8e7;color:#b45309;border-color:#fcd34d}
-.tag.purple{background:var(--purple-l);color:var(--purple);border-color:#d8c8f0}
-.tag.green{background:#e8f5e9;color:#2e7d32;border-color:#a5d6a7}
-.tag.red{background:#ffebee;color:#c62828;border-color:#ef9a9a}
-.tag.orange{background:#fff3e0;color:#e65100;border-color:#ffcc80}
-
-.route-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;margin:3px;
-}
-.route-store{background:var(--ok-l);color:var(--ok);border:1.5px solid #b9e4de}
-.route-medical{background:var(--warn-l);color:var(--warn);border:1.5px solid #f5cdbd}
-
-.data-gap-notice{
-  padding:10px 12px;background:var(--yellow-l);border-radius:7px;
-  border-left:3px solid var(--yellow);font-size:12px;color:#92400e;line-height:1.6;
-}
-.safety-msg{
-  padding:9px 12px;background:var(--blue-l);border-radius:7px;
-  font-size:12px;color:var(--blue);line-height:1.6;border-left:3px solid var(--blue);
-}
-.warning-item{
-  padding:7px 10px;background:var(--warn-l);border-radius:6px;
-  font-size:12px;color:var(--warn);border-left:3px solid var(--warn);margin-bottom:5px;
-}
-
-/* 禁忌折叠 */
-.contra-toggle{
-  display:flex;align-items:center;gap:6px;
-  font-size:12px;color:var(--red);font-weight:600;cursor:pointer;padding:6px 0;
-}
-.contra-toggle .toggle-icon{font-size:10px;transition:transform .2s}
-.contra-toggle.open .toggle-icon{transform:rotate(90deg)}
-.contra-list{display:none;padding:6px 0 2px 0}
-.contra-list.open{display:block}
-.contra-item{
-  padding:5px 9px;background:var(--red-l);border-radius:5px;
-  font-size:11px;color:var(--red);margin-bottom:4px;border-left:2px solid #fca5a5;
-}
-
-/* review 标签 */
-.review-label{
-  display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;margin-left:5px;
-}
-.review-ready{background:#dcfce7;color:#15803d}
-.review-need{background:#fff8e7;color:#b45309}
-
-/* 结构条目 */
-.structure-item{
-  padding:5px 9px;margin-bottom:5px;border-radius:6px;font-size:12px;
-  border:1px solid var(--border);display:flex;align-items:center;gap:6px;
-}
-.structure-item.need-rev{background:#fff8e7;border-color:#fcd34d}
-.structure-item.ready{background:var(--gray-l)}
-
-/* 空状态 */
-.empty-state{
-  text-align:center;padding:30px 20px;color:var(--gray);font-size:12px;
-}
-.empty-icon{font-size:36px;margin-bottom:8px;opacity:.4}
-
-/* 历史时间线 */
-#timeline-empty{text-align:center;padding:40px 20px;color:var(--gray);font-size:12px}
-#timeline-empty .tl-icon{font-size:40px;margin-bottom:10px;opacity:.3}
-
-/* 错误状态 */
-.error-block{
-  padding:14px;background:var(--red-l);border-radius:8px;
-  border:1.5px solid #fca5a5;font-size:12px;color:var(--red);
-}
-
-/* 触发点主图网格 */
-.image-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.image-grid.single{grid-template-columns:1fr}
-.image-card{
-  background:var(--bg);border-radius:8px;overflow:hidden;border:1.5px solid var(--border);
-  transition:all .2s;cursor:pointer;
-}
-.image-card:hover{border-color:var(--primary);box-shadow:0 3px 12px rgba(42,157,143,.15)}
-.image-card img{
-  width:100%;aspect-ratio:3/4;object-fit:contain;
-  background:#fafbfc;display:block;
-}
-.image-card .img-caption{
-  padding:5px 8px;font-size:10px;color:var(--text-sub);
-  text-align:center;line-height:1.3;max-height:30px;overflow:hidden;
-}
-.image-card .img-badge{
-  position:absolute;top:4px;right:4px;padding:2px 6px;background:var(--primary);
-  color:#fff;font-size:9px;border-radius:4px;opacity:.9;
-}
-.image-card-wrap{position:relative}
-
-/* 图片灯箱 */
-.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:1000;
-  align-items:center;justify-content:center;cursor:pointer;}
-.lightbox.show{display:flex}
-.lightbox img{max-width:85vw;max-height:85vh;object-fit:contain;border-radius:8px}
-.lightbox .lb-close{position:absolute;top:20px;right:28px;color:#fff;font-size:32px;cursor:pointer;opacity:.7}
-.lightbox .lb-close:hover{opacity:1}
-
-/* 滚动条 */
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-
-/* 浮动加载 */
-#global-loading{
-  display:none;position:fixed;bottom:16px;right:16px;
-  background:var(--accent);color:#fff;
-  padding:10px 16px;border-radius:8px;font-size:13px;z-index:500;
-  align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.2);
-}
-#global-loading.show{display:flex}
-#global-loading .mini-loader{
-  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
-  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;
-}
-
-/* 知识百科浮层（在图谱旁边） */
-#knowledge-overlay{
-  position:absolute;left:8px;top:54px;width:260px;
-  background:var(--surface);border:1.5px solid var(--border);
-  border-radius:var(--radius);box-shadow:var(--shadow);
-  z-index:40;display:none;flex-direction:column;overflow:hidden;
-  max-height:calc(100% - 70px);
-}
-#knowledge-overlay.show{display:flex}
-#ko-header{
-  padding:9px 12px;background:var(--blue);color:#fff;
-  font-size:12px;font-weight:700;display:flex;align-items:center;
-}
-#ko-header .ko-close{margin-left:auto;cursor:pointer;opacity:.7;font-size:15px}
-#ko-body{padding:10px 12px;overflow-y:auto;font-size:12px;line-height:1.6}
+.placeholder{text-align:center;padding:30px;color:var(--gray);}
+.placeholder .ph-icon{font-size:48px;margin-bottom:8px;}
 </style>
 </head>
 <body>
 
-<!-- ── 顶部状态栏 ─────────────────────────────────────────────────────── -->
 <div id="topbar">
-  <div class="logo">腰臀腿</div>
-  <span class="sep">|</span>
-  <div class="info-item"><span>颐而康智能辅助演示</span></div>
-  <span class="sep">|</span>
-  <div class="info-item">
-    <div class="dot" id="neo4j-dot"></div>
-    <span id="neo4j-text">连接中…</span>
-  </div>
-  <span class="sep">|</span>
-  <div class="info-item" id="graph-info">图谱加载中…</div>
-  <span class="sep">|</span>
-  <div class="info-item" id="planner-info">Planner: deterministic</div>
-  <div class="spacer"></div>
-  <div class="session-id" id="session-display">Session: —</div>
-</div>
-
-<!-- ── 阶段导航条 ─────────────────────────────────────────────────────── -->
-<div id="stagebar">
-  <div class="stage-item" data-stage="1" onclick="setStageFilter(1)">
-    <span class="stage-num">1</span>理解输入
-  </div>
-  <div class="stage-item" data-stage="2" onclick="setStageFilter(2)">
-    <span class="stage-num">2</span>实体归一
-  </div>
-  <div class="stage-item" data-stage="3" onclick="setStageFilter(3)">
-    <span class="stage-num">3</span>图谱召回
-  </div>
-  <div class="stage-item" data-stage="4" onclick="setStageFilter(4)">
-    <span class="stage-num">4</span>候选结构
-  </div>
-  <div class="stage-item" data-stage="5" onclick="setStageFilter(5)">
-    <span class="stage-num">5</span>安全判断
-  </div>
-  <div class="stage-item" data-stage="6" onclick="setStageFilter(6)">
-    <span class="stage-num">6</span>路由决策
+  <span class="logo">颐而康 · 疼痛服务助手</span>
+  <span id="dev-info" style="display:none;gap:10px;align-items:center;font-size:11px;opacity:.6"></span>
+  <div class="mode-btns">
+    <button class="mode-btn active" onclick="switchMode('cust')" id="btn-cust">顾客视角</button>
+    <button class="mode-btn" onclick="switchMode('tech')" id="btn-tech">技师视角</button>
+    <button class="mode-btn" onclick="switchMode('dev')" id="btn-dev">研发图谱</button>
   </div>
 </div>
 
-<!-- ── 主体三列 ────────────────────────────────────────────────────────── -->
+<div class="loading-ov" id="global-loading"><div class="loader"></div><div style="color:var(--gray)" id="loading-msg">正在分析...</div></div>
+
 <div id="main-layout">
 
-  <!-- ── 左侧：输入控制 ──────────────────────────────────────────────── -->
-  <div id="col-left">
-    <div>
-      <div class="section-title">输入描述</div>
-      <textarea id="input-text" rows="4" placeholder="请输入顾客或技师描述，例如：坐久了腰酸，屁股也紧…"></textarea>
-      <button class="btn-primary" id="btn-analyze" onclick="analyze()" style="margin-top:8px">开始分析</button>
+<!-- ═══════ Customer ═══════ -->
+<div id="page-cust" class="page-mode page-active">
+  <div class="col-left">
+    <div class="section-title">描述不适</div>
+    <textarea id="main-input" rows="3" placeholder="用简单话描述：比如坐久了腰酸，走路时腿上麻…"></textarea>
+    <button class="btn btn-primary" id="main-btn" onclick="doAnalyze()">开始分析</button>
+
+    <div class="section-title" style="margin-top:8px">补充确认（可选）</div>
+    <div class="facts-grid">
+      <div class="fact-item" data-key="progressive_weakness" onclick="toggleFact(this)">进行性无力</div>
+      <div class="fact-item" data-key="gait_instability" onclick="toggleFact(this)">步态不稳</div>
+      <div class="fact-item" data-key="bowel_bladder_abnormality" onclick="toggleFact(this)">大小便异常</div>
+      <div class="fact-item" data-key="fever" onclick="toggleFact(this)">发热</div>
+      <div class="fact-item" data-key="major_trauma" onclick="toggleFact(this)">明显外伤</div>
+      <div class="fact-item" data-key="night_pain" onclick="toggleFact(this)">夜间痛醒</div>
     </div>
 
-    <div>
-      <div class="section-title">角色</div>
-      <div class="role-selector">
-        <button class="role-btn active" id="role-customer" onclick="setRole('customer')">顾客视角</button>
-        <button class="role-btn" id="role-technician" onclick="setRole('technician')">技师视角</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="section-title">安全信息确认</div>
-      <div class="facts-grid" id="facts-grid">
-        <label class="fact-item" data-key="progressive_weakness">
-          <input type="checkbox" value="progressive_weakness">进行性无力
-        </label>
-        <label class="fact-item" data-key="gait_instability">
-          <input type="checkbox" value="gait_instability">步态不稳
-        </label>
-        <label class="fact-item" data-key="bowel_bladder_abnormality">
-          <input type="checkbox" value="bowel_bladder_abnormality">大小便异常
-        </label>
-        <label class="fact-item" data-key="fever">
-          <input type="checkbox" value="fever">发热
-        </label>
-        <label class="fact-item" data-key="major_trauma">
-          <input type="checkbox" value="major_trauma">明显外伤
-        </label>
-        <label class="fact-item" data-key="night_pain">
-          <input type="checkbox" value="night_pain">夜间痛醒
-        </label>
-      </div>
-    </div>
-
-    <div>
-      <div class="section-title">预设案例</div>
-      <div class="preset-list">
-        <button class="preset-btn" onclick="loadCase(0)"><span class="cn">案例1</span>腰酸腿痛，想做个按摩舒适一下</button>
-        <button class="preset-btn" onclick="loadCase(1)"><span class="cn">案例2</span>腰痛伴腿麻，没有无力</button>
-        <button class="preset-btn" onclick="loadCase(2)"><span class="cn">案例3</span>腿越来越麻，没劲，走路不稳</button>
-        <button class="preset-btn" onclick="loadCase(3)"><span class="cn">案例4</span>腰痛，最近大小便控制不住</button>
-        <button class="preset-btn" onclick="loadCase(4)"><span class="cn">案例5</span>摔倒以后腰部剧痛</button>
-        <button class="preset-btn" onclick="loadCase(5)"><span class="cn">案例6</span>夜间痛醒，还有发热</button>
-        <button class="preset-btn" onclick="loadCase(6)"><span class="cn">案例7</span>连续做了几次没有改善，今天反而更痛</button>
-      </div>
-    </div>
-
-    <div id="knowledge-section">
-      <div class="section-title">技师百科追问</div>
-      <textarea id="knowledge-q" rows="2" placeholder="如：坐骨神经在哪里？为什么要问大小便？"></textarea>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="btn-secondary" onclick="knowledgeAsk()">查询百科</button>
-        <button class="btn-secondary" id="btn-resume" onclick="resumeAssist()" style="display:none;background:var(--primary-l);color:var(--primary)">↩ 恢复评估</button>
-      </div>
-      <div id="knowledge-result"></div>
+    <div class="section-title" style="margin-top:8px">常见案例</div>
+    <button class="preset-btn" onclick="loadCase('腰痛伴腿麻，没有无力')">腰痛伴腿麻，没有无力</button>
+    <button class="preset-btn" onclick="loadCase('腰痛，大小便正常，没有会阴麻木')">大小便正常排除红旗</button>
+    <button class="preset-btn" onclick="loadCase('腰痛，小便不太好')">小便不好需确认</button>
+    <button class="preset-btn" onclick="loadCase('腰痛伴新发尿潴留')">新发尿潴留 高危</button>
+    <button class="preset-btn" onclick="loadCase('长期腿麻，走路正常，没有加重')">长期腿麻稳定</button>
+    <button class="preset-btn" onclick="loadCase('既往肿瘤史，当前轻微腰酸且稳定')">肿瘤史稳定</button>
+    <button class="preset-btn" onclick="loadCase('肿瘤史，近期背痛加重并出现下肢无力')">肿瘤史加重</button>
+  </div>
+  <div class="col-center">
+    <div id="cust-empty" class="placeholder"><div class="ph-icon">👤</div>输入不适描述后，系统将为您分析当前情况</div>
+    <div id="cust-main" style="display:none">
+      <div class="card"><div class="card-header" style="color:var(--green)">✓ 已明确</div><div class="tag-list" id="cust-yes"></div></div>
+      <div class="card"><div class="card-header" style="color:var(--red)">✗ 已经排除</div><div class="tag-list" id="cust-no"></div></div>
     </div>
   </div>
-
-  <!-- ── 中间：决策路径图 ──────────────────────────────────────────────── -->
-  <div id="col-mid">
-    <!-- 图谱工具栏 -->
-    <div id="graph-toolbar">
-      <button class="graph-btn" onclick="cy && cy.fit()" title="自动居中">⊡ 居中</button>
-      <button class="graph-btn" onclick="cy && cy.zoom(cy.zoom()*1.25)" title="放大">＋</button>
-      <button class="graph-btn" onclick="cy && cy.zoom(cy.zoom()*.8)" title="缩小">－</button>
-      <button class="graph-btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="全屏">⛶</button>
-      <button class="graph-btn" id="btn-all-path" onclick="showAllPaths()" title="显示全部">全部</button>
-      <button class="graph-btn" id="btn-active-only" onclick="showActivePaths()" title="仅激活路径">激活路径</button>
-      <button class="graph-btn" id="btn-hide-sources" onclick="toggleSources()" title="来源节点">来源节点</button>
-      <span id="graph-status"></span>
-    </div>
-
-    <!-- Cytoscape 画布 -->
-    <div id="cy-container">
-      <div id="cy"></div>
-      <div id="graph-empty">
-        <div class="empty-icon">🔍</div>
-        <div>选择案例或输入描述后<br>点击「开始分析」<br>决策路径图将在这里显示</div>
+  <div class="col-right">
+    <div id="cust-right-empty" class="placeholder"><div class="ph-icon">💡</div>分析完成后，这里会出现后续建议</div>
+    <div id="cust-next" style="display:none">
+      <div class="card"><div class="card-header" style="color:var(--blue)">🔍 还需要确认</div>
+        <div id="cust-q" style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px;"></div>
+        <div id="cust-q-extra" style="font-size:12px;color:var(--text-sub)"></div>
       </div>
-      <div id="graph-loading">
-        <div class="loader"></div>
-        <div class="loading-text" id="loading-text">正在查询知识图谱…</div>
+      <div id="cust-safety" class="status-msg status-allowed">正在分析...</div>
+      <div class="main-img-box" id="cust-img" style="display:none">
+        <div class="placeholder"><div class="ph-icon">🦴</div>腰臀腿区域示意</div>
       </div>
-
-      <!-- 百科知识叠加层（覆盖在图谱左上） -->
-      <div id="knowledge-overlay">
-        <div id="ko-header">
-          📚 百科查询结果
-          <span class="ko-close" onclick="closeKnowledgeOverlay()">✕</span>
-        </div>
-        <div id="ko-body"></div>
-      </div>
-
-      <!-- 节点详情面板（右上浮层） -->
-      <div id="node-detail-panel">
-        <div id="node-detail-header">
-          <span id="node-detail-type-icon">●</span>
-          <span id="node-detail-title">节点详情</span>
-          <span class="close-btn" onclick="closeNodeDetail()">✕</span>
-        </div>
-        <div id="node-detail-body"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 右侧：结果 Tab ────────────────────────────────────────────────── -->
-  <div id="col-right">
-    <div id="tab-bar">
-      <button class="tab-btn active" onclick="switchTab('customer')">顾客沟通</button>
-      <button class="tab-btn" onclick="switchTab('technician')">技师参考</button>
-      <button class="tab-btn" onclick="switchTab('safety')">安全路由</button>
-      <button class="tab-btn" onclick="switchTab('evidence')">来源证据</button>
-      <button class="tab-btn" onclick="switchTab('history')">历史时间线</button>
-      <button class="tab-btn" onclick="switchTab('audit')" style="border-left:2px solid var(--gray)">审计</button>
-    </div>
-    <div id="tab-content">
-
-      <!-- 顾客沟通 -->
-      <div id="tab-customer" class="tab-panel active">
-        <div class="empty-state" id="customer-empty">
-          <div class="empty-icon">👤</div>分析后显示顾客沟通建议
-        </div>
-        <div id="customer-content" style="display:none"></div>
-      </div>
-
-      <!-- 技师参考 -->
-      <div id="tab-technician" class="tab-panel">
-        <div class="empty-state" id="tech-empty">
-          <div class="empty-icon">🩺</div>分析后显示技师判断参考
-        </div>
-        <div id="tech-content" style="display:none"></div>
-      </div>
-
-      <!-- 安全路由 -->
-      <div id="tab-safety" class="tab-panel">
-        <div class="empty-state" id="safety-empty">
-          <div class="empty-icon">🛡</div>分析后显示安全规则与分流路由
-        </div>
-        <div id="safety-content" style="display:none"></div>
-      </div>
-
-      <!-- 来源证据 -->
-      <div id="tab-evidence" class="tab-panel">
-        <div class="empty-state" id="evidence-empty">
-          <div class="empty-icon">📎</div>分析后显示图谱来源证据
-        </div>
-        <div id="evidence-content" style="display:none"></div>
-      </div>
-
-      <!-- 历史时间线 -->
-      <div id="tab-history" class="tab-panel">
-        <div id="timeline-empty">
-          <div class="tl-icon">📅</div>
-          尚未建立连续服务记录<br>
-          <small style="font-size:11px;color:var(--gray);margin-top:6px;display:block">
-            历史时间线将记录多次就诊的疼痛轨迹、新症状和路由变化
-          </small>
-        </div>
-        <div id="timeline-content" style="display:none"></div>
-      </div>
-
-      <!-- 审计面板 -->
-      <div id="tab-audit" class="tab-panel">
-        <div class="empty-state" id="audit-empty">
-          <div class="empty-icon">📊</div>分析后显示结构化审计依据
-        </div>
-        <div id="audit-content" style="display:none"></div>
-      </div>
-
     </div>
   </div>
 </div>
 
-<!-- 全局加载 -->
-<div id="global-loading">
-  <div class="mini-loader"></div>
-  <span id="global-loading-text">分析中…</span>
+<!-- ═══════ Technician ═══════ -->
+<div id="page-tech" class="page-mode">
+  <div class="col-tech-left">
+    <div class="section-title">顾客摘要</div>
+    <div id="tech-sum" style="font-size:13px;color:var(--text-sub);line-height:1.8;margin-bottom:10px;">等待分析...</div>
+    <div class="section-title">已确认</div><div class="tag-list" id="tech-yes" style="margin-bottom:8px;"></div>
+    <div class="section-title">已排除</div><div class="tag-list" id="tech-no" style="margin-bottom:8px;"></div>
+    <div class="section-title">仍需确认</div><div id="tech-need" style="font-size:12px;color:var(--text-sub);margin-bottom:8px;"></div>
+    <div class="section-title">症状变化</div><div style="font-size:12px;color:var(--gray)">—</div>
+  </div>
+  <div class="col-tech-center">
+    <div class="main-img-box" id="tech-img"><div class="placeholder"><div class="ph-icon">🩻</div>操作主图将在此显示</div></div>
+    <div style="text-align:center;font-size:11px;color:var(--gray)" id="tech-img-label"></div>
+    <div class="card" style="margin-top:8px"><div class="card-header" style="color:var(--orange)">🔗 可能相关结构</div><div id="tech-struct" style="font-size:12px;color:var(--text-sub)"></div></div>
+  </div>
+  <div class="col-tech-right">
+    <div id="tech-status" class="status-msg status-allowed">等待分析...</div>
+    <div id="tech-op" class="op-card" style="display:none"><h3>本次操作重点</h3><div id="tech-focus"></div></div>
+    <div id="tech-stop" class="stop-cond" style="display:none"></div>
+    <button class="btn btn-outline" style="margin-top:8px;font-size:12px" onclick="switchMode('dev');handleDevAnalyze()">📊 查看图谱依据</button>
+  </div>
 </div>
 
-<!-- 图片灯箱 -->
-<div id="lightbox" class="lightbox" onclick="closeLightbox()">
-  <span class="lb-close">&times;</span>
-  <img id="lightbox-img" src="" alt="">
+<!-- ═══════ Developer ═══════ -->
+<div id="page-dev" class="page-mode">
+  <div id="dev-grid">
+    <div class="col-dev-left">
+      <div class="section-title">输入</div>
+      <textarea id="dev-in" rows="3" placeholder="输入描述..."></textarea>
+      <button class="btn btn-primary" style="padding:8px;font-size:12px" onclick="doAnalyze()">分析</button>
+      <div class="section-title" style="margin-top:8px">角色</div>
+      <div style="display:flex;gap:4px">
+        <button class="btn-outline" style="flex:1;padding:6px;font-size:11px" id="dev-role-c" onclick="setDevRole('customer')">顾客</button>
+        <button class="btn-outline active" style="flex:1;padding:6px;font-size:11px" id="dev-role-t" onclick="setDevRole('technician')">技师</button>
+      </div>
+      <div class="section-title" style="margin-top:8px">确认</div>
+      <div class="facts-grid" id="dev-facts-g"></div>
+      <div class="section-title" style="margin-top:8px">案例</div>
+      <button class="preset-btn" onclick="loadDevCase('腰痛伴腿麻，没有无力')">腿麻无力</button>
+      <div class="section-title" style="margin-top:8px">百科</div>
+      <textarea id="dev-kb" rows="2" style="min-height:50px;font-size:11px" placeholder="如：坐骨神经在哪里？"></textarea>
+      <button class="btn-outline" style="padding:6px;font-size:11px;margin-top:4px" onclick="knowledgeAsk()">查询</button>
+    </div>
+    <div class="col-dev-center">
+      <div id="cy-container"><div id="cy"></div>
+        <div id="graph-empty" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray)">
+          <div style="font-size:48px;margin-bottom:10px">🔍</div><div>分析后显示决策路径图</div>
+        </div>
+        <div id="graph-loading" style="display:none;position:absolute;inset:0;background:rgba(255,255,255,.8);flex-direction:column;align-items:center;justify-content:center"><div class="loader"></div><div style="margin-top:8px;color:var(--gray)">查询中...</div></div>
+      </div>
+    </div>
+    <div class="col-dev-right">
+      <div id="dev-tabbar">
+        <button class="dtab active" onclick="devTab('cust')">顾客</button><button class="dtab" onclick="devTab('tech')">技师</button><button class="dtab" onclick="devTab('safety')">路由</button><button class="dtab" onclick="devTab('audit')">审计</button>
+      </div>
+      <div id="dt-cust"><div style="color:var(--gray);padding:10px">分析后显示</div></div>
+      <div id="dt-tech" style="display:none"><div style="color:var(--gray);padding:10px">分析后显示</div></div>
+      <div id="dt-safety" style="display:none"><div style="color:var(--gray);padding:10px">分析后显示</div></div>
+      <div id="dt-audit" style="display:none"><div style="color:var(--gray);padding:10px">分析后显示</div></div>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════════
-// 全局状态
-// ═══════════════════════════════════════════════════════════════════
-let cy = null;
-let currentData = null;
-let currentRole = 'customer';
-let currentResumeToken = '';
-let currentSessionId = '';
-let currentStageFilter = 0;  // 0 = 全部
-let showSources = true;
-let loadingTimer = null;
+let curData=null,curSid='',devRole='technician',curRole='technician',cy=null,loadingT=null;
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-const LOADING_MSGS = [
-  '正在查询知识图谱…','同义词归一中…','匹配解剖结构…',
-  '安全规则校验中…','构建决策路径…',
-];
-
-const CASES = [
-  {text:'腰酸腿痛，想做个按摩舒适一下',facts:{}},
-  {text:'腰痛伴腿麻，没有无力',facts:{}},
-  {text:'腿越来越麻，没劲，走路不稳',facts:{progressive_weakness:true,gait_instability:true}},
-  {text:'腰痛，最近大小便控制不住',facts:{bowel_bladder_abnormality:true}},
-  {text:'摔倒以后腰部剧痛',facts:{major_trauma:true}},
-  {text:'夜间痛醒，还有发热',facts:{night_pain:true,fever:true}},
-  {text:'连续做了几次没有改善，今天反而更痛',facts:{}},
-];
-
-// ── 节点颜色 ──────────────────────────────────────────────────────
-const NODE_COLORS = {
-  UserInput:           {bg:'#1d3461',fg:'#fff',border:'#1d3461'},
-  PositiveTerm:        {bg:'#2a9d8f',fg:'#fff',border:'#2a9d8f'},
-  NegatedTerm:         {bg:'#8d99ae',fg:'#fff',border:'#8d99ae'},
-  Symptom:             {bg:'#38b2a0',fg:'#fff',border:'#2a9d8f'},
-  BodyRegion:          {bg:'#457b9d',fg:'#fff',border:'#457b9d'},
-  AnatomicalStructure: {bg:'#d4a017',fg:'#fff',border:'#d4a017'},
-  DiseaseDirection:    {bg:'#e9773b',fg:'#fff',border:'#e9773b'},
-  Question:            {bg:'#7b5ea7',fg:'#fff',border:'#7b5ea7'},
-  SuspicionRule:       {bg:'#f59e0b',fg:'#fff',border:'#d97706'},
-  TriageRule:          {bg:'#ef4444',fg:'#fff',border:'#dc2626'},
-  RedFlagEvidence:     {bg:'#991b1b',fg:'#fff',border:'#7f1d1d'},
-  StoreRoute:          {bg:'#16a34a',fg:'#fff',border:'#15803d'},
-  MedicalRoute:        {bg:'#9d174d',fg:'#fff',border:'#831843'},
-  Service:             {bg:'#4ade80',fg:'#1d3461',border:'#16a34a'},
-  EvidenceSource:      {bg:'#94a3b8',fg:'#fff',border:'#64748b'},
-  DataGap:             {bg:'#fef9c3',fg:'#92400e',border:'#fbbf24'},
-  ToolCall:            {bg:'#e0e7ff',fg:'#3730a3',border:'#a5b4fc'},
-};
-
-const NODE_TYPE_ZH = {
-  UserInput:'用户输入',PositiveTerm:'正向识别',NegatedTerm:'否定词',
-  Symptom:'症状',BodyRegion:'体区',AnatomicalStructure:'解剖结构',
-  DiseaseDirection:'疾病方向',Question:'追问',SuspicionRule:'追问规则',
-  TriageRule:'分流规则',RedFlagEvidence:'红旗证据',
-  StoreRoute:'门店路由',MedicalRoute:'医疗路由',
-  Service:'可用服务',EvidenceSource:'来源',DataGap:'数据缺口',
-};
-
-const STAGE_RANGE = {1:null,2:null,3:null,4:null,5:null,6:null};
-
-// ═══════════════════════════════════════════════════════════════════
-// Health check
-// ═══════════════════════════════════════════════════════════════════
-async function checkHealth(){
-  try{
-    const r = await fetch('/health');
-    const d = await r.json();
-    const dot = document.getElementById('neo4j-dot');
-    const txt = document.getElementById('neo4j-text');
-    const gi  = document.getElementById('graph-info');
-    if(d.neo4j_connected){
-      dot.className='dot ok';
-      txt.textContent=`Neo4j 在线`;
-      const versions = (d.graph_versions && d.graph_versions.length) ? d.graph_versions.join('/') : (d.graph_version||'v0.2');
-      gi.textContent=`${d.graph_scope||'腰臀腿'} ${versions} · ${d.node_count||0}节点 ${d.edge_count||0}边`;
-    } else {
-      dot.className='dot err'; txt.textContent='Neo4j 未连接';
-    }
-  } catch(e){
-    document.getElementById('neo4j-dot').className='dot err';
-    document.getElementById('neo4j-text').textContent='服务不可达';
-  }
-}
-checkHealth();
-setInterval(checkHealth,30000);
-
-// ═══════════════════════════════════════════════════════════════════
-// 角色 / 事实 / 案例加载
-// ═══════════════════════════════════════════════════════════════════
-function setRole(r){
-  currentRole=r;
-  document.getElementById('role-customer').className='role-btn'+(r==='customer'?' active':'');
-  document.getElementById('role-technician').className='role-btn'+(r==='technician'?' active':'');
-}
-function getFacts(){
-  const f={};
-  document.querySelectorAll('#facts-grid input:checked').forEach(cb=>{f[cb.value]=true});
-  return f;
-}
-function loadCase(idx){
-  const c=CASES[idx];
-  document.getElementById('input-text').value=c.text;
-  document.querySelectorAll('#facts-grid input').forEach(cb=>{
-    cb.checked=!!c.facts[cb.value];
+function switchMode(m){
+  ['cust','tech','dev'].forEach(k=>{
+    document.getElementById('btn-'+k).classList.toggle('active',k===m);
+    document.getElementById('page-'+k).classList.toggle('page-active',k===m);
   });
-  document.querySelectorAll('.fact-item').forEach(el=>{
-    el.classList.toggle('checked',!!c.facts[el.dataset.key]);
-  });
-  analyze();
-}
-document.querySelectorAll('#facts-grid input').forEach(cb=>{
-  cb.addEventListener('change',()=>{
-    cb.closest('.fact-item').classList.toggle('checked',cb.checked);
-  });
-});
-
-// ═══════════════════════════════════════════════════════════════════
-// Tab 切换
-// ═══════════════════════════════════════════════════════════════════
-function switchTab(name){
-  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
-    const tabs=['customer','technician','safety','evidence','history'];
-    b.classList.toggle('active',tabs[i]===name);
-  });
-  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('dev-info').style.display=m==='dev'?'flex':'none';
 }
 
-// ═══════════════════════════════════════════════════════════════════
-// 阶段过滤
-// ═══════════════════════════════════════════════════════════════════
-function setStageFilter(stage){
-  if(currentStageFilter===stage){
-    // 二次点击取消过滤
-    currentStageFilter=0;
-    document.querySelectorAll('.stage-item').forEach(el=>el.classList.remove('active'));
-    if(cy) applyGraphFilter(0);
-    return;
-  }
-  currentStageFilter=stage;
-  document.querySelectorAll('.stage-item').forEach(el=>{
-    const s=parseInt(el.dataset.stage);
-    el.classList.toggle('active',s===stage);
-  });
-  if(cy) applyGraphFilter(stage);
+function getFacts(elId){
+  const f={},c=elId?document.getElementById(elId):document;
+  c.querySelectorAll('.fact-item.checked').forEach(e=>f[e.dataset.key]=true);return f;
 }
+function toggleFact(el){el.classList.toggle('checked');}
+function loadCase(t){document.getElementById('main-input').value=t;doAnalyze();}
+function loadDevCase(t){document.getElementById('dev-in').value=t;doAnalyze();}
+function setDevRole(r){devRole=r;curRole=r;document.getElementById('dev-role-c').classList.toggle('active',r==='customer');document.getElementById('dev-role-t').classList.toggle('active',r==='technician');}
+function handleDevAnalyze(){if(!curData){document.getElementById('dev-in').value=document.getElementById('main-input').value;doAnalyze();}}
 
-function applyGraphFilter(stage){
-  if(!cy) return;
-  if(stage===0){
-    cy.elements().removeClass('dimmed').style({'opacity':1});
-  } else {
-    cy.nodes().forEach(n=>{
-      const ns=n.data('stage')||0;
-      n.style('opacity', ns===stage ? 1 : 0.15);
-    });
-    cy.edges().forEach(e=>{
-      const s=cy.getElementById(e.data('source'));
-      const t=cy.getElementById(e.data('target'));
-      const active = (s.data('stage')===stage || t.data('stage')===stage);
-      e.style('opacity', active ? 1 : 0.08);
-    });
-  }
-}
+const IMG_MSGS=['正在查询知识图谱…','解析症状关键词…','匹配关联结构…','生成安全评估…'];
 
-function showAllPaths(){
-  currentStageFilter=0;
-  document.querySelectorAll('.stage-item').forEach(el=>el.classList.remove('active'));
-  if(cy) cy.elements().style({'opacity':1});
-}
-
-function showActivePaths(){
-  if(!cy||!currentData) return;
-  cy.nodes().forEach(n=>{
-    n.style('opacity', n.data('active') ? 1 : 0.2);
-  });
-  cy.edges().forEach(e=>{
-    e.style('opacity', e.data('active') ? 1 : 0.08);
-  });
-}
-
-function toggleSources(){
-  showSources=!showSources;
-  const btn=document.getElementById('btn-hide-sources');
-  btn.classList.toggle('active',!showSources);
-  btn.textContent=showSources ? '来源节点' : '来源隐藏';
-  if(!cy) return;
-  cy.nodes('[type="EvidenceSource"]').style('display', showSources ? 'element' : 'none');
-}
-
-function toggleFullscreen(){
-  const el=document.getElementById('col-mid');
-  if(!document.fullscreenElement){
-    el.requestFullscreen && el.requestFullscreen();
-  } else {
-    document.exitFullscreen && document.exitFullscreen();
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// Cytoscape 图谱构建
-// ═══════════════════════════════════════════════════════════════════
-function initCytoscape(graphData){
-  document.getElementById('graph-empty').style.display='none';
-  const container=document.getElementById('cy');
-  if(cy){cy.destroy();cy=null;}
-
-  const elements=[];
-
-  // 节点
-  (graphData.nodes||[]).forEach(n=>{
-    const col=NODE_COLORS[n.type]||{bg:'#8d99ae',fg:'#fff',border:'#8d99ae'};
-    elements.push({
-      group:'nodes',
-      data:{
-        id:n.id, label:n.label||n.id,
-        type:n.type, stage:n.stage,
-        certainty:n.certainty, review_status:n.review_status,
-        active:n.active, status:n.status,
-        details:n.details||{},
-        source_record_ids:n.source_record_ids||[],
-        bgColor:col.bg, fgColor:col.fg, borderColor:col.border,
-      }
-    });
-  });
-
-  // 边
-  (graphData.edges||[]).forEach(e=>{
-    elements.push({
-      group:'edges',
-      data:{
-        id:e.id, source:e.source, target:e.target,
-        label:e.label||'', relation_type:e.relation_type,
-        certainty:e.certainty, review_status:e.review_status,
-        active:e.active,
-      }
-    });
-  });
-
-  cy=cytoscape({
-    container:container,
-    elements:elements,
-    style:[
-      {
-        selector:'node',
-        style:{
-          'background-color':'data(bgColor)',
-          'color':'data(fgColor)',
-          'label':'data(label)',
-          'text-wrap':'wrap','text-max-width':'90px',
-          'font-size':'11px','font-weight':'600',
-          'text-valign':'center','text-halign':'center',
-          'width':'label','height':'label',
-          'padding':'8px',
-          'border-width':2,'border-color':'data(borderColor)',
-          'border-style':'solid',
-          'shape':'roundrectangle',
-        }
-      },
-      // NEED_REVIEW → 黄色虚线边框
-      {
-        selector:'node[review_status="NEED_REVIEW"]',
-        style:{
-          'border-color':'#fbbf24','border-style':'dashed','border-width':2.5,
-        }
-      },
-      // DataGap → 黄色虚线
-      {
-        selector:'node[type="DataGap"]',
-        style:{
-          'border-color':'#fbbf24','border-style':'dashed','border-width':2.5,
-        }
-      },
-      // 非激活节点
-      {
-        selector:'node[?active]',
-        style:{opacity:1}
-      },
-      // 边样式
-      {
-        selector:'edge',
-        style:{
-          'curve-style':'bezier',
-          'target-arrow-shape':'triangle',
-          'arrow-scale':0.8,
-          'width':1.5,
-          'line-color':'#94a3b8',
-          'target-arrow-color':'#94a3b8',
-          'label':'data(label)',
-          'font-size':'9px','color':'#94a3b8',
-          'text-rotation':'autorotate',
-          'text-background-color':'#fff',
-          'text-background-opacity':0.7,
-          'text-background-padding':'2px',
-        }
-      },
-      // 激活路径边（加粗）
-      {
-        selector:'edge[active=true]',
-        style:{
-          'width':2.5,'line-color':'#2a9d8f',
-          'target-arrow-color':'#2a9d8f','color':'#2a9d8f',
-        }
-      },
-      // candidate 虚线
-      {
-        selector:'edge[certainty="candidate"]',
-        style:{'line-style':'dashed'}
-      },
-      // experiential 点线
-      {
-        selector:'edge[certainty="experiential"]',
-        style:{'line-style':'dotted'}
-      },
-      // 非激活边
-      {
-        selector:'edge[active=false]',
-        style:{'opacity':0.25,'line-style':'dashed'}
-      },
-    ],
-    layout:{
-      name:'breadthfirst',
-      directed:true,
-      spacingFactor:1.35,
-      avoidOverlap:true,
-      padding:20,
-      roots:elements.filter(e=>e.group==='nodes'&&(e.data||{}).type==='UserInput').map(e=>e.data.id),
-    },
-    wheelSensitivity:0.3,
-    minZoom:0.3,maxZoom:4,
-  });
-
-  // 点击节点
-  cy.on('tap','node',function(evt){
-    showNodeDetail(evt.target.data());
-  });
-
-  // 双击展开邻居（当前实现：高亮邻居）
-  cy.on('dblclick','node',function(evt){
-    const node=evt.target;
-    node.neighborhood().style('opacity',1);
-    node.neighborhood().flashClass('highlighted',1500);
-  });
-
-  // 点击空白关闭详情
-  cy.on('tap',function(evt){
-    if(evt.target===cy) closeNodeDetail();
-  });
-
-  updateGraphStatus(graphData);
-}
-
-function updateGraphStatus(g){
-  const status=document.getElementById('graph-status');
-  if(!g){status.textContent='';return}
-  const trunc=g.truncated ? ' ⚠️截断' : '';
-  status.textContent=`${g.node_count}节点 · ${g.edge_count}边${trunc}`;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// 节点详情面板
-// ═══════════════════════════════════════════════════════════════════
-function showNodeDetail(data){
-  const panel=document.getElementById('node-detail-panel');
-  const col=NODE_COLORS[data.type]||{bg:'#264653'};
-  document.getElementById('node-detail-header').style.background=col.bg;
-  document.getElementById('node-detail-title').textContent=data.label||'';
-  document.getElementById('node-detail-type-icon').textContent=
-    {UserInput:'📝',PositiveTerm:'✅',NegatedTerm:'🚫',
-     Symptom:'💢',BodyRegion:'📍',AnatomicalStructure:'🦴',
-     DiseaseDirection:'🎯',Question:'❓',SuspicionRule:'🔍',
-     TriageRule:'⚠️',RedFlagEvidence:'🚨',
-     StoreRoute:'🏪',MedicalRoute:'🏥',Service:'🛠',
-     EvidenceSource:'📎',DataGap:'⭕'}[data.type]||'●';
-
-  const b=document.getElementById('node-detail-body');
-  const typeZh=NODE_TYPE_ZH[data.type]||data.type;
-  const rs=data.review_status;
-  const cert=data.certainty;
-  const active=data.active;
-  const details=data.details||{};
-
-  let html=`
-    <div class="detail-row">
-      <div class="detail-label">节点类型</div>
-      <div class="detail-value">${esc(typeZh)}</div>
-    </div>
-    <div class="detail-row">
-      <div class="detail-label">阶段</div>
-      <div class="detail-value">阶段 ${esc(data.stage||'')} — ${getStageName(data.stage)}</div>
-    </div>`;
-
-  if(rs){
-    html+=`<div class="detail-row">
-      <div class="detail-label">数据状态</div>
-      <span class="detail-badge ${rs==='READY'?'badge-ready':'badge-need'}">${esc(rs)}</span>
-    </div>`;
-  }
-  if(cert){
-    html+=`<div class="detail-row">
-      <div class="detail-label">证据强度</div>
-      <span class="detail-badge badge-${cert}">${esc(cert)}</span>
-    </div>`;
-  }
-  html+=`<div class="detail-row">
-    <div class="detail-label">参与路由</div>
-    <span class="detail-badge ${active?'badge-active':'badge-inactive'}">${active?'是':'否（候选）'}</span>
-  </div>`;
-
-  // details 展开
-  if(details.included_reason){
-    html+=`<div class="detail-row">
-      <div class="detail-label">收录原因</div>
-      <div class="detail-value">${esc(details.included_reason)}</div>
-    </div>`;
-  }
-  if(details.note){
-    html+=`<div class="detail-row">
-      <div class="detail-label">注意</div>
-      <div class="detail-value">${esc(details.note)}</div>
-    </div>`;
-  }
-  if(details.node_id){
-    html+=`<div class="detail-row">
-      <div class="detail-label">图谱ID</div>
-      <div class="detail-value" style="font-family:monospace;font-size:10px">${esc(details.node_id)}</div>
-    </div>`;
-  }
-  if((data.source_record_ids||[]).filter(Boolean).length){
-    html+=`<div class="detail-row">
-      <div class="detail-label">来源记录</div>
-      <div class="detail-value" style="font-family:monospace;font-size:10px">${
-        data.source_record_ids.filter(Boolean).map(s=>esc(s)).join('<br>')
-      }</div>
-    </div>`;
-  }
-
-  b.innerHTML=html;
-  panel.classList.add('show');
-}
-
-function closeNodeDetail(){
-  document.getElementById('node-detail-panel').classList.remove('show');
-}
-
-function getStageName(s){
-  return {1:'理解输入',2:'实体归一',3:'图谱召回',
-          4:'候选结构',5:'安全判断',6:'路由决策'}[s]||'—';
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// 主分析流程
-// ═══════════════════════════════════════════════════════════════════
-async function analyze(){
-  const text=document.getElementById('input-text').value.trim();
-  if(!text){alert('请输入描述文字');return}
+async function doAnalyze(){
+  const tx=(document.getElementById('dev-in').style.display===''?document.getElementById('dev-in'):null)||document.getElementById('main-input');
+  const text=tx.value.trim();
+  if(!text){alert('请输入描述');return}
   setLoading(true);
-
   try{
-    const resp=await fetch('/agent/assist',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text,facts:getFacts(),role:currentRole,show_trace:true}),
-    });
-    if(!resp.ok){
-      let errMsg='';
-      try{const b=await resp.json();errMsg=String(b.detail||b.message||'').split('\n')[0].slice(0,200);}
-      catch(e){errMsg=await resp.text().catch(()=>'').then(t=>t.slice(0,200));}
-      setLoading(false);
-      showError(resp.status, errMsg);
-      return;
-    }
-    const data=await resp.json();
+    const facts=getFacts();
+    const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts,role:curRole,show_trace:true})});
+    if(!resp.ok){let m='';try{const b=await resp.json();m=String(b.detail||b.message||'').slice(0,200)}catch(e){}setLoading(false);showError(m);return}
+    const d=await resp.json();curData=d;if(d.session_id)curSid=d.session_id;
+    document.getElementById('dev-info').innerHTML=`<span>🟢 Neo4j</span><span>Planner: ${d.planner_mode||''}</span><span>Session: ${d.session_id||''}</span>`;
+    if(d.reasoning_graph)initCy(d.reasoning_graph);
+    renderCust(d);renderTech(d);renderDevTabs(d);
     setLoading(false);
-    currentData=data;
-    if(data.session_id) currentSessionId=data.session_id;
-    if(data.planner_mode) document.getElementById('planner-info').textContent='Planner: '+data.planner_mode;
-    document.getElementById('session-display').textContent='Session: '+data.session_id;
-
-    // 亮起阶段
-    lightUpStages(data);
-
-    // 渲染图谱
-    if(data.reasoning_graph){
-      initCytoscape(data.reasoning_graph);
-    }
-
-    // 渲染结果 Tab
-    renderCustomerTab(data);
-    renderTechnicianTab(data);
-    renderSafetyTab(data);
-    renderEvidenceTab(data);
-    renderAuditTab(data);
-
-  } catch(err){
-    setLoading(false);
-    showError(0,'网络错误: '+err.message);
-  }
+  }catch(e){setLoading(false);showError('网络错误: '+e.message);}
 }
-
 function setLoading(on){
-  const btn=document.getElementById('btn-analyze');
-  const gl=document.getElementById('global-loading');
-  const gll=document.getElementById('graph-loading');
-  let i=0;
-  if(on){
-    btn.disabled=true;
-    gl.classList.add('show');
-    gll.classList.add('show');
-    loadingTimer=setInterval(()=>{
-      document.getElementById('loading-text').textContent=LOADING_MSGS[i%LOADING_MSGS.length];
-      document.getElementById('global-loading-text').textContent=LOADING_MSGS[i%LOADING_MSGS.length];
-      i++;
-    },900);
-  } else {
-    btn.disabled=false;
-    gl.classList.remove('show');
-    gll.classList.remove('show');
-    clearInterval(loadingTimer);
+  const b=document.getElementById('main-btn');const g=document.getElementById('global-loading');
+  const gl=document.getElementById('graph-loading');
+  if(on){b&&(b.disabled=true);g.classList.add('show');gl&&(gl.style.display='flex');document.getElementById('graph-empty')&&(document.getElementById('graph-empty').style.display='none');
+    let i=0;loadingT=setInterval(()=>{const m=document.getElementById('loading-msg');m&&(m.textContent=IMG_MSGS[i%IMG_MSGS.length]);i++;},900);}
+  else{b&&(b.disabled=false);g.classList.remove('show');gl&&(gl.style.display='none');clearInterval(loadingT);}
+}
+function showError(m){
+  document.getElementById('cust-right-empty').style.display='none';
+  document.getElementById('cust-next').style.display='block';
+  const s=document.getElementById('cust-safety');s.className='status-msg status-blocked';
+  s.innerHTML='<strong>⚠️ 服务暂不可用</strong><br>'+esc(m);
+}
+
+// ── Customer ──
+function renderCust(d){
+  document.getElementById('cust-empty').style.display='none';
+  document.getElementById('cust-main').style.display='block';
+  document.getElementById('cust-right-empty').style.display='none';
+  document.getElementById('cust-next').style.display='block';
+  const cc=d.customer_card||{},ni=d.normalized_input||{},severity=d.red_flag_severity||'',
+    perm=d.service_permission||'',needClar=d.clarification?.needed||false;
+  const pos=(ni.positive_terms||[]).filter(t=>t.length>=2),rec=(cc.recognized||[]).filter(r=>r.length>=2).filter(r=>!pos.includes(r));
+  document.getElementById('cust-yes').innerHTML=[...pos,...rec].length?[...pos,...rec].map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
+  const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
+  document.getElementById('cust-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
+  const ask=(cc.need_to_ask||[]).filter(q=>!q.startsWith('需确认：')&&q.length>=2);
+  document.getElementById('cust-q').innerHTML=ask.length>=1?esc(ask[0]):needClar?(d.clarification?.question||'请补充更多信息'):'';
+  document.getElementById('cust-q-extra').innerHTML=ask.length>1?ask.slice(1,3).map(q=>'· '+esc(q)).join('<br>'):'';
+  const s=document.getElementById('cust-safety');
+  if(severity==='P0'||perm==='blocked'){s.className='status-msg status-blocked';s.innerHTML=cc.safety_message||'建议您立即就医，暂不适合门店服务';}
+  else if(needClar){s.className='status-msg status-pending';s.innerHTML=cc.safety_message||'请先补充关键信息后再确认服务方案';}
+  else{s.className='status-msg status-allowed';s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';}
+  const allowImg=d.allow_image!==false,imgBox=document.getElementById('cust-img');
+  if(!allowImg||severity==='P0'||needClar){imgBox.style.display='block';imgBox.innerHTML=`<div class="placeholder" style="min-height:140px"><svg width="80" height="140" viewBox="0 0 100 180" style="opacity:.15"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/><rect x="28" y="60" width="44" height="30" rx="4" stroke="#999" stroke-width="1" fill="none" stroke-dasharray="3"/></svg><div style="color:var(--gray);font-size:11px">腰臀腿区域示意</div></div>`;}else{imgBox.style.display='none';}
+}
+
+// ── Technician ──
+function renderTech(d){
+  const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},
+    severity=d.red_flag_severity||'',perm=d.service_permission||'',needClar=d.clarification?.needed||false;
+  const pos=(ni.positive_terms||[]).filter(t=>t.length>=2);
+  document.getElementById('tech-sum').innerHTML=pos.length?'顾客描述了：'+pos.map(esc).join('、'):'等待分析...';
+  document.getElementById('tech-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
+  const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
+  document.getElementById('tech-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
+  const ask=(cc.need_to_ask||[]);
+  document.getElementById('tech-need').innerHTML=ask.length?ask.map(q=>'· '+esc(q)).join('<br>'):'—';
+  const stat=document.getElementById('tech-status');
+  if(severity==='P0'||perm==='blocked'){stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';}
+  else if(perm==='limited'){stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';}
+  else if(needClar){stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';}
+  else{stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';}
+
+  const allowImg=d.allow_image!==false,images=tc.trigger_point_images||[],imgBox=document.getElementById('tech-img'),imgLabel=document.getElementById('tech-img-label');
+  if(severity==='P0'||!allowImg){imgBox.innerHTML='<div class="placeholder"><div class="ph-icon">🚫</div>不显示操作图<br><span style="font-size:11px;color:var(--gray)">高风险，禁止操作</span></div>';imgLabel.textContent='';}
+  else if(images.length===0){imgBox.innerHTML=`<div class="placeholder" style="min-height:200px"><svg width="100" height="160" viewBox="0 0 100 180" style="opacity:.12"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/></svg><div style="color:var(--gray);margin-top:8px">暂无匹配主图</div></div>`;imgLabel.textContent='';}
+  else{const img=images[0];imgBox.innerHTML=`<img src="${img.url||''}" alt="${esc(img.title)}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'><div class=\\'ph-icon\\'>⚠️</div>图片加载失败</div>'"><div class="img-status">主图 · ${esc(img.title)}</div>`;imgLabel.textContent='主图 · '+esc(img.title)+' (仅1张)';}
+  document.getElementById('tech-struct').innerHTML=(tc.possible_structures||[]).slice(0,3).map(s=>'<div style="padding:3px 0">· '+esc(s)+'</div>').join('')||'分析中...';
+  const op=document.getElementById('tech-op'),focus=document.getElementById('tech-focus'),stop=document.getElementById('tech-stop');
+  if(severity==='P0'||needClar||perm==='blocked'){op.style.display='none';stop.style.display='block';stop.textContent=severity==='P0'?'⛔ 禁止操作：立即就医':'⛔ 待确认';}
+  else{
+    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));
+    (tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('常规放松');
+    focus.innerHTML=ops.slice(0,3).map((o,i)=>`<div class="op-item"><span class="n">${i+1}.</span><span>${esc(o)}</span></div>`).join('');
+    const contras=(tc.contraindication_reminders||[]).slice(0,2);
+    if(contras.length){stop.style.display='block';stop.innerHTML='<strong>🚫 停止条件</strong><br>'+contras.map(esc).join('<br>');}else{stop.style.display='none';}
   }
 }
 
-function showError(status,msg){
-  // 不清空输入，在技师参考 tab 显示错误
-  switchTab('technician');
-  const el=document.getElementById('tech-content');
-  const empty=document.getElementById('tech-empty');
-  empty.style.display='none';
-  el.style.display='block';
-  el.innerHTML=`<div class="error-block">
-    <strong>⚠️ 分析服务暂时未完成，请稍后重试</strong>
-    <div style="margin-top:8px">
-      <button onclick="this.nextSibling.style.display=this.nextSibling.style.display?'':'block'"
-        style="font-size:11px;color:#6b7280;background:none;border:none;cursor:pointer;text-decoration:underline;">
-        查看技术详情 ▾</button>
-      <div style="display:none;margin-top:6px;padding:8px;background:#f9fafb;border-radius:5px;font-family:monospace;font-size:11px;white-space:pre-wrap">
-HTTP ${status||0}: ${esc(msg)}</div>
-    </div>
-  </div>`;
+// ── Dev Tabs ──
+function renderDevTabs(d){
+  const cc=d.customer_card||{},tc=d.technician_card||{},severity=d.red_flag_severity||'';
+  let h='';if(cc.recognized?.length)h+=`<div class="card"><div class="card-header">已识别</div><div class="tag-list">${cc.recognized.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`;
+  if(cc.need_to_ask?.length)h+=`<div class="card"><div class="card-header" style="color:var(--blue)">还需了解</div>${cc.need_to_ask.map(t=>'<div>· '+esc(t)+'</div>').join('')}</div>`;
+  h+=`<div class="card"><div class="card-header">安全提示</div>${esc(cc.safety_message||'—')}</div>`;
+  document.getElementById('dt-cust').innerHTML=h||'<div style="color:var(--gray);padding:10px">暂无</div>';
+
+  h=`<div style="font-size:11px;color:var(--gray);margin-bottom:4px">severity: ${severity||'—'} | permission: ${d.service_permission||'—'}</div>`;
+  if(tc.possible_structures?.length)h+=`<div class="card"><div class="card-header">结构</div>${tc.possible_structures.slice(0,4).map(s=>'<div style="font-size:12px">· '+esc(s)+'</div>').join('')}</div>`;
+  if(tc.review_required?.length)h+=`<div class="card"><div style="font-size:12px;color:var(--warn)">${tc.review_required.slice(0,3).map(s=>'<div>⚠ '+esc(s)+'</div>').join('')}</div></div>`;
+  document.getElementById('dt-tech').innerHTML=h||'<div style="color:var(--gray);padding:10px">暂无</div>';
+
+  h=`<div class="card"><div class="card-header">路由</div><div>门店: ${(d.store_route||[]).join(', ')||'—'}</div><div>医疗: ${(d.medical_route||[]).join(', ')||'—'}</div><div>服务: ${(d.allowed_services||[]).join(', ')||'—'}</div></div>`;
+  if(d.warnings?.length)h+=`<div class="card"><div style="font-size:11px;color:var(--warn)">${d.warnings.map(w=>'<div>⚠ '+esc(w)+'</div>').join('')}</div></div>`;
+  document.getElementById('dt-safety').innerHTML=h;
+
+  document.getElementById('dt-audit').innerHTML=`<div style="font-size:11px"><div><b>severity:</b> ${severity||'—'}</div><div><b>permission:</b> ${d.service_permission||'—'}</div><div><b>referral:</b> ${d.referral_timing||'—'}</div><div><b>allow_image:</b> ${d.allow_image!==false}</div><div><b>clar:</b> ${d.clarification?.needed?'YES':'no'}</div></div>`;
 }
 
-// ═══════════════════════════════════════════════════════════════════
-// 阶段点亮
-// ═══════════════════════════════════════════════════════════════════
-function lightUpStages(data){
-  // 根据图谱数据确定哪些阶段有内容
-  const stages=new Set();
-  (data.reasoning_graph?.nodes||[]).forEach(n=>{if(n.stage) stages.add(n.stage)});
-  document.querySelectorAll('.stage-item').forEach(el=>{
-    const s=parseInt(el.dataset.stage);
-    el.classList.toggle('done', stages.has(s));
-    el.classList.remove('active');
-  });
-  // 高亮最后一个阶段
-  const max=Math.max(...[...stages],0);
-  if(max>0){
-    const el=document.querySelector(`.stage-item[data-stage="${max}"]`);
-    if(el){el.classList.add('active');el.classList.remove('done')}
-  }
+function devTab(t){
+  ['cust','tech','safety','audit'].forEach(k=>{document.getElementById('dt-'+k).style.display=k===t?'block':'none';});
+  document.querySelectorAll('#dev-tabbar .dtab').forEach((b,i)=>{b.classList.toggle('active',['cust','tech','safety','audit'][i]===t);});
 }
 
-// ═══════════════════════════════════════════════════════════════════
-// 渲染各 Tab
-// ═══════════════════════════════════════════════════════════════════
-function renderCustomerTab(data){
-  const cc=data.customer_card||{};
-  const el=document.getElementById('customer-content');
-  const empty=document.getElementById('customer-empty');
-  empty.style.display='none';
-  el.style.display='block';
-
-  let html='';
-
-  // 已识别
-  if(cc.recognized?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--primary)">
-        <span>✓</span> 已识别
-      </div>
-      <div class="result-card-body">
-        <div class="tag-list">${cc.recognized.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-      </div>
-    </div>`;
-  }
-
-  // 还需了解
-  if(cc.need_to_ask?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--blue)">
-        <span>❓</span> 还需了解
-      </div>
-      <div class="result-card-body">
-        <div class="tag-list">${cc.need_to_ask.map(t=>`<span class="tag blue">${esc(t)}</span>`).join('')}</div>
-      </div>
-    </div>`;
-  }
-
-  // 当前建议
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:var(--blue)"><span>💬</span> 当前建议</div>
-    <div class="result-card-body">
-      <div class="safety-msg">${esc(cc.safety_message||'已识别您的情况，正在分析中')}</div>
-    </div>
-  </div>`;
-
-  // 追问
-  if(data.clarification?.needed&&data.clarification?.question){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--purple)"><span>📋</span> 需要确认</div>
-      <div class="result-card-body" style="font-size:13px;color:var(--purple)">
-        ${esc(data.clarification.question)}
-      </div>
-    </div>`;
-  }
-
-  el.innerHTML=html||'<div class="empty-state"><div class="empty-icon">👤</div>暂无内容</div>';
+// ── Cyto ──
+function initCy(rg){
+  if(!window.cytoscape)return;document.getElementById('graph-empty').style.display='none';if(cy){cy.destroy();cy=null;}
+  const sc={1:'#e0e0e0',2:'#90caf9',3:'#66bb6a',4:'#ffa726',5:'#ef5350',6:'#ffd54f'},els=[];
+  (rg.nodes||[]).forEach(n=>els.push({group:'nodes',data:{id:n.id,label:n.label||n.id,color:sc[n.stage]||'#ccc',stage:n.stage||1}}));
+  (rg.edges||[]).forEach(e=>els.push({group:'edges',data:{id:e.id,source:e.source,target:e.target,label:e.label||e.relation_type||''}}));
+  cy=window.cytoscape({container:document.getElementById('cy'),elements:els,style:[{selector:'node',style:{label:'data(label)','background-color':'data(color)',color:'#333','font-size':'9px','text-valign':'center','text-halign':'center',width:38,height:38,'border-width':2,'border-color':'#fff'}},{selector:'edge',style:{width:1.5,'line-color':'#ccc','target-arrow-color':'#ccc','target-arrow-shape':'triangle','curve-style':'bezier','font-size':7,color:'#999'}}],layout:{name:'breadthfirst',directed:true,spacingFactor:1.2}});
 }
 
-function renderTechnicianTab(data){
-  const tc=data.technician_card||{};
-  const el=document.getElementById('tech-content');
-  const empty=document.getElementById('tech-empty');
-  empty.style.display='none';
-  el.style.display='block';
-
-  let html='';
-
-  // 触发点主图（技师参考图）
-  const tpImages=tc.trigger_point_images||[];
-  if(tpImages.length){
-    const gridCls=tpImages.length===1?'image-grid single':'image-grid';
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--purple)"><span>🖼</span> 触发点参考图</div>
-      <div class="result-card-body">
-        <div class="${gridCls}">`;
-    tpImages.forEach(img=>{
-      html+=`<div class="image-card" onclick="openLightbox(event,'${esc(img.url)}','${esc(img.title)}')">
-        <div class="image-card-wrap">
-          <img src="${esc(img.url)}" alt="${esc(img.title)}" loading="lazy">
-          <span class="img-badge">参考图</span>
-        </div>
-        <div class="img-caption" title="${esc(img.title)}">${esc(img.title.slice(0,30))}</div>
-      </div>`;
-    });
-    html+=`</div></div></div>`;
-  }
-
-  // 可能相关结构（清理重复标签）
-  if(tc.possible_structures?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--yellow)"><span>🦴</span> 可能相关结构</div>
-      <div class="result-card-body">`;
-    tc.possible_structures.forEach(raw=>{
-      const nameMatch=raw.match(/^([^（(]+)/);
-      const name=nameMatch?nameMatch[1].trim():raw;
-      const isNeedRev=raw.includes('NEED_REVIEW');
-      html+=`<div class="structure-item ${isNeedRev?'need-rev':'ready'}">
-        <span>${esc(name)}</span>
-        <span class="review-label ${isNeedRev?'review-need':'review-ready'}">${isNeedRev?'需复核':'已审核'}</span>
-      </div>`;
-    });
-    html+=`</div></div>`;
-  }
-
-  // 评估重点
-  if(tc.assessment_focus?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--blue)"><span>📍</span> 评估重点</div>
-      <div class="result-card-body">
-        <div class="tag-list">${tc.assessment_focus.map(f=>`<span class="tag blue">${esc(f)}</span>`).join('')}</div>
-      </div>
-    </div>`;
-  }
-
-  // 操作参考
-  if(tc.operation_focus?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--primary)"><span>🛠</span> 操作参考</div>
-      <div class="result-card-body">
-        <div class="tag-list">${tc.operation_focus.map(f=>`<span class="tag">${esc(f)}</span>`).join('')}</div>
-      </div>
-    </div>`;
-  }
-
-  // 禁忌提醒（默认折叠）
-  if(tc.contraindication_reminders?.length){
-    const blocked=tc.contraindication_reminders.length;
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--red)"><span>🚫</span> 禁忌提醒</div>
-      <div class="result-card-body">
-        <div class="contra-toggle" onclick="toggleContra(this)">
-          <span class="toggle-icon">▶</span>
-          已过滤 ${blocked} 项非门店适用操作，点击查看详情
-        </div>
-        <div class="contra-list">
-          ${tc.contraindication_reminders.map(c=>`<div class="contra-item">${esc(c)}</div>`).join('')}
-        </div>
-      </div>
-    </div>`;
-  }
-
-  // 待复核项
-  if(tc.review_required?.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--yellow)"><span>⚠️</span> 待复核项</div>
-      <div class="result-card-body">
-        ${tc.review_required.map(r=>`<div class="warning-item">${esc(r)}</div>`).join('')}
-      </div>
-    </div>`;
-  }
-
-  el.innerHTML=html||'<div class="empty-state"><div class="empty-icon">🩺</div>暂无内容</div>';
-}
-
-function toggleContra(el){
-  el.classList.toggle('open');
-  const list=el.nextElementSibling;
-  list.classList.toggle('open');
-}
-
-function openLightbox(e,url,title){
-  e.stopPropagation();
-  const lb=document.getElementById('lightbox');
-  const img=document.getElementById('lightbox-img');
-  img.src=url;
-  img.alt=title;
-  lb.classList.add('show');
-}
-
-function closeLightbox(){
-  const lb=document.getElementById('lightbox');
-  lb.classList.remove('show');
-  setTimeout(()=>{document.getElementById('lightbox-img').src='';},200);
-}
-
-function renderSafetyTab(data){
-  const el=document.getElementById('safety-content');
-  const empty=document.getElementById('safety-empty');
-  empty.style.display='none';
-  el.style.display='block';
-
-  const storeRoutes=data.store_route||[];
-  const medRoutes=data.medical_route||[];
-  const services=data.allowed_services||[];
-  const warnings=data.warnings||[];
-
-  let html='';
-
-  // 分流路由
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:var(--accent)"><span>🗺</span> 分流路由</div>
-    <div class="result-card-body">`;
-
-  if(!storeRoutes.length&&!medRoutes.length){
-    html+=`<div style="font-size:12px;color:var(--gray)">当前输入未触发确定性分流规则</div>`;
-  }
-  storeRoutes.forEach(r=>{html+=`<span class="route-badge route-store">🏪 ${esc(r)}</span>`});
-  medRoutes.forEach(r=>{html+=`<span class="route-badge route-medical">🏥 ${esc(r)}</span>`});
-  html+=`</div></div>`;
-
-  // 可用服务
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:var(--blue)"><span>🛠</span> 白名单服务</div>
-    <div class="result-card-body">
-      ${services.length
-        ? `<div class="tag-list">${services.map(s=>`<span class="tag blue">${esc(s)}</span>`).join('')}</div>`
-        : `<div style="font-size:12px;color:var(--gray)">暂无可用服务（或需人工复核后确认）</div>`
-      }
-    </div>
-  </div>`;
-
-  // data_gap
-  if(data.followup_data_gap){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--yellow)"><span>⭕</span> 复盘规则缺口</div>
-      <div class="result-card-body">
-        <div class="data-gap-notice">
-          ${esc(data.followup_data_gap.message||'')}<br>
-          <small style="color:var(--gray);font-size:10px">fabricated: ${data.followup_data_gap.fabricated} · status: ${data.followup_data_gap.status}</small>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  // 警告
-  if(warnings.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header" style="color:var(--warn)"><span>⚠️</span> 安全提示</div>
-      <div class="result-card-body">
-        ${warnings.map(w=>`<div class="warning-item">${esc(w)}</div>`).join('')}
-      </div>
-    </div>`;
-  }
-
-  el.innerHTML=html;
-}
-
-function renderEvidenceTab(data){
-  const el=document.getElementById('evidence-content');
-  const empty=document.getElementById('evidence-empty');
-  empty.style.display='none';
-  el.style.display='block';
-
-  const sources=data.sources||[];
-  const toolCalls=data.tool_calls||[];
-  const queryPlan=data.query_plan||[];
-
-  let html='';
-
-  // 来源
-  if(sources.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header"><span>📎</span> 图谱来源记录</div>
-      <div class="result-card-body">
-        <div class="tag-list">${sources.map(s=>`<span class="tag gray" style="font-family:monospace;font-size:11px">${esc(s)}</span>`).join('')}</div>
-      </div>
-    </div>`;
-  }
-
-  // 工具调用记录
-  if(toolCalls.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header"><span>🔧</span> 工具调用记录</div>
-      <div class="result-card-body">
-        ${toolCalls.map(t=>`
-          <div style="padding:5px 8px;margin-bottom:4px;border-radius:5px;background:var(--gray-l);font-size:11px;display:flex;align-items:center;gap:8px">
-            <span style="font-family:monospace;color:var(--blue)">${esc(t.query_id)}</span>
-            <span style="color:${t.status==='ok'?'var(--ok)':t.status==='data_gap'?'var(--yellow)':'var(--red)'}">${esc(t.status)}</span>
-            <span style="color:var(--gray)">${t.result_count||0}条</span>
-            <span style="color:var(--gray);margin-left:auto">${t.elapsed_ms||0}ms</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>`;
-  }
-
-  // QueryPlan
-  if(queryPlan.length){
-    html+=`<div class="result-card">
-      <div class="result-card-header"><span>📋</span> 执行计划</div>
-      <div class="result-card-body">
-        ${queryPlan.map((s,i)=>`
-          <div style="padding:5px 8px;margin-bottom:4px;border-radius:5px;background:var(--primary-l);font-size:11px">
-            <span style="font-weight:700;color:var(--primary)">${i+1}. ${esc(s.query_id)}</span>
-            ${s.reason?`<span style="color:var(--gray);margin-left:8px">${esc(s.reason)}</span>`:''}
-          </div>
-        `).join('')}
-      </div>
-    </div>`;
-  }
-
-  el.innerHTML=html||'<div class="empty-state"><div class="empty-icon">📎</div>暂无来源数据</div>';
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// 审计面板：结构化依据展示
-// ═══════════════════════════════════════════════════════════════════
-function renderAuditTab(data){
-  const el=document.getElementById('audit-content');
-  const empty=document.getElementById('audit-empty');
-  empty.style.display='none';
-  el.style.display='block';
-
-  const cc=data.customer_card||{};
-  const ni=data.normalized_input||{};
-  const severity=data.red_flag_severity||'';
-  const perm=data.service_permission||'';
-  const hasImg=data.allow_image!==false;
-  const needClar=data.clarification?.needed||false;
-
-  let html='';
-
-  // ── 已确认 ──
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:#2e7d32">✅ 已确认</div>
-    <div class="result-card-body"><div class="tag-list">`;
-  const posTerms=(ni.positive_terms||[]).filter(t=>t.length>=2);
-  if(posTerms.length){
-    html+=posTerms.map(t=>`<span class="tag green">${esc(t)}</span>`).join('');
-  }
-  const recognized=(cc.recognized||[]).filter(t=>t.length>=2);
-  if(recognized.length){
-    html+=recognized.filter(r=>!posTerms.includes(r)).map(t=>`<span class="tag green">${esc(t)}</span>`).join('');
-  }
-  if(!posTerms.length && !recognized.length) html+='<span style="color:var(--gray)">无明确阳性项</span>';
-  html+=`</div></div></div>`;
-
-  // ── 已排除 ──
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:#c62828">❌ 已排除</div>
-    <div class="result-card-body"><div class="tag-list">`;
-  const negTerms=(ni.negative_terms||[]).filter(t=>t.length>=2);
-  if(negTerms.length){
-    html+=negTerms.map(t=>`<span class="tag red">${esc(t)}（顾客已明确否认）</span>`).join('');
-  }else{
-    html+='<span style="color:var(--gray)">无已排除项</span>';
-  }
-  html+=`</div></div></div>`;
-
-  // ── 仍需确认 ──
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:#e65100">🔍 仍需确认</div>
-    <div class="result-card-body"><div class="tag-list">`;
-  const askItems=(cc.need_to_ask||[]).filter(t=>t.length>=2&&!t.startsWith('需确认：'));
-  if(askItems.length){
-    html+=askItems.map(t=>`<span class="tag orange">${esc(t)}</span>`).join('');
-  }else if(needClar){
-    html+=`<span class="tag orange">${esc(data.clarification?.question||'待确认')}</span>`;
-  }else{
-    html+='<span style="color:var(--gray)">无需进一步确认</span>';
-  }
-  html+=`</div></div></div>`;
-
-  // ── 本轮为什么问 ──
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:#1565c0">ℹ️ 本轮为什么问</div>
-    <div class="result-card-body" style="font-size:13px">`;
-  if(needClar&&data.clarification?.field){
-    const field=data.clarification.field||'';
-    if(field&&!field.includes('神经症状确认')){
-      html+=`<div>${esc(field)}</div>`;
-    }
-  }
-  if(severity==='P0'){
-    html+=`<div style="color:#c62828"><strong>明确高危症状，禁止门店操作</strong></div>`;
-  }else if(severity==='P1'){
-    html+=`<div style="color:#e65100">风险升高，需医疗评估后决定</div>`;
-  }else if(needClar){
-    html+=`<div>需要补充症状细节以判断是否适合门店服务</div>`;
-  }else{
-    html+=`<div>评估当前症状对应的门店操作方向</div>`;
-  }
-  html+=`</div></div>`;
-
-  // ── 当前服务状态 ──
-  html+=`<div class="result-card">
-    <div class="result-card-header" style="color:#6a1b9a">🛡 当前服务状态</div>
-    <div class="result-card-body" style="font-size:13px">`;
-  if(perm==='blocked'||severity==='P0'){
-    html+=`<div style="color:#c62828"><strong>⛔ 已阻断</strong> — 禁止门店服务，建议立即就医</div>`;
-  }else if(perm==='limited'){
-    html+=`<div style="color:#e65100"><strong>⚠️ 受限</strong> — 仅低风险服务，最多3项</div>`;
-  }else if(needClar){
-    html+=`<div style="color:#f57f17"><strong>📋 待补充确认</strong> — 暂不生成操作建议</div>`;
-  }else{
-    const svcs=data.allowed_services||[];
-    html+=`<div style="color:#2e7d32"><strong>✅ 可服务</strong> — ${svcs.length?svcs.join(', '):'常规评估'}</div>`;
-  }
-  html+=`<div style="margin-top:4px;font-size:11px;color:var(--gray)">`;
-  html+=`权限: ${perm||'allow'} | 图片: ${hasImg?'允许':'禁止'} | 服务: ${data.allowed_services?.length||0}条`;
-  if(severity) html+=` | 严重度: ${severity}`;
-  html+=`</div></div></div>`;
-
-  el.innerHTML=html;
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// 技师百科追问
-// ═══════════════════════════════════════════════════════════════════
 async function knowledgeAsk(){
-  const q=document.getElementById('knowledge-q').value.trim();
-  if(!q){alert('请输入问题');return}
-
-  const overlay=document.getElementById('knowledge-overlay');
-  const body=document.getElementById('ko-body');
-  overlay.classList.add('show');
-  body.innerHTML='<div style="text-align:center;padding:20px;color:var(--gray)">查询中…</div>';
-
+  const q=document.getElementById('dev-kb').value.trim();if(!q){alert('请输入问题');return}
   try{
-    const resp=await fetch('/agent/knowledge-ask',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        session_id:currentSessionId,
-        question:q,
-        current_case_context:{text:document.getElementById('input-text').value.trim(),facts:getFacts()},
-        role:currentRole,
-      }),
-    });
-    const data=await resp.json();
-
-    if(data.resume_token){
-      currentResumeToken=data.resume_token;
-      document.getElementById('btn-resume').style.display='';
-    }
-
-    body.innerHTML=renderKnowledgeOverlay(data);
-
-    // 同步 checkbox（case_fact_update）
-    if(data.updated_facts&&data.replan_required){
-      Object.entries(data.updated_facts).forEach(([k,v])=>{
-        const cb=document.querySelector(`#facts-grid input[value="${k}"]`);
-        if(cb){cb.checked=!!v;cb.dispatchEvent(new Event('change'));}
-      });
-    }
-  } catch(err){
-    body.innerHTML=`<div class="warning-item">查询失败：${esc(err.message)}</div>`;
-  }
+    const resp=await fetch('/agent/knowledge-ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:curSid,question:q,current_case_context:{text:document.getElementById('dev-in').value.trim(),facts:getFacts()},role:curRole})});
+    const d=await resp.json(),kc=d.knowledge_card||{};
+    let h='<div style="padding:10px;font-size:12px"><b>'+esc(q)+'</b><br><br>'+esc(kc.answer_text||'暂无');
+    if(kc.sources?.length)h+='<br><br><small style="color:var(--gray)">来源: '+kc.sources.map(s=>s.display_name||'').join(', ')+'</small>';
+    h+='</div>';
+    document.getElementById('dt-cust').innerHTML=h;document.getElementById('dt-cust').style.display='block';devTab('cust');
+  }catch(e){alert('失败: '+e.message);}
 }
 
-function renderKnowledgeOverlay(data){
-  const it=data.interrupt_type;
-  if(it==='workflow_command'){
-    return `<div class="safety-msg">工作流指令：<strong>${esc(data.workflow_action||'')}</strong></div>`;
-  }
-  if(it==='case_fact_update'){
-    const facts=data.updated_facts||{};
-    const changed=Object.entries(facts).filter(([,v])=>v).map(([k])=>k).join('、')||'无变化';
-    return `<div style="background:var(--green-l);border-radius:7px;padding:10px;font-size:12px;color:var(--green)">
-      📝 新增病例事实：${esc(changed)}
-      ${data.replan_required?'<br><strong>⚡ 请点击"恢复评估"重新分析</strong>':''}
-    </div>`;
-  }
-  const kc=data.knowledge_card;
-  if(!kc) return '';
-  if(kc.data_gap){
-    return `<div class="data-gap-notice"><strong>知识缺口</strong><br>${esc(kc.data_gap_message)}</div>`;
-  }
-  let html=`<div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px">${esc(kc.entity_name||'')}</div>
-    <div style="font-size:12px;line-height:1.7;white-space:pre-wrap;color:var(--text)">${esc(kc.answer_text||'')}</div>`;
-  if(kc.sources?.length){
-    html+=`<div style="margin-top:8px;font-size:10px;color:var(--gray)">
-      ${kc.sources.slice(0,3).map(s=>`<span class="tag gray" style="font-size:10px">${esc(s.display_name||s.node_id)}</span>`).join(' ')}
-    </div>`;
-  }
-  html+=`<div style="margin-top:8px;font-size:10px;color:var(--gray);font-style:italic">⚠ 仅供参考，不替代诊断</div>`;
-  return html;
-}
-
-function closeKnowledgeOverlay(){
-  document.getElementById('knowledge-overlay').classList.remove('show');
-}
-
-function resumeAssist(){
-  document.getElementById('btn-resume').style.display='none';
-  currentResumeToken='';
-  closeKnowledgeOverlay();
-  analyze();
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// 工具函数
-// ═══════════════════════════════════════════════════════════════════
-function esc(s){
-  if(s===null||s===undefined) return '';
-  return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;').replace(/\n/g,'<br>');
-}
-
-// Enter 提交
-document.getElementById('input-text').addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();analyze()}
-});
+(function(){
+  const fa=['progressive_weakness','gait_instability','bowel_bladder_abnormality','fever','major_trauma','night_pain'];
+  const la=['进行性无力','步态不稳','大小便异常','发热','明显外伤','夜间痛醒'];
+  const g=document.getElementById('dev-facts-g');if(!g)return;
+  fa.forEach((k,i)=>{const d=document.createElement('div');d.className='fact-item';d.dataset.key=k;d.textContent=la[i];d.onclick=function(){this.classList.toggle('checked')};g.appendChild(d);});
+})();
 </script>
 </body>
 </html>

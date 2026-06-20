@@ -19,7 +19,7 @@ def test_demo_page_contains_title():
     resp = client.get("/demo")
     content = resp.text
     assert "颐而康" in content, "页面缺少标题"
-    assert "辅助" in content, "页面缺少副标题"
+    assert "疼痛服务助手" in content, "页面缺少副标题"
 
 
 def test_demo_page_contains_footer_disclaimer():
@@ -42,19 +42,18 @@ def test_demo_page_has_preset_cases():
     """/demo 必须包含7个预设案例按钮"""
     resp = client.get("/demo")
     content = resp.text
-    assert "案例1" in content
-    assert "案例7" in content
-    assert "大小便" in content, "Case4 关键词不在页面"
-    assert "没有改善" in content, "Case7 关键词不在页面"
+    assert "腰痛伴腿麻" in content, "预设案例缺失"
+    assert "大小便" in content, "大小便关键词不在页面"
+    assert "肿瘤史" in content, "肿瘤史关键词不在页面"
 
 
 def test_demo_page_has_three_columns():
     """/demo 必须有三栏布局标志"""
     resp = client.get("/demo")
     content = resp.text
-    assert "col-left" in content or "input-text" in content, "缺少输入栏"
-    assert "col-mid" in content or "trace" in content, "缺少轨迹栏"
-    assert "col-right" in content or "result" in content, "缺少结果栏"
+    assert "main-input" in content or "input-text" in content, "缺少输入栏"
+    assert "cust-main" in content or "trace" in content or "customer" in content, "缺少结果栏"
+    assert "cust-next" in content or "result" in content, "缺少建议栏"
 
 
 def test_demo_page_calls_agent_assist():
