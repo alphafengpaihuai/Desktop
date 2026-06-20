@@ -1,0 +1,13 @@
+﻿alias_id,alias,alias_type,target_entity_id,target_type,disease_key,canonical_name,ambiguity_count,review_status,source_record_id
+ALS_38084284dd14d4,连续做了几次没有改善,复盘/时间表达,FUP_13c7c6dc2da724,FollowupRule,,RR009,1,NEED_REVIEW,SRC_c93fc322e98ca8
+ALS_13da6dd57c4f51,连续两次效果不稳定,复盘/时间表达,FUP_13c7c6dc2da724,FollowupRule,,RR009,1,NEED_REVIEW,SRC_c93fc322e98ca8
+ALS_22b649d9c41ef8,做完很快又反复,复盘/时间表达,FUP_13c7c6dc2da724,FollowupRule,,RR009,1,NEED_REVIEW,SRC_c93fc322e98ca8
+ALS_d8073cdfeec3eb,做了几次没效果,复盘/时间表达,FUP_603f66460aa755,FollowupRule,,RR001,1,NEED_REVIEW,SRC_7566bd098fad8f
+ALS_3457ae583f860f,改善不到一半,复盘/时间表达,FUP_603f66460aa755,FollowupRule,,RR001,1,NEED_REVIEW,SRC_7566bd098fad8f
+ALS_2054d34e51f3db,今天反而更痛,复盘/时间表达,FUP_046f15123cd354,FollowupRule,,RR011,1,NEED_REVIEW,SRC_93602ac3bb85a8
+ALS_5654474174d9ea,越做越痛,复盘/时间表达,FUP_046f15123cd354,FollowupRule,,RR011,1,NEED_REVIEW,SRC_93602ac3bb85a8
+ALS_0f9e19a78b00ee,已经影响睡眠,复盘/时间表达,FUP_046f15123cd354,FollowupRule,,RR011,1,NEED_REVIEW,SRC_93602ac3bb85a8
+ALS_7912db020ade51,已经影响走路,复盘/时间表达,FUP_046f15123cd354,FollowupRule,,RR011,1,NEED_REVIEW,SRC_93602ac3bb85a8
+ALS_54dfc1be50174d,服务中出现无力,复盘/时间表达,FUP_97baf8b319ea51,FollowupRule,,RR010,1,NEED_REVIEW,SRC_c6dd3eea8acc49
+ALS_b9624e0f90c02a,服务后新发麻木,复盘/时间表达,FUP_97baf8b319ea51,FollowupRule,,RR010,1,NEED_REVIEW,SRC_c6dd3eea8acc49
+ALS_f1d3560497370a,问着问着发现大小便异常,复盘/时间表达,FUP_c23456c7c4d460,FollowupRule,,RR002,1,NEED_REVIEW,SRC_91bced411c3b9b

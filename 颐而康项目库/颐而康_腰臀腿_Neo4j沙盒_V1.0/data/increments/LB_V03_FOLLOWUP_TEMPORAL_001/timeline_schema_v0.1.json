@@ -1,0 +1,320 @@
+{
+  "schema_name": "customer_timeline_v0.1",
+  "graph_scope": "customer_timeline",
+  "graph_version": "v0.1",
+  "storage_policy": "append_only",
+  "nodes": [
+    {
+      "node_type": "Customer",
+      "display_name": "顾客主体",
+      "primary_id": "customer_id",
+      "description": "长期主体，仅存最小必要标识；避免在知识图谱中存敏感明文",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "Case",
+      "display_name": "个案/问题线",
+      "primary_id": "case_id",
+      "description": "同一顾客围绕某一主诉形成的长期问题线",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "ServiceSession",
+      "display_name": "一次接待/服务会话",
+      "primary_id": "session_id",
+      "description": "一次到店、远程咨询或回访的会话容器",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "ConversationTurn",
+      "display_name": "对话轮次",
+      "primary_id": "turn_id",
+      "description": "用于随时打断、恢复、追问和事实补丁",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "SymptomState",
+      "display_name": "症状状态",
+      "primary_id": "symptom_state_id",
+      "description": "记录本次症状、程度、部位、阳性/阴性和时间",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "FunctionalState",
+      "display_name": "功能状态",
+      "primary_id": "functional_state_id",
+      "description": "记录睡眠、行走、工作、负重、活动受限等",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "InterventionRecord",
+      "display_name": "干预记录",
+      "primary_id": "intervention_id",
+      "description": "记录门店白名单内实际执行内容，不等同医疗处方",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "OutcomeRecord",
+      "display_name": "结果记录",
+      "primary_id": "outcome_id",
+      "description": "记录当次及24–72小时后的改善、无效、加重或异常",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "FollowupRecord",
+      "display_name": "回访记录",
+      "primary_id": "followup_id",
+      "description": "记录回访时间、主观变化、新事实及是否需要升级",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    },
+    {
+      "node_type": "DecisionSnapshot",
+      "display_name": "决策快照",
+      "primary_id": "decision_id",
+      "description": "保存当时facts、规则命中、双路由和来源，不回写历史",
+      "write_policy": "append_only",
+      "graph_scope": "customer_timeline",
+      "graph_version": "v0.1"
+    }
+  ],
+  "relations": [
+    {
+      "relation_type": "HAS_CASE",
+      "source_type": "Customer",
+      "target_type": "Case",
+      "description": "顾客拥有问题线",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "HAS_SESSION",
+      "source_type": "Case",
+      "target_type": "ServiceSession",
+      "description": "问题线包含多次会话",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "HAS_TURN",
+      "source_type": "ServiceSession",
+      "target_type": "ConversationTurn",
+      "description": "会话包含多轮对话",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "OBSERVED",
+      "source_type": "ServiceSession",
+      "target_type": "SymptomState",
+      "description": "本次观察到症状状态",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "OBSERVED",
+      "source_type": "ServiceSession",
+      "target_type": "FunctionalState",
+      "description": "本次观察到功能状态",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "RECEIVED",
+      "source_type": "ServiceSession",
+      "target_type": "InterventionRecord",
+      "description": "本次接受何种门店干预",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "RESULTED_IN",
+      "source_type": "InterventionRecord",
+      "target_type": "OutcomeRecord",
+      "description": "干预后的结果",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "HAS_FOLLOWUP",
+      "source_type": "ServiceSession",
+      "target_type": "FollowupRecord",
+      "description": "本次服务对应回访",
+      "cardinality": "1:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "FOLLOWS",
+      "source_type": "ServiceSession",
+      "target_type": "ServiceSession",
+      "description": "后一次会话跟随前一次",
+      "cardinality": "N:1",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "COMPARED_WITH",
+      "source_type": "SymptomState",
+      "target_type": "SymptomState",
+      "description": "新状态与历史状态比较",
+      "cardinality": "N:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "COMPARED_WITH",
+      "source_type": "FunctionalState",
+      "target_type": "FunctionalState",
+      "description": "新功能状态与历史比较",
+      "cardinality": "N:N",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "SUPERSEDES",
+      "source_type": "DecisionSnapshot",
+      "target_type": "DecisionSnapshot",
+      "description": "新决策替代旧决策，但旧决策保留",
+      "cardinality": "N:1",
+      "write_policy": "append_only"
+    },
+    {
+      "relation_type": "TRIGGERS_REEVALUATION",
+      "source_type": "FollowupRecord",
+      "target_type": "FollowupRule",
+      "description": "回访事实触发复盘规则",
+      "cardinality": "N:N",
+      "write_policy": "rule_driven"
+    },
+    {
+      "relation_type": "UPGRADES_TO",
+      "source_type": "FollowupRule",
+      "target_type": "StoreRoute/MedicalRoute",
+      "description": "规则升级到门店或医疗路径",
+      "cardinality": "N:N",
+      "write_policy": "rule_driven"
+    }
+  ],
+  "required_fields": [
+    {
+      "field_name": "event_time",
+      "data_type": "datetime",
+      "meaning": "事情实际发生时间",
+      "requirement": "required_for_event",
+      "note": "例：三天前开始腿麻"
+    },
+    {
+      "field_name": "recorded_at",
+      "data_type": "datetime",
+      "meaning": "录入系统时间",
+      "requirement": "required",
+      "note": "不得与event_time混同"
+    },
+    {
+      "field_name": "valid_from",
+      "data_type": "datetime",
+      "meaning": "该状态开始有效时间",
+      "requirement": "optional",
+      "note": "用于持续状态"
+    },
+    {
+      "field_name": "valid_to",
+      "data_type": "datetime",
+      "meaning": "该状态结束有效时间",
+      "requirement": "optional",
+      "note": "未知则为空"
+    },
+    {
+      "field_name": "session_id",
+      "data_type": "string",
+      "meaning": "所属会话ID",
+      "requirement": "required",
+      "note": "跨轮次保持"
+    },
+    {
+      "field_name": "case_id",
+      "data_type": "string",
+      "meaning": "所属个案ID",
+      "requirement": "required",
+      "note": "长期问题线"
+    },
+    {
+      "field_name": "source",
+      "data_type": "enum",
+      "meaning": "customer/technician/system/import",
+      "requirement": "required",
+      "note": "来源角色"
+    },
+    {
+      "field_name": "operator",
+      "data_type": "string",
+      "meaning": "记录人或系统",
+      "requirement": "required",
+      "note": "可匿名化"
+    },
+    {
+      "field_name": "certainty",
+      "data_type": "enum",
+      "meaning": "deterministic/supported/candidate/experiential",
+      "requirement": "required",
+      "note": "沿用图谱确定性"
+    },
+    {
+      "field_name": "review_status",
+      "data_type": "enum",
+      "meaning": "READY/NEED_REVIEW",
+      "requirement": "required",
+      "note": "沿用审核状态"
+    },
+    {
+      "field_name": "graph_scope",
+      "data_type": "string",
+      "meaning": "customer_timeline",
+      "requirement": "required",
+      "note": "与静态知识图分层"
+    },
+    {
+      "field_name": "graph_version",
+      "data_type": "string",
+      "meaning": "v0.1",
+      "requirement": "required",
+      "note": "时间图谱版本"
+    },
+    {
+      "field_name": "facts_json",
+      "data_type": "json",
+      "meaning": "结构化事实快照",
+      "requirement": "required_for_decision",
+      "note": "不得覆盖旧快照"
+    },
+    {
+      "field_name": "source_record_ids",
+      "data_type": "list[string]",
+      "meaning": "来源追溯",
+      "requirement": "required_if_available",
+      "note": "支持审计"
+    }
+  ],
+  "safety_constraints": [
+    "静态医学知识图 low_back_core 与患者时间图 customer_timeline 分层存储",
+    "历史事件 append-only，不覆盖旧记录",
+    "DecisionSnapshot 不回写历史",
+    "只有结构化 facts 命中 TriageRule 后才能形成确定性红旗与双路由",
+    "FollowupRule 召回不等于规则命中",
+    "顾客隐私字段最小化并避免明文扩散"
+  ]
+}

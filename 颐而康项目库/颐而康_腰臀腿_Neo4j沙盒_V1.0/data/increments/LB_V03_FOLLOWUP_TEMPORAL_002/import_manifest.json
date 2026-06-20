@@ -1,0 +1,71 @@
+{
+  "batch_id": "LB_V04_DIAG_EVIDENCE_002",
+  "batch_name": "腰臀腿图谱V0.4_诊断鉴别疗程预后增强第二批",
+  "created_at": "2026-06-20T00:03:01.772815+00:00",
+  "depends_on": [
+    "low_back_core v0.2",
+    "LB_V03_FOLLOWUP_TEMPORAL_001 recommended"
+  ],
+  "target_graph_scope": "low_back_core",
+  "target_graph_version": "v0.4",
+  "import_mode": "MERGE_UPSERT",
+  "counts": {
+    "core_diseases": 41,
+    "nodes_upsert": 912,
+    "edges_upsert": 1119,
+    "existing_nodes": 627,
+    "derived_nodes": 285,
+    "existing_edges": 690,
+    "derived_edges": 429,
+    "mapped_differential_disease_edges": 63,
+    "unmapped_differential_items": 287,
+    "sources_increment": 381,
+    "coverage_gap_rows": 2,
+    "manual_review_items": 714,
+    "blocking_conflicts": 0
+  },
+  "node_type_distribution": {
+    "DifferentialPoint": 350,
+    "Prognosis": 114,
+    "DiagnosticCriterion": 114,
+    "DiseaseDirection": 43,
+    "EvidenceSource": 6,
+    "EvidenceProfile": 41,
+    "ExpectedCourse": 79,
+    "ReassessmentWindow": 91,
+    "CourseStage": 5,
+    "Investigation": 69
+  },
+  "relation_type_distribution": {
+    "HAS_DIAGNOSTIC_CRITERION": 114,
+    "HAS_DIFFERENTIAL_POINT": 350,
+    "HAS_PROGNOSIS": 114,
+    "SUPPORTED_BY": 112,
+    "HAS_EVIDENCE_PROFILE": 41,
+    "HAS_EXPECTED_COURSE": 79,
+    "REQUIRES_REASSESSMENT_AFTER": 91,
+    "HAS_COURSE_STAGE": 86,
+    "REQUIRES_TEST": 69,
+    "DIFFERENTIATES_FROM": 63
+  },
+  "safety": {
+    "no_medical_diagnosis_generated": true,
+    "no_route_generated_by_evidence_nodes": true,
+    "new_items_need_review": true,
+    "source_trace_complete": true,
+    "orphan_endpoint_count": 0,
+    "dangerous_service_permission_added": false
+  },
+  "files": {
+    "nodes": "nodes_upsert.csv",
+    "edges": "edges_upsert.csv",
+    "sources": "sources_increment.csv",
+    "coverage": "diagnosis_coverage.csv",
+    "structured_evidence": "structured_evidence_nodes.csv",
+    "differential_mapping": "differential_disease_mapping.csv",
+    "unmapped_differentials": "unmapped_differentials.csv",
+    "coverage_gaps": "coverage_gaps.csv",
+    "manual_review": "manual_review.csv",
+    "conflicts": "conflicts.csv"
+  }
+}

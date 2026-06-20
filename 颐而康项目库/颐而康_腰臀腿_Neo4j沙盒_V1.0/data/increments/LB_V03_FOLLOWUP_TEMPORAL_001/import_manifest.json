@@ -1,0 +1,46 @@
+{
+  "batch_id": "LB_V03_FOLLOWUP_TEMPORAL_001",
+  "batch_name": "腰臀腿图谱V0.3_复盘规则与时间图谱第一批",
+  "created_at": "2026-06-19T23:33:52.240370+00:00",
+  "source_graph_version": "V1.1 full graph / V9.2.2P_PLUS_PATCH3_RUNTIME_MINIMAL",
+  "target_graph_scope": "low_back_core",
+  "target_graph_version": "v0.3",
+  "import_mode": "MERGE_UPSERT",
+  "import_files": {
+    "nodes": "nodes_upsert.csv",
+    "edges": "edges_upsert.csv",
+    "aliases": "aliases_increment.csv",
+    "sources": "sources_increment.csv"
+  },
+  "counts": {
+    "nodes_upsert": 29,
+    "edges_upsert": 81,
+    "existing_edges_extracted": 24,
+    "derived_applies_to_edges": 57,
+    "aliases_increment": 12,
+    "sources_increment": 173,
+    "manual_review_items": 81,
+    "blocking_conflicts": 0
+  },
+  "node_type_distribution": {
+    "FollowupRule": 15,
+    "MedicalRoute": 2,
+    "StoreRoute": 4,
+    "ExpertExperience": 4,
+    "BodyRegion": 4
+  },
+  "relation_type_distribution": {
+    "REQUIRES_FOLLOWUP": 4,
+    "UPGRADES_TO": 20,
+    "APPLIES_TO": 57
+  },
+  "safety": {
+    "followup_rule_recall_only": true,
+    "applies_to_does_not_confirm_rule": true,
+    "no_new_medical_diagnosis": true,
+    "no_unsafe_service_permission_added": true,
+    "historical_status_preserved": true,
+    "customer_timeline_imported_to_low_back_core": false
+  },
+  "timeline_note": "timeline_schema_v0.1.json/审核总表仅定义运行时Schema；本批不向low_back_core写入患者事件。"
+}

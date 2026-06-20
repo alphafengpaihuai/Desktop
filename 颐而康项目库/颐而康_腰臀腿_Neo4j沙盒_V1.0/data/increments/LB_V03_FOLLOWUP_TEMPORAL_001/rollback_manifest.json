@@ -1,0 +1,19 @@
+{
+  "batch_id": "LB_V03_FOLLOWUP_TEMPORAL_001",
+  "rollback_strategy": "DELETE_BY_BATCH_ID",
+  "recommended_node_stamp": {
+    "graph_scope": "low_back_core",
+    "graph_version": "v0.3",
+    "batch_id": "LB_V03_FOLLOWUP_TEMPORAL_001"
+  },
+  "recommended_edge_stamp": {
+    "graph_scope": "low_back_core",
+    "graph_version": "v0.3",
+    "batch_id": "LB_V03_FOLLOWUP_TEMPORAL_001"
+  },
+  "cypher": [
+    "MATCH ()-[r]->() WHERE r.batch_id = $batch_id DELETE r",
+    "MATCH (n:YikangSandbox) WHERE n.batch_id = $batch_id AND NOT (n)--() DELETE n"
+  ],
+  "warning": "节点采用MERGE_UPSERT；对于原已存在节点，不应通过batch_id回滚删除，只回滚本批新建节点和本批关系。导入器必须记录created_new。"
+}

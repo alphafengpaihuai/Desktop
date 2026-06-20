@@ -1,0 +1,27 @@
+{
+  "batch_id": "LB_V04_DIAG_EVIDENCE_002",
+  "new_node_types": {
+    "EvidenceProfile": "疾病级诊断、鉴别、预后与来源的结构化证据档案",
+    "Investigation": "查体、影像、实验室或专科评估要求",
+    "CourseStage": "急性、慢性、反复、进展、恢复等通用病程阶段",
+    "ExpectedCourse": "预期病程、恢复趋势或慢性进展说明",
+    "ReassessmentWindow": "复评、转诊或重新判断的时间/条件阈值"
+  },
+  "new_relation_types": {
+    "HAS_EVIDENCE_PROFILE": "DiseaseDirection → EvidenceProfile",
+    "REQUIRES_TEST": "DiseaseDirection → Investigation",
+    "HAS_COURSE_STAGE": "DiseaseDirection → CourseStage",
+    "HAS_EXPECTED_COURSE": "DiseaseDirection → ExpectedCourse",
+    "REQUIRES_REASSESSMENT_AFTER": "DiseaseDirection → ReassessmentWindow",
+    "DIFFERENTIATES_FROM": "DiseaseDirection → DiseaseDirection"
+  },
+  "constraints": [
+    "新节点与新边全部 NEED_REVIEW",
+    "DIFFERENTIATES_FROM 仅由唯一精确病名/别名映射产生",
+    "CourseStage 表示疾病可能存在的病程阶段，不代表当前顾客阶段",
+    "ExpectedCourse 只作群体病程参考，不作个体疗效承诺",
+    "ReassessmentWindow 不能直接形成 StoreRoute 或 MedicalRoute",
+    "最终分流仍由 TriageRule / FollowupRule / RouteDecisionRule 控制",
+    "普通技师端不得输出确诊、诊断结果或疗效保证"
+  ]
+}

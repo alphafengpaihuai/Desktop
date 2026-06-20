@@ -1,0 +1,14 @@
+{
+  "batch_id": "LB_V04_DIAG_EVIDENCE_002",
+  "rollback_strategy": "DELETE_CREATED_RELATIONS_AND_NEW_NODES_BY_BATCH",
+  "requirements": [
+    "导入器必须区分 created_new 与 matched_existing",
+    "已存在的 DiseaseDirection / DiagnosticCriterion / DifferentialPoint / Prognosis 不可回滚删除",
+    "新关系均写 batch_id",
+    "新派生节点均写 batch_id 或 attributes_json.batch_id"
+  ],
+  "cypher_template": [
+    "MATCH ()-[r]->() WHERE r.batch_id = $batch_id DELETE r",
+    "MATCH (n:YikangSandbox) WHERE n.batch_id = $batch_id AND n.created_new = true AND NOT (n)--() DELETE n"
+  ]
+}
