@@ -38,6 +38,14 @@ _BENIGN = [
     "颈部", "肩部", "背部",
 ]
 
+# 顾客自述病史关键词（记为 patient_reported_history，非当前诊断）
+_MEDICAL_HISTORY = [
+    "腰椎间盘突出", "椎间盘突出", "腰椎管狭窄", "腰椎滑脱",
+    "脊柱侧弯", "骨质增生", "关节炎", "骨质疏松",
+    "陈旧性骨折", "手术史", "肿瘤史", "肿瘤", "癌症",
+    "糖尿病", "高血压", "心脏病",
+]
+
 # 复诊/未改善词（触发 GET_FOLLOWUP_RULES）
 _FOLLOWUP = [
     "没有改善", "没改善", "效果不好", "没效果", "无效",
@@ -133,10 +141,27 @@ def classify_terms(text: str, facts: dict) -> NormalizedInput:
         if not covered:
             neg_final.append(n)
 
+    # ── positive 去重: 留最长、去子串，同一 canonical 只留一条 ──
+    pos_dedup = []
+    for p in sorted(set(positive), key=lambda x: -len(x)):
+        # 跳过已被更长词包含的子串
+        if any(p != other and p in other for other in pos_dedup):
+            continue
+        pos_dedup.append(p)
+    # 恢复原始出现顺序
+    pos_final = [p for p in positive if p in pos_dedup]
+
+    # ── 提取顾客自述病史 ──
+    medical_history = []
+    for kw in _MEDICAL_HISTORY:
+        if kw in text and not _is_negated(kw):
+            medical_history.append(kw)
+
     return NormalizedInput(
-        positive_terms=positive[:10],
+        positive_terms=pos_final[:10],
         negative_terms=neg_final[:10],
         ambiguous_terms=list(ambiguous)[:5],
+        medical_history_terms=medical_history[:5],
         facts=facts or {},
     )
 

@@ -67,6 +67,7 @@ class NormalizedInput(BaseModel):
     positive_terms: list[str] = Field(default_factory=list)
     negative_terms: list[str] = Field(default_factory=list)
     ambiguous_terms: list[str] = Field(default_factory=list)
+    medical_history_terms: list[str] = Field(default_factory=list)
     facts: dict = Field(default_factory=dict)
     red_flag_severity: str = ""  # "P0" | "P1" | "P2" | "pending" | ""（确定性 Planner 赋值）
 
