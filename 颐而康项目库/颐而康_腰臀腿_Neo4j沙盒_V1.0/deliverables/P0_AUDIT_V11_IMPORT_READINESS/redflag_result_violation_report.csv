@@ -1,0 +1,3 @@
+issue_id,severity,rule,description,evidence,status
+B03,BLOCKER,red_flag_result语义污染,RouteDecisionRule RD03污染red_flag_result语义,red_flag_result=pending_question,BLOCKER
+B04,BLOCKER,红旗未知时不应放行技师卡,RouteDecisionRule RD08在suspect/unknown任意时仍允许技师卡,red_flag_suspect=any; unknown_required_fields=any; allow_if_whitelist,BLOCKER

@@ -1,0 +1,22 @@
+relative_path,file_type,size,sha256,last_modified,is_runtime_loaded,notes
+app/main.py,fastapi_entry,29128,b627ff0c401e8599,2026-06-20T09:02:44.543553+00:00,runtime_loaded,FastAPI入口
+app/config.py,config,1242,1fdbadf1a5509101,2026-06-20T00:27:02.231584+00:00,runtime_loaded,全局配置
+app/schemas.py,pydantic,4502,a339f66e634efd80,2026-06-20T05:48:14.688142+00:00,runtime_loaded,请求/响应模型
+app/graph_retriever.py,graph,14758,8efb9240ed61a778,2026-06-20T00:26:58.138943+00:00,runtime_loaded,图谱检索
+app/safety_validator.py,safety,2647,37f8c14522e34089,2026-06-19T14:14:46.250646+00:00,runtime_loaded,安全验证
+app/semantic_matcher.py,text,3500,e643d42975b462d3,2026-06-19T14:40:40.903751+00:00,runtime_loaded,语义匹配
+app/neo4j_client.py,db,1782,b9d6151a5abcc13b,2026-06-20T00:16:02.284788+00:00,runtime_loaded,Neo4j客户端
+app/cypher_templates.py,cypher,11804,3572c8c196876f36,2026-06-20T00:18:18.387146+00:00,runtime_loaded,Cypher模板
+app/trace_builder.py,trace,396,2fba5fd20ac228cb,2026-06-19T14:14:33.793881+00:00,runtime_loaded,追溯构建
+app/agent/__init__.py,agent,20,c0b39807231979c2,2026-06-19T14:56:16.496424+00:00,runtime_loaded,Agent包
+app/agent/schemas.py,agent_pydantic,10828,c009795d1675d12a,2026-06-20T09:02:10.756931+00:00,runtime_loaded,Agent模型
+app/agent/planner.py,redflag_logic,11318,4915c2ea0679bbb4,2026-06-19T14:57:57.272865+00:00,runtime_loaded,Planner
+app/agent/executor.py,executor,8572,6a93d00b9cdf15d5,2026-06-19T15:11:48.289281+00:00,runtime_loaded,执行器
+app/agent/stop_policy.py,stop,1292,6537e29807c98218,2026-06-19T14:58:43.006998+00:00,runtime_loaded,停止策略
+app/agent/response_builder.py,card_builder,11058,ab291c2e371cf7d1,2026-06-20T09:07:39.632271+00:00,runtime_loaded,卡构建
+app/agent/knowledge.py,knowledge,14324,9af9b6a0cc04bb01,2026-06-19T15:51:23.043409+00:00,runtime_loaded,技师百科
+app/agent/image_retriever.py,image,8352,eafd301105742f39,2026-06-20T09:01:53.355894+00:00,runtime_loaded,图片检索
+app/agent/graph_builder.py,graph_build,17832,d848d7e9c10247d5,2026-06-20T00:21:13.752118+00:00,runtime_loaded,推理图
+app/agent/tool_registry.py,tools,5438,cb134742c64747e2,2026-06-19T14:57:01.425518+00:00,runtime_loaded,工具注册
+data/anatomy_images/image_manifest.csv,manifest,22320,d72ceb205eaf2726,2026-06-20T09:07:10.446616+00:00,runtime_loaded,图片索引
+app/static/index.html,ui,65371,ade1af4417078975,2026-06-20T09:03:35.387015+00:00,runtime_loaded,Demo UI

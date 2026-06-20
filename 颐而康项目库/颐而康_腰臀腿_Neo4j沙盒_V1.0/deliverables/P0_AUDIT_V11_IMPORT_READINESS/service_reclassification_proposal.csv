@@ -1,0 +1,15 @@
+node_id,display_name,canonical_name,current_classification,proposed_classification,reason,needs_human_review
+SRV_85830b718b61c7,不能宣称治疗病种,不能宣称治疗病种,Service,PolicyRule,伪服务或禁限技术,True
+SRV_3c089d640caac4,强牵引,strong_traction,Service,ForbiddenAction,伪服务或禁限技术,True
+strong_traction,强牵引,强牵引,Service,ForbiddenAction,伪服务或禁限技术,True
+SRV_c0e542b7b707e2,无,无,Service,NoService,伪服务或禁限技术,True
+SRV_7910450ad0fa83,正骨强扳,bone_setting_forceful,Service,ForbiddenAction,伪服务或禁限技术,True
+bone_setting_forceful,正骨强扳,正骨强扳,Service,ForbiddenAction,伪服务或禁限技术,True
+SRV_6b34b6c32110d0,电针,electroacupuncture,Service,ForbiddenAction,伪服务或禁限技术,True
+electroacupuncture,电针,电针,Service,ForbiddenAction,伪服务或禁限技术,True
+SRV_8c059c982e6ed2,穴位注射,acupoint_injection,Service,ForbiddenAction,伪服务或禁限技术,True
+acupoint_injection,穴位注射,穴位注射,Service,ForbiddenAction,伪服务或禁限技术,True
+SRV_52c04f5f4a501d,药物处方,drug_prescription,Service,ForbiddenAction,伪服务或禁限技术,True
+drug_prescription,药物处方,药物处方,Service,ForbiddenAction,伪服务或禁限技术,True
+SRV_bcb8de25f946d6,针刺,needle_acupuncture,Service,ForbiddenAction,伪服务或禁限技术,True
+needle_acupuncture,针刺,针刺,Service,ForbiddenAction,伪服务或禁限技术,True

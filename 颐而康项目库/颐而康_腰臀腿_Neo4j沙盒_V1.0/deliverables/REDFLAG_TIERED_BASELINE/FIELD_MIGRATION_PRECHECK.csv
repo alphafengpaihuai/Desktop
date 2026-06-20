@@ -1,0 +1,10 @@
+field,now,prompt,excel,ui,dest,type,conflicts,risk
+red_flag_severity,NO,NO,YES(P0审核表),NO,AgentAssistResponse,NEW,无,LOW
+service_permission,NO,NO,NO,NO,AgentAssistResponse,NEW,无,LOW
+referral_timing,NO,NO,NO,NO,AgentAssistResponse,NEW,无,LOW
+allow_image,NO,NO,NO,NO,AgentAssistResponse,NEW,无,LOW
+stop_current_service,NO,NO,NO,NO,AgentAssistResponse,NEW,无,LOW
+need_retriage,NO,NO,NO,NO,AgentAssistResponse,NEW,无,LOW
+allowed_service_ids,PARTIAL,NO,NO,NO,AgentAssistResponse,UPGRADE,与allowed_services共存,LOW
+blocked_service_ids,PARTIAL,NO,NO,NO,AgentAssistResponse,UPGRADE,blocked_services已在RetrievalOutput,LOW
+stop_conditions,NO,NO,NO,NO,TechnicianCard,NEW,无,MEDIUM

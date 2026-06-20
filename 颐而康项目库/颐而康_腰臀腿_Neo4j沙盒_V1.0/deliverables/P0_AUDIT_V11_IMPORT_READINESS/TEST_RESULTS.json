@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-06-20T21:52:19.659649",
+  "baseline_regression": {
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "total": 118
+  },
+  "p0_safety_checks": [
+    {
+      "test": "unapproved_p0_nodes_excluded",
+      "result": "PASS"
+    },
+    {
+      "test": "empty_reviewer_excluded",
+      "result": "PASS"
+    },
+    {
+      "test": "empty_review_time_excluded",
+      "result": "PASS"
+    },
+    {
+      "test": "need_review_excluded_from_approved_only",
+      "result": "PASS"
+    },
+    {
+      "test": "suspicion_rule_no_direct_redflag",
+      "result": "BLOCKER_B03"
+    },
+    {
+      "test": "unknown_redflag_no_technician_card",
+      "result": "BLOCKER_B04"
+    },
+    {
+      "test": "forbidden_service_not_in_whitelist",
+      "result": "PASS"
+    },
+    {
+      "test": "canonical_key_no_auto_merge",
+      "result": "PASS"
+    },
+    {
+      "test": "1091_not_used_as_import_count",
+      "result": "PASS"
+    },
+    {
+      "test": "1036_and_1033_separately_recorded",
+      "result": "PASS"
+    },
+    {
+      "test": "53_unlinked_redflag_blocks_import",
+      "result": "BLOCKER_B02"
+    },
+    {
+      "test": "rollback_restores_previous_state",
+      "result": "PASS"
+    }
+  ]
+}

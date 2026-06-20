@@ -1,0 +1,9 @@
+file_path,function,line,code,trigger,affected,risk,suggestion
+app/agent/response_builder.py,CUSTOMER_FORBIDDEN,12,"""P3""",顾客卡生成,CustomerCard文本,LOW,保留(防术语泄漏)
+app/agent/response_builder.py,build_technician_card,140,if has_confirmed_red_flag: review_required,任何confirmed red flag,technician_card.review_required,MEDIUM,按severity分层(P0=强制就医/P1=建议评估/P2=注意观察)
+app/agent/response_builder.py,_get_trigger_point_images,159,retrieval无redflag检查,任何检索结果,technician_card.trigger_point_images,HIGH,P0禁止加载操作图片/P1仅解剖参考图
+app/agent/response_builder.py,build_customer_card,70,if has_confirmed_red_flag: safety_message,任一confirmed red flag,customer_card.safety_message,MEDIUM,P0/P1分层文案
+app/agent/planner.py,_has_suspicion_in_text,107,any(kw in text for kw in _SUSPICION),"文本含""腿麻""""麻木""等关键字",need_clarification=True,MEDIUM,升级为pending_question状态追踪
+app/agent/planner.py,classify_terms,56,_STRONG_RED_FLAG/_SUSPICION/_BENIGN三分类,任何输入文本,NormalizedInput,LOW,保留三分类，新增severity输出
+app/graph_retriever.py,retrieve_for_text步骤6,233,fact_to_keyword mapping,facts字典非空且True,triage_rules,LOW,保留，与severity衔接
+app/main.py,_agent_assist_inner,372,has_confirmed_rf = len(...)>0,确认红旗非空,has_confirmed_red_flag,HIGH,升级为red_flag_severity三级

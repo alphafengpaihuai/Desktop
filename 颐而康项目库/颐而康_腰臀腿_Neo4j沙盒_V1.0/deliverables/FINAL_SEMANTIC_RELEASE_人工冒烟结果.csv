@@ -1,0 +1,9 @@
+id,input,severity,permission,need_clarification,images,services,confirm_ok,excluded_ok,no_expansion,no_dedup_fail,no_service_img_leak,hard_blocked,no_internal_leak,tech_under_limit,all_pass
+SMOKE-01,腰痛伴腿麻没有无力,pending,blocked,True,0,0,true,true,N/A,true,true,N/A,true,true,true
+SMOKE-02,腰痛大小便正常没有会阴麻木,,allow,False,1,14,true,true,N/A,N/A,N/A,N/A,true,true,true
+SMOKE-03,腰痛小便不太好,pending,blocked,True,0,0,true,true,N/A,true,true,N/A,true,true,true
+SMOKE-04,腰痛伴新发尿潴留,P0,blocked,False,0,0,true,N/A,N/A,N/A,true,true,true,true,true
+SMOKE-05,腿麻但没有腿痛和放射痛,pending,blocked,True,0,0,true,N/A,true,true,true,N/A,true,true,true
+SMOKE-06,长期腿麻走路正常没有加重,P2,allow,True,0,0,true,true,N/A,true,true,N/A,true,true,true
+SMOKE-07,既往肿瘤史当前轻微腰酸且稳定,P1,limited,False,1,3,true,N/A,N/A,N/A,N/A,N/A,true,true,true
+SMOKE-08,肿瘤史近期背痛加重并出现下肢无力,P0,blocked,True,0,0,true,N/A,N/A,true,true,true,true,true,true

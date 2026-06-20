@@ -1,0 +1,2 @@
+issue_id,severity,rule,description,evidence,status
+B07,MAJOR,,,StoreRoute permission_review入边=0,MAJOR

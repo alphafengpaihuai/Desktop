@@ -368,16 +368,18 @@ async def _agent_assist_inner(req: AgentAssistRequest):
     # ── 5. 安全验证 ───────────────────────────────────────────────────────
     validated, engine_warnings = validate_retrieval_output(merged)
 
-    # ── 6. 判断红旗和路由 ─────────────────────────────────────────────────
-    has_confirmed_rf = len(validated.get("confirmed_red_flag_rules", [])) > 0
+    # ── 6. 判断红旗和路由（红旗分层改造: severity 来自 Planner）─────
+    severity = getattr(normalized, "red_flag_severity", "")
+    has_confirmed_rf = len(validated.get("confirmed_red_flag_rules", [])) > 0 or severity == "P0"
     has_medical = len(validated.get("medical_routes", [])) > 0
 
     store_routes, medical_routes, allowed_services, route_warnings = build_route_summary(
-        validated, req.facts or {}, engine_warnings
+        validated, req.facts or {}, engine_warnings,
+        severity=severity, need_clarification=plan.need_clarification,
     )
     all_warnings = list(set(route_warnings))
 
-    # ── 7. 构建双端结果卡 ─────────────────────────────────────────────────
+    # ── 7. 构建双端结果卡（红旗分层改造: 传递 severity）─────────
     customer_card = build_customer_card(
         normalized=normalized,
         retrieval=validated,
@@ -385,12 +387,14 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         clarification_target=plan.clarification_target,
         has_medical_route=has_medical or len(medical_routes) > 0,
         has_confirmed_red_flag=has_confirmed_rf,
+        severity=severity,
     )
     technician_card = build_technician_card(
         normalized=normalized,
         retrieval=validated,
         has_confirmed_red_flag=has_confirmed_rf,
         facts=req.facts or {},
+        severity=severity,
     )
 
     # ── 8. 来源追溯 ────────────────────────────────────────────────────────
@@ -456,8 +460,33 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         trace=friendly_trace,
         followup_data_gap=followup_data_gap,
         reasoning_graph=reasoning_graph,
+        # ── 红旗分层改造新增字段 ──
+        red_flag_severity=severity,
+        service_permission=_severity_to_permission(severity),
+        referral_timing=_severity_to_timing(severity),
+        allow_image=(severity not in ("P0", "pending") and not (has_confirmed_rf and not req.facts)),
+        stop_current_service=False,
+        need_retriage=False,
     )
 
+
+def _severity_to_permission(severity: str) -> str:
+    """红旗分层改造: severity → service_permission"""
+    if severity == "P0":
+        return "blocked"
+    if severity == "P1":
+        return "limited"
+    if severity in ("P2", ""):
+        return "allow"
+    return "blocked"
+
+def _severity_to_timing(severity: str) -> str:
+    """红旗分层改造: severity → referral_timing"""
+    if severity == "P0":
+        return "immediate"
+    if severity == "P1":
+        return "within_24h"
+    return ""
 
 def _clarification_question(target: str | None) -> str | None:
     if not target:

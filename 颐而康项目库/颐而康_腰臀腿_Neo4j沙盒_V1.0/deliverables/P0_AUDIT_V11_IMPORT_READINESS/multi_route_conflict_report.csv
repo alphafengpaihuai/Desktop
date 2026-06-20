@@ -1,0 +1,2 @@
+issue_id,severity,rule,description,evidence,status
+B05,BLOCKER,FollowupRule同时升级两个医疗路由无互斥,FollowupRule RR004同时升级两个医疗路由,UPGRADES_TO clinic_review + hospital，无互斥条件,BLOCKER

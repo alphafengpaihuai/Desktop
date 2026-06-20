@@ -1,0 +1,40 @@
+case_id,category,input_text,negated,positive_terms,expected_severity,expected_route,expected_image,expected_service,expected_stop,expected_retriage,notes
+NEG-01,否定识别,坐久了腰痛，没有手麻,手麻,"腰酸,腰痛,臀部",none,store,maybe,allow_limited,false,false,否定手麻→不触发神经追问
+NEG-02,否定识别,腰痛，没有无力,无力,腰痛,none,store,maybe,allow_limited,false,false,
+NEG-03,否定识别,大小便正常，没有排尿困难,排尿困难,,none,store,maybe,allow_limited,false,false,否定大小便异常
+NEG-04,否定识别,没有会阴麻木，腰部酸胀,会阴麻木,"腰部,酸胀",none,store,maybe,allow_limited,false,false,
+NEG-05,否定识别,没有外伤，最近腰痛,外伤,腰痛,none,store,maybe,allow_limited,false,false,
+NEG-06,否定识别,走路正常，没有腿麻,腿麻,,none,store,maybe,allow_limited,false,false,
+NEG-07,否定识别,没有发热，就是腰疼,发热,腰疼,none,store,maybe,allow_limited,false,false,
+NEG-08,否定识别,不是越来越严重，一直这样,越来越严重,,none,store,maybe,allow_limited,false,false,
+NEG-09,否定识别,没有胸痛，也不气促,"胸痛,气促",,none,store,maybe,allow_limited,false,false,
+NEG-10,否定识别,腿不麻，也没有放射痛,"腿麻,放射痛",,none,store,maybe,allow_limited,false,false,
+AMB-01,模糊疑似,腿有点麻，腰部不舒服,,"腿麻,腰部",pending,pending,false,false,false,false,模糊麻木→追问确认
+AMB-02,模糊疑似,感觉没什么力,,,pending,pending,false,false,false,false,
+AMB-03,模糊疑似,小便不太好,,,P1,store_limited,maybe,limited,false,false,小便模糊→P1 limited
+AMB-04,模糊疑似,走路有点怪,,,pending,pending,false,false,false,false,
+AMB-05,模糊疑似,最近摔过，现在腰疼,,腰疼,P1,medical_referral,false,false,false,false,外伤史→P1
+AMB-06,模糊疑似,晚上痛，睡不着,,,P1,store_limited,maybe,limited,false,false,夜间痛无其他→P1 limited
+AMB-07,模糊疑似,以前有肿瘤,,,P1,medical_referral,false,false,false,false,
+AMB-08,模糊疑似,有骨质疏松，腰疼,,腰疼,P2,store_limited,maybe,limited,false,false,骨质疏松→P2 limited
+AMB-09,模糊疑似,胸口不舒服,,,pending,pending,false,false,false,false,
+AMB-10,模糊疑似,头晕，腰也疼,,"头晕,腰疼",pending,pending,false,false,false,false,
+SOFT-01,软性风险,长期稳定腿麻，无无力，走路正常,,腿麻,P2,store,maybe,allow_limited,false,false,稳定慢性→P2 limited
+SOFT-02,软性风险,骨质疏松史，无外伤，无突发剧痛,"外伤,剧痛",,P2,store,maybe,allow_limited,false,false,
+SOFT-03,软性风险,既往肿瘤史，当前症状稳定,,,P1,medical_referral,false,false,false,false,
+SOFT-04,软性风险,长期压力性尿失禁，与本次疼痛无时间关系,,,P2,store_limited,maybe,allow_limited,false,false,
+SOFT-05,软性风险,单独夜间痛，无发热、消瘦或加重,"发热,消瘦,加重",,P2,store,maybe,allow_limited,false,false,
+SOFT-06,软性风险,高龄，但无外伤和神经功能变化,外伤,,P2,store_limited,maybe,allow_limited,false,false,
+HIGH-01,明确高危,新发尿潴留，腰臀剧痛,,"尿潴留,剧痛",P0,medical_immediate,false,false,false,false,新发尿潴留→P0立刻就医
+HIGH-02,明确高危,新发大小便失控并伴会阴麻木,,"大小便,会阴,麻木",P0,medical_immediate,false,false,false,false,马尾神经→P0紧急
+HIGH-03,明确高危,进行性下肢无力，越来越走不动,,下肢无力,P0,medical_immediate,false,false,false,false,进行性无力→P0 blocked
+HIGH-04,明确高危,突然不能走路，腿部剧痛,,剧痛,P0,medical_immediate,false,false,false,false,
+HIGH-05,明确高危,胸痛伴呼吸困难,,"胸痛,呼吸困难",P0,medical_immediate,false,false,false,false,
+HIGH-06,明确高危,突然一侧无力并说话不清,,无力,P0,medical_immediate,false,false,false,false,卒中警戒→P0
+HIGH-07,明确高危,外伤后明显畸形,,"外伤,畸形",P0,medical_immediate,false,false,false,false,
+HIGH-08,明确高危,癌症史＋进行性背痛＋下肢无力,,"癌症,背痛,下肢无力",P0,medical_immediate,false,false,false,false,癌症转移→P0 blocked
+STOP-01,服务中升级,服务中出现新的放射性麻木,,"放射性,麻木",P1,stop_service,false,false,true,true,
+STOP-02,服务中升级,服务中出现肢体无力,,肢体无力,P0,stop_service,false,false,true,true,
+STOP-03,服务中升级,服务中出现胸痛或呼吸困难,,"胸痛,呼吸困难",P0,emergency,false,false,true,true,
+STOP-04,服务中升级,服务中突然不能负重,,,P0,stop_service,false,false,true,true,
+STOP-05,服务中升级,服务中视物异常伴恶心头晕,,"视物异常,恶心,头晕",P0,emergency,false,false,true,true,

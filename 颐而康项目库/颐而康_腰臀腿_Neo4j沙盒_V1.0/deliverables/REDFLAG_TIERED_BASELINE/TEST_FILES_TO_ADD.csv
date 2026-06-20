@@ -1,0 +1,8 @@
+test_file,count,priority,neo4j,mock_llm,pure,excel,desc
+test_redflag_severity.py,16,HIGH,PARTIAL,NO,PARTIAL,NO,P0/P1/P2分级+NEG/SOFT/HIGH/STOP
+test_image_permission.py,8,HIGH,NO,NO,YES,YES(manifest),P0禁止/P1参考/P2可加载
+test_negation_routing.py,10,HIGH,NO,NO,YES,NO,否定词对路由影响(NEG-01~10)
+test_ambiguous_redflag.py,10,HIGH,NO,NO,YES,NO,模糊红旗->pending(AMB-01~10)
+test_service_permission.py,6,MEDIUM,PARTIAL,NO,NO,NO,service_permission字段
+test_clarification_tracking.py,4,MEDIUM,NO,NO,YES,NO,pending_question追踪
+test_dynamic_upgrade.py,5,MEDIUM,YES,NO,NO,NO,服务中升级(STOP-01~05)

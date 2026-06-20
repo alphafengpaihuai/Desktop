@@ -1,0 +1,584 @@
+{
+  "01_审核总览": {
+    "data_rows": 20,
+    "num_columns": 4,
+    "header": [
+      "颐而康疼痛图谱｜P0首轮审核与复用差异核验 V1.1",
+      "",
+      "",
+      ""
+    ],
+    "header_row_idx": 0,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": null
+    },
+    "review_decision_dist": {
+      "_not_found": 20
+    },
+    "final_status_dist": {
+      "_not_found": 20
+    },
+    "reviewer_empty": 20,
+    "review_time_empty": 20,
+    "machine_vs_human_diff": 0,
+    "duplicate_pk_count": 0,
+    "duplicate_pks": [],
+    "null_counts": {
+      "col_0_颐而康疼痛图谱｜P0首轮审核与复用差异核": 0,
+      "col_1_": 1,
+      "col_2_": 6,
+      "col_3_": 20
+    }
+  },
+  "02_P0核心对象": {
+    "data_rows": 199,
+    "num_columns": 16,
+    "header": [
+      "node_id",
+      "node_type",
+      "canonical_name",
+      "display_name",
+      "subtype",
+      "description",
+      "attributes_json",
+      "out_relations",
+      "in_edge_count",
+      "machine_recommendation",
+      "risk_level",
+      "audit_comment",
+      "review_decision",
+      "reviewer",
+      "review_time",
+      "final_status"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": 12,
+      "final_status_col": 15,
+      "reviewer_col": 13,
+      "review_time_col": 14,
+      "machine_recommendation_col": 9,
+      "primary_key_col": 0
+    },
+    "review_decision_dist": {
+      "": 199
+    },
+    "final_status_dist": {
+      "": 199
+    },
+    "reviewer_empty": 199,
+    "review_time_empty": 199,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [],
+    "duplicate_pk_count": 0,
+    "null_counts": {
+      "col_0_node_id": 0,
+      "col_1_node_type": 0,
+      "col_2_canonical_name": 0,
+      "col_3_display_name": 0,
+      "col_4_subtype": 52,
+      "col_5_description": 51,
+      "col_6_attributes_json": 0,
+      "col_7_out_relations": 74,
+      "col_8_in_edge_count": 0,
+      "col_9_machine_recommendati": 0,
+      "col_10_risk_level": 0,
+      "col_11_audit_comment": 0,
+      "col_12_review_decision": 199,
+      "col_13_reviewer": 199,
+      "col_14_review_time": 199,
+      "col_15_final_status": 199
+    }
+  },
+  "03_红旗语义组169": {
+    "data_rows": 169,
+    "num_columns": 13,
+    "header": [
+      "group_id",
+      "semantic_text",
+      "raw_node_count",
+      "disease_count",
+      "subtype_counts",
+      "sample_node_ids",
+      "disease_keys",
+      "machine_recommendation",
+      "risk_level",
+      "audit_comment",
+      "review_decision",
+      "reviewer",
+      "review_time"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": 10,
+      "final_status_col": null,
+      "reviewer_col": 11,
+      "review_time_col": 12,
+      "machine_recommendation_col": 7,
+      "primary_key_col": 5
+    },
+    "review_decision_dist": {
+      "": 169
+    },
+    "final_status_dist": {
+      "_not_found": 169
+    },
+    "reviewer_empty": 169,
+    "review_time_empty": 169,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [],
+    "duplicate_pk_count": 0,
+    "null_counts": {
+      "col_0_group_id": 0,
+      "col_1_semantic_text": 0,
+      "col_2_raw_node_count": 0,
+      "col_3_disease_count": 0,
+      "col_4_subtype_counts": 0,
+      "col_5_sample_node_ids": 0,
+      "col_6_disease_keys": 54,
+      "col_7_machine_recommendati": 0,
+      "col_8_risk_level": 0,
+      "col_9_audit_comment": 0,
+      "col_10_review_decision": 169,
+      "col_11_reviewer": 169,
+      "col_12_review_time": 169
+    }
+  },
+  "04_疾病红旗矩阵": {
+    "data_rows": 361,
+    "num_columns": 12,
+    "header": [
+      "disease_node_id",
+      "disease_key",
+      "disease_name",
+      "raw_relation_count",
+      "unique_redflag_count",
+      "duplicate_semantic_count",
+      "redflag_semantics",
+      "machine_recommendation",
+      "audit_comment",
+      "review_decision",
+      "reviewer",
+      "review_time"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": 9,
+      "final_status_col": null,
+      "reviewer_col": 10,
+      "review_time_col": 11,
+      "machine_recommendation_col": 7,
+      "primary_key_col": 0
+    },
+    "review_decision_dist": {
+      "": 361
+    },
+    "final_status_dist": {
+      "_not_found": 361
+    },
+    "reviewer_empty": 361,
+    "review_time_empty": 361,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [],
+    "duplicate_pk_count": 0,
+    "null_counts": {
+      "col_0_disease_node_id": 0,
+      "col_1_disease_key": 0,
+      "col_2_disease_name": 0,
+      "col_3_raw_relation_count": 0,
+      "col_4_unique_redflag_count": 0,
+      "col_5_duplicate_semantic_c": 0,
+      "col_6_redflag_semantics": 0,
+      "col_7_machine_recommendati": 0,
+      "col_8_audit_comment": 0,
+      "col_9_review_decision": 361,
+      "col_10_reviewer": 361,
+      "col_11_review_time": 361
+    }
+  },
+  "05_未挂接红旗53": {
+    "data_rows": 53,
+    "num_columns": 6,
+    "header": [
+      "node_id",
+      "disease_key",
+      "semantic_text",
+      "source_record_id",
+      "machine_recommendation",
+      "audit_comment"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": 4,
+      "primary_key_col": 0
+    },
+    "review_decision_dist": {
+      "_not_found": 53
+    },
+    "final_status_dist": {
+      "_not_found": 53
+    },
+    "reviewer_empty": 53,
+    "review_time_empty": 53,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [],
+    "duplicate_pk_count": 0,
+    "null_counts": {
+      "col_0_node_id": 0,
+      "col_1_disease_key": 0,
+      "col_2_semantic_text": 0,
+      "col_3_source_record_id": 0,
+      "col_4_machine_recommendati": 0,
+      "col_5_audit_comment": 0
+    }
+  },
+  "06_Service归一40组": {
+    "data_rows": 40,
+    "num_columns": 10,
+    "header": [
+      "service_semantic",
+      "raw_node_count",
+      "survivor_node_id",
+      "member_node_ids",
+      "target_category",
+      "recommended_action",
+      "ordinary_store_whitelist",
+      "review_decision",
+      "reviewer",
+      "review_time"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": 7,
+      "final_status_col": null,
+      "reviewer_col": 8,
+      "review_time_col": 9,
+      "machine_recommendation_col": null,
+      "primary_key_col": 3
+    },
+    "review_decision_dist": {
+      "": 40
+    },
+    "final_status_dist": {
+      "_not_found": 40
+    },
+    "reviewer_empty": 40,
+    "review_time_empty": 40,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [],
+    "duplicate_pk_count": 0,
+    "null_counts": {
+      "col_0_service_semantic": 0,
+      "col_1_raw_node_count": 0,
+      "col_2_survivor_node_id": 0,
+      "col_3_member_node_ids": 0,
+      "col_4_target_category": 0,
+      "col_5_recommended_action": 0,
+      "col_6_ordinary_store_white": 0,
+      "col_7_review_decision": 40,
+      "col_8_reviewer": 40,
+      "col_9_review_time": 40
+    }
+  },
+  "07_Service节点处置65": {
+    "data_rows": 65,
+    "num_columns": 11,
+    "header": [
+      "node_id",
+      "display_name",
+      "canonical_name",
+      "subtype",
+      "survivor_node_id",
+      "target_category",
+      "disposition",
+      "in_edge_count",
+      "out_edge_count",
+      "description",
+      "attributes_json"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": 4
+    },
+    "review_decision_dist": {
+      "_not_found": 65
+    },
+    "final_status_dist": {
+      "_not_found": 65
+    },
+    "reviewer_empty": 65,
+    "review_time_empty": 65,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [
+      "SRV_195c74975badad",
+      "SRV_1aa9c0e050228b",
+      "SRV_3c089d640caac4",
+      "SRV_3c72b59efee158",
+      "SRV_42fa2b63fe462a",
+      "SRV_52c04f5f4a501d",
+      "SRV_55b29b0cd9188b",
+      "SRV_5b652e44a931c4",
+      "SRV_69e2baeecdf0c5",
+      "SRV_6b34b6c32110d0",
+      "SRV_6f7febd2c442cd",
+      "SRV_776c19882c8083",
+      "SRV_7910450ad0fa83",
+      "SRV_895471aabd816e",
+      "SRV_8c059c982e6ed2",
+      "SRV_9f46faba5e3e53",
+      "SRV_bcb8de25f946d6",
+      "SRV_d86aa2995085e0",
+      "SRV_d87cfc297e7eee",
+      "SRV_dd192513abc741"
+    ],
+    "duplicate_pk_count": 25,
+    "null_counts": {
+      "col_0_node_id": 0,
+      "col_1_display_name": 0,
+      "col_2_canonical_name": 0,
+      "col_3_subtype": 44,
+      "col_4_survivor_node_id": 0,
+      "col_5_target_category": 0,
+      "col_6_disposition": 0,
+      "col_7_in_edge_count": 0,
+      "col_8_out_edge_count": 0,
+      "col_9_description": 40,
+      "col_10_attributes_json": 0
+    }
+  },
+  "08_复用计数核验": {
+    "data_rows": 8,
+    "num_columns": 4,
+    "header": [
+      "候选图谱复用计数核验",
+      "",
+      "",
+      ""
+    ],
+    "header_row_idx": 0,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": null
+    },
+    "review_decision_dist": {
+      "_not_found": 8
+    },
+    "final_status_dist": {
+      "_not_found": 8
+    },
+    "reviewer_empty": 8,
+    "review_time_empty": 8,
+    "machine_vs_human_diff": 0,
+    "duplicate_pk_count": 0,
+    "duplicate_pks": [],
+    "null_counts": {
+      "col_0_候选图谱复用计数核验": 0,
+      "col_1_": 0,
+      "col_2_": 0,
+      "col_3_": 0
+    }
+  },
+  "09_严格复用映射1036": {
+    "data_rows": 1036,
+    "num_columns": 14,
+    "header": [
+      "candidate_source",
+      "original_node_id",
+      "matched_node_id",
+      "node_type",
+      "matching_key",
+      "matching_method",
+      "merge_reason",
+      "source_record_ids",
+      "batch_ids",
+      "counted_as_new",
+      "review_status",
+      "current_node_type",
+      "current_canonical_name",
+      "current_display_name"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": 2
+    },
+    "review_decision_dist": {
+      "_not_found": 1036
+    },
+    "final_status_dist": {
+      "_not_found": 1036
+    },
+    "reviewer_empty": 1036,
+    "review_time_empty": 1036,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [
+      "ALS_9ec91d30b305f0",
+      "EVD_8511130dbf4b14",
+      "SYM_0043d6831f0b8c"
+    ],
+    "duplicate_pk_count": 3,
+    "null_counts": {
+      "col_0_candidate_source": 0,
+      "col_1_original_node_id": 0,
+      "col_2_matched_node_id": 0,
+      "col_3_node_type": 0,
+      "col_4_matching_key": 0,
+      "col_5_matching_method": 0,
+      "col_6_merge_reason": 0,
+      "col_7_source_record_ids": 0,
+      "col_8_batch_ids": 0,
+      "col_9_counted_as_new": 0,
+      "col_10_review_status": 0,
+      "col_11_current_node_type": 0,
+      "col_12_current_canonical_na": 0,
+      "col_13_current_display_name": 0
+    }
+  },
+  "10_宽松键碰撞60": {
+    "data_rows": 60,
+    "num_columns": 9,
+    "header": [
+      "candidate_node_id",
+      "node_type",
+      "candidate_name",
+      "canonical_key",
+      "matched_current_count",
+      "possible_current_node_ids",
+      "possible_current_names",
+      "decision",
+      "reason"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": 5
+    },
+    "review_decision_dist": {
+      "_not_found": 60
+    },
+    "final_status_dist": {
+      "_not_found": 60
+    },
+    "reviewer_empty": 60,
+    "review_time_empty": 60,
+    "machine_vs_human_diff": 0,
+    "duplicate_pks": [
+      "DIS_718738f4e29c5c",
+      "DIS_93ef8d061c6f53;DIS_8955222770a445",
+      "DIS_9430aeaf1251e5",
+      "DIS_a6457315734b44;DIS_ddbb2bfa45ae5b;DIS_8acef70cd9758f;DIS_4acb2c366995cd;DIS_0d5623bdb75c9d;DIS_f273ec030851ba",
+      "DIS_be10a7eb1d7162;DIS_9bca54ff314a77;DIS_d8642f2cd6c0ff;DIS_6ebb7ffd2a55f2;DIS_36ff55a8ea0b36;DIS_3cbec39230c432;DIS_6348e8971f8bd5;DIS_66d573c85eba1b;DIS_8d640334156703;DIS_17f54f4e89fc6f;DIS_3e2f37a50e88fb;DIS_d2cc4ecef8377f;DIS_251bc0af3eb012;DIS_318f0c3579642f;DIS_d47812e5ecde55;DIS_62faa28fd28898;DIS_bc19ae42dc7be8",
+      "FLD_52e39bdecfbdaa;FLD_8afdebc7f08acd",
+      "FLD_afc689f3fbbe77;FLD_20658596f133ce",
+      "IMG_d1301bdedb5ba5;IMG_ec1c312344afb1"
+    ],
+    "duplicate_pk_count": 8,
+    "null_counts": {
+      "col_0_candidate_node_id": 0,
+      "col_1_node_type": 0,
+      "col_2_candidate_name": 0,
+      "col_3_canonical_key": 0,
+      "col_4_matched_current_coun": 0,
+      "col_5_possible_current_nod": 0,
+      "col_6_possible_current_nam": 0,
+      "col_7_decision": 0,
+      "col_8_reason": 0
+    }
+  },
+  "11_生产阻断项": {
+    "data_rows": 9,
+    "num_columns": 5,
+    "header": [
+      "id",
+      "severity",
+      "issue",
+      "evidence",
+      "required_action"
+    ],
+    "header_row_idx": 1,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": null
+    },
+    "review_decision_dist": {
+      "_not_found": 9
+    },
+    "final_status_dist": {
+      "_not_found": 9
+    },
+    "reviewer_empty": 9,
+    "review_time_empty": 9,
+    "machine_vs_human_diff": 0,
+    "duplicate_pk_count": 0,
+    "duplicate_pks": [],
+    "null_counts": {
+      "col_0_id": 0,
+      "col_1_severity": 0,
+      "col_2_issue": 0,
+      "col_3_evidence": 0,
+      "col_4_required_action": 0
+    }
+  },
+  "12_使用说明": {
+    "data_rows": 10,
+    "num_columns": 2,
+    "header": [
+      "使用说明与下一步",
+      ""
+    ],
+    "header_row_idx": 0,
+    "columns_found": {
+      "review_decision_col": null,
+      "final_status_col": null,
+      "reviewer_col": null,
+      "review_time_col": null,
+      "machine_recommendation_col": null,
+      "primary_key_col": null
+    },
+    "review_decision_dist": {
+      "_not_found": 10
+    },
+    "final_status_dist": {
+      "_not_found": 10
+    },
+    "reviewer_empty": 10,
+    "review_time_empty": 10,
+    "machine_vs_human_diff": 0,
+    "duplicate_pk_count": 0,
+    "duplicate_pks": [],
+    "null_counts": {
+      "col_0_使用说明与下一步": 0,
+      "col_1_": 0
+    }
+  }
+}

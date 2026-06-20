@@ -1,0 +1,7 @@
+file,sha,type,module,rollback,migration,excel,cache
+app/agent/schemas.py,c009795d1675d12a,ADD_FIELDS,AgentAssistResponse/Cards,git checkout test/redflag-tiered-baseline -- app/agent/schemas.py,NO,NO,NO
+app/agent/planner.py,4915c2ea0679bbb4,ADD_FUNCTION,classify_terms,git checkout test/redflag-tiered-baseline -- app/agent/planner.py,NO,NO,NO
+app/agent/response_builder.py,ab291c2e371cf7d1,MODIFY_FUNCTION,build_customer/technician/route_summary,git checkout test/redflag-tiered-baseline -- app/agent/response_builder.py,NO,NO,NO
+app/main.py,b627ff0c401e8599,MODIFY_FUNCTION,_agent_assist_inner,git checkout test/redflag-tiered-baseline -- app/main.py,NO,NO,NO
+app/graph_retriever.py,8efb9240ed61a778,ADD_LOGIC,retrieve_for_text,git checkout test/redflag-tiered-baseline -- app/graph_retriever.py,NO,NO,NO
+app/safety_validator.py,37f8c14522e34089,ADD_CHECK,validate,git checkout test/redflag-tiered-baseline -- app/safety_validator.py,NO,NO,NO

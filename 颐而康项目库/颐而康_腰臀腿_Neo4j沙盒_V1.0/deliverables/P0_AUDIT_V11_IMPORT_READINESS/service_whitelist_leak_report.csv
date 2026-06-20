@@ -1,0 +1,14 @@
+node_id,display_name,proposed_classification,leak_type,needs_human_review
+SRV_85830b718b61c7,不能宣称治疗病种,PolicyRule,不应出现在普通门店白名单,True
+SRV_3c089d640caac4,强牵引,ForbiddenAction,不应出现在普通门店白名单,True
+strong_traction,强牵引,ForbiddenAction,不应出现在普通门店白名单,True
+SRV_7910450ad0fa83,正骨强扳,ForbiddenAction,不应出现在普通门店白名单,True
+bone_setting_forceful,正骨强扳,ForbiddenAction,不应出现在普通门店白名单,True
+SRV_6b34b6c32110d0,电针,ForbiddenAction,不应出现在普通门店白名单,True
+electroacupuncture,电针,ForbiddenAction,不应出现在普通门店白名单,True
+SRV_8c059c982e6ed2,穴位注射,ForbiddenAction,不应出现在普通门店白名单,True
+acupoint_injection,穴位注射,ForbiddenAction,不应出现在普通门店白名单,True
+SRV_52c04f5f4a501d,药物处方,ForbiddenAction,不应出现在普通门店白名单,True
+drug_prescription,药物处方,ForbiddenAction,不应出现在普通门店白名单,True
+SRV_bcb8de25f946d6,针刺,ForbiddenAction,不应出现在普通门店白名单,True
+needle_acupuncture,针刺,ForbiddenAction,不应出现在普通门店白名单,True

@@ -1,0 +1,2 @@
+issue_id,severity,route,issue,evidence,status
+B07,MAJOR,permission_review,permission_review路由不可达,StoreRoute permission_review入边=0,MAJOR

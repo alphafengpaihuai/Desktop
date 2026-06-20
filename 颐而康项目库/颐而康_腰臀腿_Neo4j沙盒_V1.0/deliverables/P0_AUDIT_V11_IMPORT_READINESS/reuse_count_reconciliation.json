@@ -1,0 +1,15 @@
+{
+  "unsupported_aggregate_count": 1091,
+  "status": "UNSUPPORTED_AGGREGATE_COUNT",
+  "strict_reuse_mapping_rows": 1036,
+  "unique_current_nodes": 1033,
+  "exact_node_id_overlap": 1033,
+  "one_to_many_cases": 0,
+  "unresolved_mappings": 0,
+  "auto_guess_mappings": false,
+  "variance_analysis": {
+    "variance": 55,
+    "explanation": "1091-1036=55条悬空映射，无法溯源"
+  },
+  "_generated_at": "2026-06-20T21:52:33.203077"
+}

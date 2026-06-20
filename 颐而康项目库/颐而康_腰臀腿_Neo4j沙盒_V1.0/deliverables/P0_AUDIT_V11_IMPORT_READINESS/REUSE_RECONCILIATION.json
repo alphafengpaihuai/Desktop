@@ -1,0 +1,15 @@
+{
+  "unsupported_aggregate_count": 1091,
+  "status": "UNSUPPORTED_AGGREGATE_COUNT",
+  "note": "1091口径无逐行证据，禁止作为生产导入依据",
+  "validated": {
+    "reuse_mapping_rows": 1036,
+    "reused_unique_current_nodes": 1033,
+    "exact_node_id_overlap": 1033,
+    "one_to_many_cases": 0,
+    "unresolved_mappings": 0
+  },
+  "canonical_key_collision_policy": "禁止直接用于MERGE，仅限冲突报告",
+  "auto_guess_mappings": false,
+  "_generated_at": "2026-06-20T21:51:43.973305"
+}

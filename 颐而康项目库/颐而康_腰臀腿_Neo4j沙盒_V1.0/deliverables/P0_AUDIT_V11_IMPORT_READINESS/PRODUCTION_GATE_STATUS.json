@@ -1,0 +1,30 @@
+{
+  "status": "BLOCKED_PENDING_HUMAN_REVIEW",
+  "production_import_allowed": false,
+  "stable_neo4j_modified": false,
+  "unsupported_reuse_count": 1091,
+  "validated_reuse_mapping_rows": 1036,
+  "validated_unique_current_nodes": 1033,
+  "p0_review_summary": {
+    "APPROVE": 0,
+    "MODIFY": 0,
+    "RECLASSIFY": 0,
+    "REJECT": 0,
+    "HOLD": 0,
+    "UNREVIEWED": 199,
+    "reviewer_empty": 199,
+    "review_time_empty": 199
+  },
+  "blocking_items": [
+    "B01: 1091复用计数无逐行证据",
+    "B02: 53个疾病红旗未挂接HAS_RED_FLAG_EVIDENCE",
+    "B03: RD03 red_flag_result语义污染",
+    "B04: RD08在suspect/unknown时允许技师卡",
+    "B05: RR004同时升级两个医疗路由无互斥",
+    "B06: Service混入伪服务和禁限技术",
+    "B07: permission_review路由不可达",
+    "B08: canonical_key一对多碰撞",
+    "B09: 原始审核表未压缩无机器处置建议"
+  ],
+  "_generated_at": "2026-06-20T21:51:44.076192"
+}

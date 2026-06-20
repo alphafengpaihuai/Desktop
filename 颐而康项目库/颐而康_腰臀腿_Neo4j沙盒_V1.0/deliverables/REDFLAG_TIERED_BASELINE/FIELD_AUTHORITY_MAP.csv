@@ -1,0 +1,12 @@
+field_name,created_at,source_file,source_function,modified_at,override_priority,final_authority,consumer,default_value,fallback_value,conflict_risk
+red_flag_suspect,planner._has_suspicion_in_text(),app/agent/planner.py,_has_suspicion_in_text(),N/A(不存在独立字段),N/A,N/A(通过need_clarification间接表达),main.py plan.need_clarification,False,N/A,当前不存在独立字段，含混风险
+red_flag_result,retrieve_for_text()步骤6-7,app/graph_retriever.py,retrieve_for_text(),main.py agent+engine合并,engine>agent(node_id去重),confirmed_red_flag_rules列表合并去重,response_builder,空列表,空列表,agent/engine两源合并node_id重复时后者覆盖
+red_flag_severity,N/A(不存在),N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,需从bool升级为P0/P1/P2枚举
+route,retrieve_for_text()步骤9+build_route_summary(),app/agent/response_builder.py,build_route_summary(),main.py调用,facts阻断>检索结果,build_route_summary,AgentAssistResponse.store_route/.medical_route,[],硬编码医疗文本,facts直接清空store_routes覆盖检索结果
+service_permission,N/A,N/A,N/A,N/A,N/A,当前通过allowed_services列表表达,AgentAssistResponse.allowed_services,[],[],需从列表升级为枚举
+referral_timing,N/A,N/A,N/A,N/A,N/A,隐含于medical_routes,N/A,N/A,N/A,无
+direct_triage_allowed,N/A,N/A,N/A,N/A,N/A,通过has_confirmed_red_flag间接表达,N/A,False,N/A,无
+allow_service_recommendation,N/A,N/A,N/A,N/A,N/A,隐含于allowed_services是否为空,前端判断,空列表,空列表,无
+allow_image,N/A,N/A,N/A,N/A,N/A,无限制(所有场景均尝试加载),_get_trigger_point_images(),(无限制),[],HIGH: P0场景也可能加载图片
+stop_current_service,N/A,N/A,N/A,N/A,N/A,N/A,N/A,False,N/A,无
+need_retriage,N/A,N/A,N/A,N/A,N/A,N/A,N/A,False,N/A,无

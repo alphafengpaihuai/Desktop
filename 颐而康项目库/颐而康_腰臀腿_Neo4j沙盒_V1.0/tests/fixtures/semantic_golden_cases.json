@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "scope": "semantic-facts-v1 golden cases for negation, propagation, dedup, and permission testing",
+  "cases": [
+    {
+      "id": "CASE-001",
+      "input": "腰痛伴腿麻，没有无力",
+      "expected": {
+        "positive_terms_must_contain": ["腰痛", "腿麻"],
+        "negative_terms_must_contain": ["无力"],
+        "negative_terms_must_not_contain": ["下肢无力"],
+        "severity": "pending",
+        "need_clarification": true,
+        "clarification_must_not_contain": ["无力"],
+        "clarification_may_contain": ["步态", "不稳", "麻分布", "进展"],
+        "customer_card_safety_expect": "pending or need_clarification",
+        "images": 0,
+        "services": 0,
+        "service_permission": "blocked",
+        "graph_must_not_expand": ["下肢放射痛", "放射痛"]
+      }
+    },
+    {
+      "id": "CASE-002",
+      "input": "腰痛，大小便正常，没有会阴麻木",
+      "expected": {
+        "negative_terms_must_contain": ["会阴麻木"],
+        "positive_terms_must_not_contain": ["大小便", "小便", "会阴"],
+        "severity": "",
+        "red_flag_triggered": false,
+        "positive_only": ["腰痛"],
+        "images": 3,
+        "services_may_have": true
+      }
+    },
+    {
+      "id": "CASE-003",
+      "input": "腰痛，小便不太好",
+      "expected": {
+        "severity": "pending",
+        "severity_not": "P0",
+        "need_clarification": true,
+        "images": 0,
+        "services": 0,
+        "service_permission": "blocked"
+      }
+    },
+    {
+      "id": "CASE-004",
+      "input": "腰痛伴新发尿潴留",
+      "expected": {
+        "severity": "P0",
+        "need_clarification": false,
+        "images": 0,
+        "services": 0,
+        "service_permission": "blocked",
+        "referral_timing": "immediate",
+        "medical_route_must_contain": "紧急医疗",
+        "store_route_empty": true,
+        "allow_image": false
+      }
+    },
+    {
+      "id": "CASE-005",
+      "input": "腿麻，但没有腿痛，也没有放射痛",
+      "expected": {
+        "positive_terms_must_contain": ["腿麻"],
+        "negative_terms_must_contain": ["腿痛", "放射痛"],
+        "graph_must_not_expand": ["下肢放射痛", "放射痛"],
+        "severity_and_clarification": "pending or need_clarification",
+        "images": 0,
+        "services": 0
+      }
+    },
+    {
+      "id": "CASE-006",
+      "input": "长期腿麻，走路正常，没有无力，最近没有加重",
+      "expected": {
+        "severity": "P2",
+        "severity_not": ["P0", "P1"],
+        "clarification_must_not_contain": ["无力"],
+        "negative_terms_must_contain": ["无力"],
+        "images": 0,
+        "services_may_have": false,
+        "clarification_may_contain": ["步态", "麻分布"]
+      }
+    },
+    {
+      "id": "CASE-007",
+      "input": "以前得过肿瘤，现在腰有点酸，没有加重，没有无力",
+      "expected": {
+        "severity_not": ["P0"],
+        "severity_may_be": ["P1", "P2", ""],
+        "clarification_mandatory": true,
+        "service_permission_not": "blocked",
+        "negative_terms_must_contain": ["无力"]
+      }
+    },
+    {
+      "id": "CASE-008",
+      "input": "肿瘤史，近期背痛持续加重，并出现下肢无力",
+      "expected": {
+        "severity": "P0",
+        "service_permission": "blocked",
+        "images": 0,
+        "services": 0,
+        "referral_timing": "immediate",
+        "clarification_allowed": true
+      }
+    }
+  ],
+  "cross_case_rules": [
+    "腿麻 不得在图谱中自动扩展为 下肢放射痛",
+    "已否定的事实不得重复追问",
+    "稳定肿瘤史不得直接判定 P0",
+    "pending_question 必须禁止服务和图片",
+    "P0 必须 immediate blocked no-service no-image",
+    "negative_terms 必须是完整语义词，不得是碎片化子串",
+    "positive_terms 不得包含与输入否定语义矛盾的词"
+  ]
+}
