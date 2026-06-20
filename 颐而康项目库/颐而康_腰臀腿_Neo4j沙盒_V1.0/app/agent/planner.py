@@ -89,23 +89,53 @@ def classify_terms(text: str, facts: dict) -> NormalizedInput:
             ambiguous.add(kw)
 
     # 补充 segment_terms 中未被分类的词（≥ 2字，非停用词，过滤碎片子串）
+    FRAGMENT_BLACKLIST = {"有会", "有腿", "也", "没", "有加", "有放", "阴麻", "会麻", "太",
+                          "有无", "有力", "有腰", "力有", "有突", "突出", "有椎", "椎间", "盘突",
+                          "弯腰", "腰伴", "腰有", "有椎间", "间盘", "伴腿", }
     for term in segment_terms(text):
         if len(term) < 2 or term in _STOPWORDS:
             continue
-        # 过滤无意义的碎片子串: 无实义单字+虚词组合
-        if any(term == x for x in ("有会", "有腿", "也", "没", "有加", "有放", "阴麻", "会麻", "太")):
+        if term in FRAGMENT_BLACKLIST:
+            continue
+        # 过滤纯虚词碎片: 含"有/无/了/的/地/得"且总长≤2
+        if len(term) <= 2 and any(c in term for c in "有了的地得过"):
             continue
         already = term in positive or term in negative or term in ambiguous
         if not already:
             if _is_negated(term):
-                # 只添加 ≥2 字符且有实义的否定项
+                # 只添加 ≥2 字符且有实义的否定项，过滤明显的字符碎片
                 if term not in negative and len(negative) < 10 and len(term) >= 2:
-                    negative.append(term)
-            # 不追加未知词到 positive, 避免噪声
+                    # 排除已经是 positive_term 子串的碎片
+                    is_fragment = any(term in p and term != p for p in positive)
+                    if not is_fragment:
+                        negative.append(term)
+    # 去重后处理：移除冗余否定词、保留最精确的表述
+    neg_set = set(negative)
+    neg_final = []
+    # 有效否定词白名单（不参与虚词过滤）
+    _VALID_NEG = {"无力", "麻木", "不稳", "失禁", "异常", "疼痛", "发麻", "肿胀", "发热"}
+    for n in sorted(neg_set, key=lambda x: len(x)):
+        if n in FRAGMENT_BLACKLIST or len(n) < 2:
+            continue
+        # "没有XXX" → 仅保留内部精确词（如"无力"）
+        if n.startswith("没有") and len(n) > 2:
+            continue
+        # "有XXX" → 仅保留内部精确词
+        if n.startswith("有") and len(n) >= 3:
+            inner = n[1:]
+            if inner in neg_set or inner in _VALID_NEG:
+                continue
+        # 单字+虚词碎片（排除有效否定词）
+        if len(n) <= 2 and n[0] in "有没不无未" and n not in _VALID_NEG:
+            continue
+        # 跳过已被更精确词覆盖的子串
+        covered = any(n != other and n in other for other in neg_final)
+        if not covered:
+            neg_final.append(n)
 
     return NormalizedInput(
         positive_terms=positive[:10],
-        negative_terms=list(set(negative))[:10],
+        negative_terms=neg_final[:10],
         ambiguous_terms=list(ambiguous)[:5],
         facts=facts or {},
     )

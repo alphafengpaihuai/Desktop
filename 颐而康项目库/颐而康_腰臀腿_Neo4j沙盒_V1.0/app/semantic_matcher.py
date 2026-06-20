@@ -23,18 +23,17 @@ def normalize(text: str) -> str:
 
 
 def segment_terms(text: str) -> list[str]:
-    """简单分词：按空格和标点拆分，保留单字和双字以上词语"""
-    normalized = normalize(text)
-    # 按空格拆分
-    raw = normalized.split()
+    """简单分词：先按中文标点分句，再每句内做 n-gram，禁止跨句生成碎片"""
+    # 先按中文标点分句
+    clauses = re.split(r"[,，。！!；;？?\s]+", text)
     terms = []
-    for t in raw:
-        t = t.strip()
-        if not t:
+    for clause in clauses:
+        clause = clause.strip()
+        if not clause:
             continue
-        # 中文按字符级拆分（2-4字窗口）
-        if re.search(r"[\u4e00-\u9fff]", t):
-            chars = list(t)
+        # 中文按字符级拆分（2-4字窗口），仅在当前短句内
+        if re.search(r"[\u4e00-\u9fff]", clause):
+            chars = list(clause)
             for sz in [4, 3, 2]:
                 for i in range(len(chars) - sz + 1):
                     terms.append("".join(chars[i:i + sz]))
@@ -42,8 +41,8 @@ def segment_terms(text: str) -> list[str]:
             for c in chars:
                 terms.append(c)
         else:
-            if len(t) >= 2:
-                terms.append(t)
+            if len(clause) >= 2:
+                terms.append(clause)
     # 去重保持顺序
     seen = set()
     result = []

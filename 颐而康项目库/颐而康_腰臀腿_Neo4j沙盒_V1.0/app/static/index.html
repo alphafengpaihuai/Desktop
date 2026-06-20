@@ -75,6 +75,10 @@ textarea:focus{border-color:var(--primary);}
 .btn-primary:disabled{background:var(--gray);cursor:not-allowed;}
 .btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
 .btn-outline:hover{background:var(--blue-l);}
+.ans-btn{padding:10px 14px;font-size:14px;border-radius:8px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:600;transition:all .15s;flex:1;text-align:center;}
+.ans-btn:hover{background:var(--blue-l);border-color:var(--primary);color:var(--primary);}
+.ans-btn.ans-yes:hover{background:var(--green-l);border-color:var(--green);color:var(--green);}
+.ans-btn.ans-no:hover{background:var(--red-l);border-color:var(--red);color:var(--red);}
 
 .card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;}
 .card-header{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
@@ -183,9 +187,13 @@ textarea:focus{border-color:var(--primary);}
   <div class="col-right">
     <div id="cust-right-empty" class="placeholder"><div class="ph-icon">💡</div>分析完成后，这里会出现后续建议</div>
     <div id="cust-next" style="display:none">
-      <div class="card"><div class="card-header" style="color:var(--blue)">🔍 还需要确认</div>
+      <div class="card" id="clar-card" style="display:none"><div class="card-header" style="color:var(--blue)">🔍 还需要确认</div>
         <div id="cust-q" style="font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px;"></div>
-        <div id="cust-q-extra" style="font-size:12px;color:var(--text-sub)"></div>
+        <div id="cust-q-extra" style="font-size:12px;color:var(--text-sub);margin-bottom:8px;"></div>
+        <div id="clar-btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+      </div>
+      <div class="card" id="completed-card" style="display:none"><div class="card-header" style="color:var(--green)">✓ 分析完成</div>
+        <div id="completed-msg" style="font-size:14px;color:var(--text-sub)"></div>
       </div>
       <div id="cust-safety" class="status-msg status-allowed">正在分析...</div>
       <div class="main-img-box" id="cust-img" style="display:none">
@@ -285,10 +293,11 @@ function handleDevAnalyze(){if(!curData){document.getElementById('dev-in').value
 const IMG_MSGS=['正在查询知识图谱…','解析症状关键词…','匹配关联结构…','生成安全评估…'];
 
 async function doAnalyze(){
-  const tx=(document.getElementById('dev-in').style.display===''?document.getElementById('dev-in'):null)||document.getElementById('main-input');
+  const isDev=document.getElementById('page-dev').classList.contains('page-active');
+  const tx=isDev?document.getElementById('dev-in'):document.getElementById('main-input');
   const text=tx.value.trim();
   if(!text){alert('请输入描述');return}
-  setLoading(true);
+  curInputText=text;curState='ANALYZING';setLoading(true);
   try{
     const facts=getFacts();
     const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts,role:curRole,show_trace:true})});
@@ -327,14 +336,52 @@ function renderCust(d){
   const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
   document.getElementById('cust-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const ask=(cc.need_to_ask||[]).filter(q=>!q.startsWith('需确认：')&&q.length>=2);
-  document.getElementById('cust-q').innerHTML=ask.length>=1?esc(ask[0]):needClar?(d.clarification?.question||'请补充更多信息'):'';
-  document.getElementById('cust-q-extra').innerHTML=ask.length>1?ask.slice(1,3).map(q=>'· '+esc(q)).join('<br>'):'';
+  const clarCard=document.getElementById('clar-card'),completedCard=document.getElementById('completed-card');
+  const clarBtns=document.getElementById('clar-btns');
+
+  if(needClar){
+    clarCard.style.display='block';completedCard.style.display='none';
+    document.getElementById('cust-q').innerHTML=ask.length>=1?esc(ask[0]):(d.clarification?.question||'请补充更多信息');
+    document.getElementById('cust-q-extra').innerHTML=ask.length>1?ask.slice(1,3).map(q=>'· '+esc(q)).join('<br>'):'';
+    // 生成答案按钮
+    clarBtns.innerHTML=`
+      <button class="btn-outline" style="flex:1;padding:10px;font-size:14px" onclick="answerClar('yes')">✅ 有</button>
+      <button class="btn-outline" style="flex:1;padding:10px;font-size:14px" onclick="answerClar('no')">❌ 没有</button>
+      <button class="btn-outline" style="flex:1;padding:10px;font-size:14px" onclick="answerClar('unsure')">❓ 不确定</button>`;
+    curState='NEED_CLARIFICATION';
+  } else {
+    clarCard.style.display='none';completedCard.style.display='block';
+    document.getElementById('completed-msg').innerHTML='分析已完成，可查看技师视角获取详细信息';
+    curState='COMPLETED';
+  }
   const s=document.getElementById('cust-safety');
   if(severity==='P0'||perm==='blocked'){s.className='status-msg status-blocked';s.innerHTML=cc.safety_message||'建议您立即就医，暂不适合门店服务';}
   else if(needClar){s.className='status-msg status-pending';s.innerHTML=cc.safety_message||'请先补充关键信息后再确认服务方案';}
   else{s.className='status-msg status-allowed';s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';}
   const allowImg=d.allow_image!==false,imgBox=document.getElementById('cust-img');
   if(!allowImg||severity==='P0'||needClar){imgBox.style.display='block';imgBox.innerHTML=`<div class="placeholder" style="min-height:140px"><svg width="80" height="140" viewBox="0 0 100 180" style="opacity:.15"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/><rect x="28" y="60" width="44" height="30" rx="4" stroke="#999" stroke-width="1" fill="none" stroke-dasharray="3"/></svg><div style="color:var(--gray);font-size:11px">腰臀腿区域示意</div></div>`;}else{imgBox.style.display='none';}
+}
+
+let curState='IDLE';
+let curInputText='';
+
+async function answerClar(answer){
+  if(curState!=='NEED_CLARIFICATION') return;
+  curState='ANALYZING';setLoading(true);
+  // 根据答案构建事实
+  const facts=getFacts();
+  if(answer==='yes')facts.neuro_deficit=true;
+  else if(answer==='no')facts.neuro_deficit=false;
+  const text=curInputText||document.getElementById('main-input').value.trim();
+  if(!text){setLoading(false);return}
+  try{
+    const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts,role:curRole,show_trace:true})});
+    if(!resp.ok){setLoading(false);showError('分析请求失败');return}
+    const d=await resp.json();curData=d;if(d.session_id)curSid=d.session_id;
+    if(d.reasoning_graph)initCy(d.reasoning_graph);
+    renderCust(d);renderTech(d);renderDevTabs(d);
+    setLoading(false);
+  }catch(e){setLoading(false);showError('网络错误: '+e.message);}
 }
 
 // ── Technician ──
