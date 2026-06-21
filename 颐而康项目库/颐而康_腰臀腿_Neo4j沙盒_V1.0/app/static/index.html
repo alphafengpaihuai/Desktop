@@ -578,22 +578,52 @@ function _runFullAnalyze(text){
 }
 
 // ── 按摩手法注意事项渲染 ──
-function renderTechCautions(d){
+let massageCautionsConfig=null;
+async function loadMassageCautions(){
+  if(massageCautionsConfig)return massageCautionsConfig;
+  try{const r=await fetch('/static/config/massage_cautions.json');massageCautionsConfig=await r.json();}
+  catch(e){massageCautionsConfig=null;}
+  return massageCautionsConfig;
+}
+
+async function renderTechCautions(d){
   const el=document.getElementById('tech-cautions');if(!el)return;
   const tc=d.technician_card||{};
   const items=[];
+  const perm=d.service_permission;
+  const stopped=d.stop_current_service||false;
 
-  // 从技师卡提取禁忌提醒
-  const contras=(tc.contraindication_reminders||[]).slice(0,3);
-  contras.forEach(c=>items.push({t:'禁忌',v:c,color:true}));
+  // ── 阻断/待确认: 不显示操作性建议 ──
+  if(perm==='blocked'||perm===null||stopped){
+    el.innerHTML='<div class="caution-item"><span style="color:var(--red);font-weight:700">⚠</span><span>暂不建议进行按摩操作，请先确认后再安排服务</span></div>';
+    return;
+  }
 
-  // 从评审标记提取
+  // ── 从技师卡提取禁忌提醒 ──
+  (tc.contraindication_reminders||[]).slice(0,2).forEach(c=>items.push({t:'禁忌',v:c,color:true}));
+  // ── 从评审标记提取 ──
   (tc.review_required||[]).slice(0,2).forEach(r=>items.push({t:'注意',v:r}));
 
-  // 从 PolicyDecision 提取
-  if(d.service_permission==='limited'&&!items.length)items.push({t:'注意',v:'仅建议轻柔舒缓操作，力度不宜过重'});
-  if(d.service_permission==='blocked'||d.stop_current_service)items.push({t:'禁忌',v:'暂不建议进行按摩操作，请先确认',color:true});
+  // ── 加载解剖部位按摩注意事项 ──
+  const mc=await loadMassageCautions();
+  if(mc&&mc.regions&&selectedRegion){
+    const regionCautions=mc.regions[selectedRegion];
+    if(regionCautions&&regionCautions.cautions){
+      const rules=mc.render_rules||{};
+      const maxVisible=rules.max_visible||3;
+      let filtered=regionCautions.cautions;
+      // 按 severity 过滤：blocked/limited 时不显示 P0 级禁忌操作
+      if(perm==='limited')filtered=filtered.filter(c=>c.severity_level!=='P0');
+      // 告警优先排序
+      filtered.sort((a,b)=>{const ord={'P0':0,'P1':1,'P2':2};return (ord[a.severity_level]||9)-(ord[b.severity_level]||9);});
+      filtered.slice(0,maxVisible).forEach(c=>{
+        const isP0=c.severity_level==='P0';
+        items.push({t:isP0?'禁忌':'注意',v:c.caution_title+': '+c.caution_text,color:isP0});
+      });
+    }
+  }
 
+  // ── 兜底 ──
   if(!items.length){el.innerHTML='<span style="color:var(--gray)">—</span>';return;}
 
   el.innerHTML=items.map(i=>{

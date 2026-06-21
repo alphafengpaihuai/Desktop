@@ -731,13 +731,24 @@ async def graph_image_retrieve(req: ImageRetrieveRequest):
 # ════════════════════════════════════════════════════════════════════════
 
 HARD_FACT_KEYS = {
+    # 全局 hard key
     "major_trauma", "bowel_bladder_abnormality",
     "perineal_numbness", "fever",
     "cancer_history",
+    # 胸背 / 胸痛呼吸
+    "chest_pain", "breathing_difficulty",
+    # 头颈 / 神经血管
+    "severe_headache", "speech_facial", "vertigo",
+    # 颈肩臂 / 神经
+    "vision_change", "dizziness_balance",
+    # 膝踝足 / 关节
+    "cannot_bear_weight",
 }
 # 步态/无力在筛查阶段不能直接进入 P1，需先确认新发/进行性
 ONSET_CONFIRM_KEYS = {
     "progressive_weakness", "gait_instability",
+    # 颈肩臂 / 手臂无力可能与神经相关
+    "arm_weakness",
 }
 
 @app.post("/safety-screen", response_model=SafetyScreenResponse)
