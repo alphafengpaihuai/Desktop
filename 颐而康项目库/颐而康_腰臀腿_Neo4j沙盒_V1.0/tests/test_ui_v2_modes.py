@@ -71,12 +71,12 @@ def test_customer_view_hides_operation_images():
 
 # ── 信息分层 - 关键词 ───────────────────────────────────────
 def test_customer_uses_clear_terms():
-    """/demo 顾客视图使用'已明确/已经排除/还需要确认'术语"""
+    """/demo 顾客视图使用'已明确/已经排除/安全确认'术语"""
     resp = client.get("/demo")
     content = resp.text
     assert "已明确" in content, "缺少'已明确'"
     assert "已经排除" in content, "缺少'已经排除'"
-    assert "还需要确认" in content, "缺少'还需要确认'"
+    assert "安全确认" in content or "安全筛查" in content, "缺少'安全确认'相关术语"
 
 
 def test_technician_uses_structured_terms():
@@ -92,7 +92,7 @@ def test_next_step_card():
     """/demo 使用统一的下一步卡片"""
     resp = client.get("/demo")
     content = resp.text
-    assert "还需要确认" in content or "cust-q" in content, "缺少下一步确认区域"
+    assert "cust-next" in content or "cust-safety" in content, "缺少下一步确认区域"
 
 
 # ── 最多 1 图 / 最多 3 条 ────────────────────────────────────

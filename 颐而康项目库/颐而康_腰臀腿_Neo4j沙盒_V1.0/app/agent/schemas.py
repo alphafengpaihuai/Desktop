@@ -124,6 +124,15 @@ class AgentAssistRequest(BaseModel):
     show_trace: bool = Field(default=True)
 
 
+class SafetyScreenRequest(BaseModel):
+    """快速安全筛查请求 — 结构化答案"""
+    model_config = ConfigDict(extra="forbid")
+    body_region: str = Field(default="low_back_leg", description="身体区域")
+    free_text: str = Field(default="", description="顾客自由输入（用于预填）")
+    answers: list = Field(default_factory=list, description="[{question_id, fact_key, answer_code}]")
+    role: str = Field(default="customer")
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # 技师百科追问 Schemas
 # ══════════════════════════════════════════════════════════════════════════════
@@ -274,3 +283,21 @@ class AgentAssistResponse(BaseModel):
     allow_image: bool = True               # P0 → False
     stop_current_service: bool = False     # 服务中动态升级
     need_retriage: bool = False            # 需要重新分诊
+
+
+class SafetyScreenResponse(BaseModel):
+    """快速安全筛查响应 — 仅含 PolicyDecision 核心字段"""
+    route: str = ""
+    decision_status: str = ""
+    red_flag_severity: str = ""
+    service_permission: Optional[str] = None
+    referral_timing: str = ""
+    allow_image: bool = True
+    stop_current_service: bool = False
+    need_retriage: bool = False
+    positive_facts: list[str] = Field(default_factory=list)
+    negative_facts: list[str] = Field(default_factory=list)
+    uncertain_facts: list[str] = Field(default_factory=list)
+    safety_message: str = ""
+    safety_complete: bool = False
+    hard_confirm_triggered: list[str] = Field(default_factory=list)

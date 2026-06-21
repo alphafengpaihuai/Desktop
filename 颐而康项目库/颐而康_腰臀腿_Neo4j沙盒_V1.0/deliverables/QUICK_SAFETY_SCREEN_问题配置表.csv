@@ -1,0 +1,10 @@
+question_id,body_region,display_text,fact_key,answer_options,priority,confirm_on_yes,risk_level,enabled
+RF-LB-001,low_back_leg,最近有没有明显摔伤、碰撞或者突然不能负重,major_trauma,"yes,no,uncertain",1,true,hard,true
+RF-LB-002,low_back_leg,有没有新出现排尿困难、尿不出来或大小便失控,bowel_bladder_abnormality,"yes,no,uncertain",2,true,hard,true
+RF-LB-003,low_back_leg,有没有新出现腿越来越无力,progressive_weakness,"yes,no,uncertain",3,false,hard,true
+RF-LB-004,low_back_leg,有没有走路明显不稳,gait_instability,"yes,no,uncertain",4,false,soft,true
+RF-LB-005,low_back_leg,有没有会阴或臀部中间区域麻木,perineal_numbness,"yes,no,uncertain",5,true,hard,true
+RF-LB-006,low_back_leg,有没有发热、寒战或近期明显感染,fever,"yes,no,uncertain",6,false,hard,true
+RF-LB-B01,low_back_leg,有没有肿瘤史或癌症病史,cancer_history,"yes,no,uncertain",101,false,hard,true
+RF-LB-B02,low_back_leg,近期有没有不明原因的体重明显下降,weight_loss,"yes,no,uncertain",102,false,soft,true
+RF-LB-B03,low_back_leg,有没有持续夜间疼痛或痛醒,night_pain,"yes,no,uncertain",103,false,soft,true

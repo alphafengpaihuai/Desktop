@@ -52,11 +52,11 @@ def test_clarification_has_answerable_question():
 
 
 def test_ui_page_has_answer_buttons():
-    """/demo 页面包含追问答案按钮"""
+    """/demo 页面包含安全筛查答案按钮"""
     resp = client.get('/demo')
     content = resp.text
-    assert 'answerClar' in content, "缺少 answerClar 函数"
-    assert 'btn-outline' in content, "缺少答案按钮样式"
+    assert 'safety-ans-btn' in content, "缺少安全筛查答案按钮样式"
+    assert 'setSafetyAnswer' in content, "缺少 setSafetyAnswer 函数"
 
 
 def test_pending_severity_not_blocked_service():
