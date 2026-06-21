@@ -1,0 +1,11 @@
+question_id,display_text,fact_key_count,fact_keys,risk_class,current_yes_behavior,fix_applied
+HN-S02,有没有突然出现脸歪、说话不清，或者一边手脚没力、发麻？,4,facial_asymmetry;speech_difficulty;unilateral_weakness;unilateral_numbness,hard,yes → 4 fact_keys individually → pos_facts; HARD check per key,split+individual+safety_flag
+NS-S06,有没有突然出现看东西重影、说话含糊、脸歪，或者一边手脚突然没力？,4,sudden_visual_change;speech_difficulty;facial_asymmetry;sudden_unilateral_weakness,hard,yes → 4 fact_keys individually → pos_facts,split+individual+safety_flag
+NS-S05,肩膀或手臂不舒服时，有没有同时出现胸口发紧、喘不过气、出冷汗或恶心？,4,chest_discomfort;shortness_of_breath;cold_sweat;nausea,hard,yes → 4 fact_keys individually,split+individual
+CB-S02,胸背不舒服时，有没有喘不过气、出冷汗、恶心或头晕？,4,shortness_of_breath;cold_sweat;nausea;lightheadedness,hard,yes → 4 fact_keys individually,split+individual
+CB-S06,有没有发热、咳嗽、喘，或者整个人明显不舒服？,4,fever;cough;breathlessness;systemic_unwell,soft,yes → 4 fact_keys individually,split+individual
+KA-S03,膝盖或脚踝是不是明显发红、发烫，同时还有发热或发冷？,3,hot_red_joint;fever;infection_signal,hard,yes → 3 fact_keys individually,split+individual
+KA-S04,最近有没有一边小腿突然肿起来、疼、发热，明显比另一边粗？,3,unilateral_calf_swelling;calf_pain;local_warmth,hard,yes → 3 fact_keys individually,split+individual
+KA-S05,脚有没有突然发白、发凉、很麻，或者完全使不上力？,3,cold_pale_foot;sudden_foot_numbness;foot_weakness,hard,yes → 3 fact_keys individually,split+individual
+LB-S02,最近有没有突然出现尿不出来、排尿很困难，或者大小便控制不住？,3,bowel_bladder_abnormality;urinary_retention;new_incontinence,hard,yes → 3 fact_keys individually,split+individual
+LB-S06,这次腰腿不舒服时，有没有发热、发冷、打寒战，或者最近有明显感染？,3,fever;chills;recent_infection,soft,yes → 3 fact_keys individually,split+individual

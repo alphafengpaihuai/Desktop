@@ -295,6 +295,8 @@ class SafetyScreenResponse(BaseModel):
     positive_facts: list[str] = Field(default_factory=list)
     negative_facts: list[str] = Field(default_factory=list)
     uncertain_facts: list[str] = Field(default_factory=list)
+    # ── 组合题归属 (V1.2) ──
+    composite_question_facts: dict = Field(default_factory=dict)
     # ── 特殊标记 ──
     hard_confirm_triggered: list[str] = Field(default_factory=list)
     onset_confirmation_needed: list[str] = Field(default_factory=list)  # 步态/无力需确认新发进行性

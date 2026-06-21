@@ -3111,7 +3111,7 @@
           "fact_keys": [
             "facial_asymmetry",
             "speech_difficulty",
-            "unilateral_weakness",
+            "sudden_unilateral_weakness",
             "unilateral_numbness"
           ],
           "answer_options": [

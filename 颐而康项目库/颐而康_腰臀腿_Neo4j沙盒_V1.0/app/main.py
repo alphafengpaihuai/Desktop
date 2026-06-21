@@ -743,12 +743,16 @@ HARD_FACT_KEYS = {
     "vision_change", "dizziness_balance",
     # 膝踝足 / 关节
     "cannot_bear_weight",
+    # 卒中核心信号 (V1.2 HIGH fix)
+    "sudden_unilateral_weakness",
 }
 # 步态/无力在筛查阶段不能直接进入 P1，需先确认新发/进行性
 ONSET_CONFIRM_KEYS = {
     "progressive_weakness", "gait_instability",
     # 颈肩臂 / 手臂无力可能与神经相关
     "arm_weakness",
+    # 单侧麻木需确认突发/新发 vs 长期稳定 (V1.2 HIGH fix)
+    "unilateral_numbness",
 }
 
 @app.post("/safety-screen", response_model=SafetyScreenResponse)
@@ -761,20 +765,45 @@ async def safety_screen(req: SafetyScreenRequest):
         hard_confirmed = []
         onset_needed = []
 
+        composite_question_facts = {}  # {question_id: [fact_keys]}
         for a in req.answers:
             qid = a.get("question_id", "")
-            fk = a.get("fact_key", "")
+            fk_raw = a.get("fact_key", "")
             code = a.get("answer_code", "")
-            if code == "yes":
-                pos_facts.append(fk)
-                if fk in HARD_FACT_KEYS:
-                    hard_confirmed.append(qid)
-                if fk in ONSET_CONFIRM_KEYS:
-                    onset_needed.append(fk)
-            elif code == "no":
-                neg_facts.append(fk)
-            elif code == "uncertain":
-                unc_facts.append(fk)
+            
+            # ── V1.2: 支持复合 fact_key (list) ──
+            if isinstance(fk_raw, list):
+                fk_list = [k for k in fk_raw if k]
+                if len(fk_list) > 1:
+                    composite_question_facts[qid] = {
+                        "fact_keys": fk_list,
+                        "answer_code": code,
+                        "attribution": "composite_question_yes" if code == "yes" else code,
+                    }
+                # 即使复合题，仍逐条处理每个 fact_key
+                for fk in fk_list:
+                    if code == "yes":
+                        pos_facts.append(fk)
+                        if fk in HARD_FACT_KEYS:
+                            hard_confirmed.append(qid)
+                        if fk in ONSET_CONFIRM_KEYS:
+                            onset_needed.append(fk)
+                    elif code == "no":
+                        neg_facts.append(fk)
+                    elif code == "uncertain":
+                        unc_facts.append(fk)
+            else:
+                fk = fk_raw
+                if code == "yes":
+                    pos_facts.append(fk)
+                    if fk in HARD_FACT_KEYS:
+                        hard_confirmed.append(qid)
+                    if fk in ONSET_CONFIRM_KEYS:
+                        onset_needed.append(fk)
+                elif code == "no":
+                    neg_facts.append(fk)
+                elif code == "uncertain":
+                    unc_facts.append(fk)
 
         # ── 规则1: 存在 hard 阳性 → blocked ──
         if hard_confirmed:
@@ -801,6 +830,7 @@ async def safety_screen(req: SafetyScreenRequest):
                 workflow_stage="quick_safety_screen",
                 next_action="stop_and_refer",
                 positive_facts=pos_facts,
+                composite_question_facts=composite_question_facts,
                 negative_facts=neg_facts,
                 uncertain_facts=unc_facts,
                 hard_confirm_triggered=hard_confirmed,
@@ -816,6 +846,7 @@ async def safety_screen(req: SafetyScreenRequest):
                 workflow_stage="quick_safety_screen",
                 next_action="clarify_risk",
                 positive_facts=pos_facts,
+                composite_question_facts=composite_question_facts,
                 negative_facts=neg_facts,
                 uncertain_facts=unc_facts,
                 hard_confirm_triggered=hard_confirmed,
@@ -837,6 +868,7 @@ async def safety_screen(req: SafetyScreenRequest):
                     workflow_stage="quick_safety_screen",
                     next_action="clarify_risk",
                     positive_facts=pos_facts,
+                    composite_question_facts=composite_question_facts,
                     negative_facts=neg_facts,
                     uncertain_facts=unc_facts,
                     onset_confirmation_needed=onset_needed,
