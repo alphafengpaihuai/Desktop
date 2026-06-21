@@ -43,6 +43,7 @@ from app.agent.response_builder import (
 from app.agent.knowledge import KnowledgeEngine
 from app.agent.image_retriever import retrieve_images, get_all_images
 from app.agent.graph_builder import build_reasoning_graph
+from knowledge_base.policy_engine import PolicyEngine, PolicyDecision
 
 # ── 时间图谱 ─────────────────────────────────────────────────────────────
 from app.timeline.schemas import (
@@ -368,18 +369,36 @@ async def _agent_assist_inner(req: AgentAssistRequest):
     # ── 5. 安全验证 ───────────────────────────────────────────────────────
     validated, engine_warnings = validate_retrieval_output(merged)
 
-    # ── 6. 判断红旗和路由（红旗分层改造: severity 来自 Planner）─────
+    # ── 6. PolicyEngine 统一决策（取代旧 _severity_to_permission / _severity_to_timing）──
     severity = getattr(normalized, "red_flag_severity", "")
     has_confirmed_rf = len(validated.get("confirmed_red_flag_rules", [])) > 0 or severity == "P0"
     has_medical = len(validated.get("medical_routes", [])) > 0
+    has_suspicion = _has_policy_suspicion(normalized)
+    has_p0 = any(kw in req.text for kw in ["尿潴留", "大小便失控", "会阴麻木", "呼吸困难", "胸痛", "肿瘤", "癌症"])
+    has_p1 = any(kw in req.text for kw in ["走路不稳", "步态不稳", "进行性", "越来越", "摔过"])
+    has_p2 = any(kw in req.text for kw in ["夜间痛", "高龄", "骨质疏松", "稳定"])
 
+    engine = PolicyEngine()
+    policy = engine.decide(
+        severity=severity,
+        facts=req.facts or {},
+        has_suspicion=has_suspicion,
+        has_p0_keyword=has_p0,
+        has_p1_keyword=has_p1,
+        has_p2_keyword=has_p2,
+        has_confirmed_red_flag=has_confirmed_rf,
+        has_medical_route=has_medical,
+        need_clarification=plan.need_clarification,
+    )
+
+    # ── 路由和服务汇总（从 PolicyDecision + 图谱数据）──
     store_routes, medical_routes, allowed_services, route_warnings = build_route_summary(
         validated, req.facts or {}, engine_warnings,
-        severity=severity, need_clarification=plan.need_clarification,
+        policy=policy,
     )
     all_warnings = list(set(route_warnings))
 
-    # ── 7. 构建双端结果卡（红旗分层改造: 传递 severity）─────────
+    # ── 7. 构建双端结果卡（只消费 PolicyDecision）──
     customer_card = build_customer_card(
         normalized=normalized,
         retrieval=validated,
@@ -387,14 +406,14 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         clarification_target=plan.clarification_target,
         has_medical_route=has_medical or len(medical_routes) > 0,
         has_confirmed_red_flag=has_confirmed_rf,
-        severity=severity,
+        policy=policy,
     )
     technician_card = build_technician_card(
         normalized=normalized,
         retrieval=validated,
         has_confirmed_red_flag=has_confirmed_rf,
         facts=req.facts or {},
-        severity=severity,
+        policy=policy,
     )
 
     # ── 8. 来源追溯 ────────────────────────────────────────────────────────
@@ -460,33 +479,28 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         trace=friendly_trace,
         followup_data_gap=followup_data_gap,
         reasoning_graph=reasoning_graph,
-        # ── 红旗分层改造新增字段 ──
-        red_flag_severity=severity,
-        service_permission=_severity_to_permission(severity),
-        referral_timing=_severity_to_timing(severity),
-        allow_image=(severity not in ("P0", "pending") and not (has_confirmed_rf and not req.facts)),
-        stop_current_service=False,
-        need_retriage=False,
+        # ── PolicyEngine V1: 所有权威字段取自 policy ──
+        red_flag_severity=policy.red_flag_severity,
+        service_permission=policy.service_permission or "",
+        referral_timing=policy.referral_timing,
+        allow_image=policy.allow_image,
+        stop_current_service=policy.stop_current_service,
+        need_retriage=policy.need_retriage,
     )
 
 
-def _severity_to_permission(severity: str) -> str:
-    """红旗分层改造: severity → service_permission"""
-    if severity == "P0":
-        return "blocked"
-    if severity == "P1":
-        return "limited"
-    if severity in ("P2", ""):
-        return "allow"
-    return "blocked"
+def _has_policy_suspicion(normalized) -> bool:
+    """检查是否有疑似神经症状"""
+    suspicion_keywords = {"麻", "无力", "不稳", "没劲", "腿软", "力弱", "麻木", "放射", "触电"}
+    for pos in normalized.positive_terms:
+        if pos in suspicion_keywords:
+            return True
+    for pos in normalized.positive_terms:
+        for kw in suspicion_keywords:
+            if kw in pos:
+                return True
+    return False
 
-def _severity_to_timing(severity: str) -> str:
-    """红旗分层改造: severity → referral_timing"""
-    if severity == "P0":
-        return "immediate"
-    if severity == "P1":
-        return "within_24h"
-    return ""
 
 def _clarification_question(target: str | None) -> str | None:
     if not target:

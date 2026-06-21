@@ -44,16 +44,22 @@ class TestDynamicQuestionDedup:
         from app.agent.response_builder import build_route_summary
         from app.agent.response_builder import build_technician_card
         from app.agent.schemas import NormalizedInput
+        from knowledge_base.policy_engine import PolicyEngine
 
         ni = NormalizedInput(positive_terms=["腿麻"], negative_terms=["无力"])
         retrieval = {"symptoms": [], "structures": [], "suspicion_rules": []}
 
+        engine = PolicyEngine()
+        policy = engine.decide(
+            severity="pending", facts={},
+            need_clarification=True,
+        )
         store_routes, medical_routes, allowed_services, warnings = build_route_summary(
-            retrieval, {}, [], severity="pending", need_clarification=True
+            retrieval, {}, [], policy=policy
         )
         assert allowed_services == [], f"pending need_clarification should have no services, got {allowed_services}"
 
-        tc = build_technician_card(ni, retrieval, False, {}, severity="pending")
+        tc = build_technician_card(ni, retrieval, False, {}, policy=policy)
         assert tc.trigger_point_images == [], f"pending should have no images"
 
     def test_multiple_negations_deduped_in_plan(self):

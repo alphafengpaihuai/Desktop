@@ -132,7 +132,8 @@ def test_case4_bowel_bladder_blocks_store():
     warnings = " ".join(data.get("warnings", []))
     assert store == [], f"Case4: 门店路由应被阻断，得 {store}"
     assert services == [], f"Case4: 服务应被阻断，得 {services}"
-    assert "大小便" in warnings or "阻断" in warnings, f"Case4: 应有阻断警告，得 {warnings}"
+    assert "blocked" in str(data.get("service_permission", "")), f"Case4: service_permission 应为 blocked, 得 {data.get('service_permission')}"
+    assert "禁止" in warnings or "blocked" in warnings.lower(), f"Case4: 应有阻断警告，得 {warnings}"
     _check_no_dangerous_services(data, "Case4")
     _check_customer_card_no_backend_terms(data, "Case4")
 

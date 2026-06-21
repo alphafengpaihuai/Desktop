@@ -100,6 +100,7 @@ class TechnicianCard(BaseModel):
     operation_focus: list[str] = Field(default_factory=list)
     contraindication_reminders: list[str] = Field(default_factory=list)
     review_required: list[str] = Field(default_factory=list)
+    stop_conditions: list[str] = Field(default_factory=list)  # PolicyEngine V1: 强制停止条件
     trigger_point_images: list[TriggerPointImageInfo] = Field(default_factory=list)
 
 

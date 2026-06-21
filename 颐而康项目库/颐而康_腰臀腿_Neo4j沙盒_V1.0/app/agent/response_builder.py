@@ -1,10 +1,11 @@
 """结果卡构建器 — 从图谱检索结果生成顾客/技师双端输出卡
-   红旗分层改造: 按 red_flag_severity 分层控制服务权限和图片权限"""
+   PolicyEngine V1: 所有策略字段取自 PolicyDecision，不再自行判断 severity"""
 
 from pathlib import Path
 from app.agent.schemas import CustomerCard, TechnicianCard, TriggerPointImageInfo, NormalizedInput
 from app.config import DANGEROUS_TECHNIQUES
 from app.agent.image_retriever import get_primary_images_for_trigger_points
+from knowledge_base.policy_engine import PolicyDecision
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -38,9 +39,9 @@ def build_customer_card(
     clarification_target: str | None,
     has_medical_route: bool,
     has_confirmed_red_flag: bool,
-    severity: str = "",
+    policy: PolicyDecision,
 ) -> CustomerCard:
-    """构建顾客沟通卡 - 红旗分层改造: 按 severity 分层安全提示"""
+    """构建顾客沟通卡 - PolicyEngine V1: 所有安全提示来自 policy"""
     recognized = []
 
     # 正向识别的症状词
@@ -55,10 +56,8 @@ def build_customer_card(
         name = sym.get("display_name", "")
         if not name:
             continue
-        # 过滤否定词
         if any(n in name or name in n for n in neg_set if len(n) >= 2):
             continue
-        # 过滤过度图扩展: 症状不在原始输入或 positive_terms 中则跳过
         pos_set = set(normalized.positive_terms)
         is_user_mentioned = (
             name in pos_set or
@@ -71,7 +70,7 @@ def build_customer_card(
         if clean and clean not in recognized:
             recognized.append(clean)
 
-    # 需要追问的项（来自 suspicion_rules）
+    # 需要追问的项
     need_to_ask = []
     for sr in retrieval.get("suspicion_rules", [])[:4]:
         name = sr.get("display_name", "")
@@ -81,12 +80,12 @@ def build_customer_card(
     if need_clarification and clarification_target:
         need_to_ask.append(f"需确认：{_scrub_customer(clarification_target)}")
 
-    # ── 红旗分层改造: 安全提示按 severity 分层 ──
-    if severity == "P0":
+    # ── PolicyEngine V1: 安全提示从 policy 生成，不再手动判断 severity ──
+    if policy.red_flag_severity == "P0":
         safety_message = "根据您描述的情况，建议您立即到医疗机构就诊，以确保安全。暂时无法为您提供门店服务。"
-    elif severity == "P1":
+    elif policy.red_flag_severity == "P1":
         safety_message = "您的情况需要关注，建议到医疗机构做进一步评估后再决定是否适合门店服务。"
-    elif severity == "pending" or need_clarification:
+    elif policy.red_flag_severity == "pending" or need_clarification:
         safety_message = "为了更准确地了解您的情况，我们还需要和您确认几个问题。确认后再为您推荐合适的服务。"
     elif has_confirmed_red_flag or has_medical_route:
         safety_message = "根据您描述的情况，我们建议您先到医疗机构做进一步检查，以便更安全地为您提供服务。"
@@ -105,10 +104,30 @@ def build_technician_card(
     retrieval: dict,
     has_confirmed_red_flag: bool,
     facts: dict,
-    severity: str = "",
+    policy: PolicyDecision,
 ) -> TechnicianCard:
-    """构建技师判断参考卡 - 红旗分层改造: 按 severity 控制图片加载"""
-    # ── 可能相关结构（必须标记"需复核"）──
+    """构建技师判断参考卡 - PolicyEngine V1: 图片/卡片权限均取自 policy
+
+    规则:
+    - policy.allow_technician_card == False → 返回空卡
+    - policy.max_technician_actions → 操作重点硬限制
+    - policy.stop_conditions → 独立字段
+    - policy.allow_image / allowed_image_types / max_images → 图片权限
+    """
+
+    # ── 空卡快速退出 ──
+    if not policy.allow_technician_card:
+        return TechnicianCard(
+            possible_structures=[],
+            assessment_focus=[],
+            operation_focus=[],
+            contraindication_reminders=[],
+            review_required=[],
+            stop_conditions=list(policy.stop_conditions),
+            trigger_point_images=[],
+        )
+
+    # ── 可能相关结构 ──
     possible_structures = []
     for s in retrieval.get("possible_structures", [])[:6]:
         name = s.get("display_name", "")
@@ -135,7 +154,7 @@ def build_technician_card(
         if name:
             assessment_focus.append(f"主诉症状：{name}")
 
-    # ── 操作重点（DiseaseDirection 仅作候选方向参考）──
+    # ── 操作重点 ──
     operation_focus = []
     for dd in retrieval.get("disease_directions", [])[:3]:
         name = dd.get("display_name", "")
@@ -146,10 +165,10 @@ def build_technician_card(
         if name:
             operation_focus.append(f"预后参考：{name}")
 
-    # ── 禁忌提醒（全局强制）──
+    # ── 禁忌提醒 ──
     contraindications = [f"禁止使用：{t}" for t in DANGEROUS_TECHNIQUES[:6]]
 
-    # ── 待复核项 ──
+    # ── 待复核项 (从图谱) ──
     review_required = []
     for s in retrieval.get("possible_structures", []):
         if s.get("review_status") == "NEED_REVIEW":
@@ -157,12 +176,12 @@ def build_technician_card(
             if name:
                 review_required.append(f"{name} [NEED_REVIEW]")
 
-    # ── 红旗分层改造: 按 severity 分层提示 ──
-    if severity == "P0":
+    # ── PolicyEngine V1: 按 policy 分层提示 ──
+    if policy.red_flag_severity == "P0":
         review_required.insert(0, "⛔ P0 明确高危：禁止门店操作，建议立即就医 [BLOCKED]")
-    elif severity == "P1":
+    elif policy.red_flag_severity == "P1":
         review_required.insert(0, "⚠️ P1 风险升高：建议医疗评估后再操作，门店服务受限 [LIMITED]")
-    elif severity == "P2":
+    elif policy.red_flag_severity == "P2":
         review_required.insert(0, "📋 P2 软性风险：可门店操作，注意观察 [OBSERVE]")
     elif has_confirmed_red_flag:
         review_required.append("⚠️ 已命中分流规则，建议转医疗评估后再操作 [NEED_REVIEW]")
@@ -173,17 +192,21 @@ def build_technician_card(
     if facts.get("major_trauma"):
         review_required.append("⚠️ 明显外伤史：需先影像排除骨折 [NEED_REVIEW]")
 
-    # ── 红旗分层改造: P0/pending 不加载操作图片 ──
+    # ── PolicyEngine V1: 图片权限只取自 policy ──
     trigger_images: list[TriggerPointImageInfo] = []
-    if severity not in ("P0", "pending") and not (severity == "" and has_confirmed_red_flag and not facts):
-        trigger_images = _get_trigger_point_images(retrieval)[:1]  # 最多1张图
+    if policy.allow_image:
+        imgs = _get_trigger_point_images(retrieval)
+        # 按 allowed_image_types 过滤
+        filtered = _filter_images_by_type(imgs, policy.allowed_image_types)
+        trigger_images = filtered[:policy.max_images]
 
     return TechnicianCard(
-        possible_structures=possible_structures[:3],   # 最多3条结构
-        assessment_focus=assessment_focus[:3],         # 最多3条评估
-        operation_focus=operation_focus[:3],           # 最多3条操作
-        contraindication_reminders=contraindications[:3],  # 最多3条禁忌
-        review_required=review_required[:3],           # 最多3条复核
+        possible_structures=possible_structures[:policy.max_technician_actions],
+        assessment_focus=assessment_focus[:policy.max_technician_actions],
+        operation_focus=operation_focus[:policy.max_technician_actions],
+        contraindication_reminders=contraindications[:policy.max_technician_actions],
+        review_required=review_required[:policy.max_technician_actions],
+        stop_conditions=list(policy.stop_conditions),
         trigger_point_images=trigger_images,
     )
 
@@ -280,14 +303,25 @@ def _get_trigger_point_images(retrieval: dict) -> list[TriggerPointImageInfo]:
     return [TriggerPointImageInfo(**img) for img in images[:4]]
 
 
+def _filter_images_by_type(images: list[TriggerPointImageInfo], allowed_types: list[str]) -> list[TriggerPointImageInfo]:
+    """按 policy.allowed_image_types 过滤图片"""
+    if not allowed_types or "operation" in allowed_types:
+        return images  # 全量通过
+    # 只允许 neutral 类型时过滤 operation 类型
+    # 当前 TriggerPointImageInfo 无 type 字段，通过 url 关键词推断
+    neutral_keywords = ["neutral", "silhouette", "轮廓", "中性", "placeholder"]
+    if "neutral" in allowed_types and "operation" not in allowed_types:
+        return [img for img in images if any(kw in img.url.lower() for kw in neutral_keywords)]
+    return images
+
+
 def build_route_summary(
     retrieval: dict,
     facts: dict,
     warnings: list[str],
-    severity: str = "",
-    need_clarification: bool = False,
+    policy: PolicyDecision,
 ) -> tuple[list[str], list[str], list[str], list[str]]:
-    """构建分流路由 + 服务清单，红旗分层改造: P0/pending 禁止服务"""
+    """构建分流路由 + 服务清单 — PolicyEngine V1: 只消费 policy"""
     store_routes = []
     medical_routes = []
     allowed_services = []
@@ -303,32 +337,32 @@ def build_route_summary(
         if name:
             medical_routes.append(name)
 
-    # ── 红旗分层改造: P0/pending 不生成任何服务 ──
-    if severity == "P0":
-        store_routes = []
+    # ── PolicyEngine V1: policy.service_permission 决策 ──
+    if policy.service_permission is None:
+        # pending_question: service_permission=null, 不生成服务卡
         allowed_services = []
-        if not medical_routes:
-            medical_routes = ["紧急医疗评估（P0明确高危，禁止门店操作）"]
-        extra_warnings.append("⛔ P0 明确高危：已阻断全部门店服务，建议立即就医")
-        return store_routes, medical_routes, allowed_services, extra_warnings
-
-    if severity == "pending" or need_clarification:
-        allowed_services = []  # 追问未完成，不生成服务方案
         extra_warnings.append("📋 等待追问确认，暂不生成服务推荐")
         return store_routes, medical_routes, allowed_services, extra_warnings
 
-    # 危险服务双重过滤
+    if policy.service_permission == "blocked":
+        store_routes = []
+        allowed_services = []
+        if not medical_routes:
+            medical_routes = ["紧急医疗评估（禁止门店操作）"]
+        extra_warnings.append(f"⛔ {policy.service_block_reason}")
+        return store_routes, medical_routes, allowed_services, extra_warnings
+
+    # ── allow / limited: 生成服务，危险服务双重过滤 ──
     for svc in retrieval.get("allowed_services", []):
         name = svc.get("display_name", "")
         if name and not _is_dangerous(name):
             allowed_services.append(name)
 
-    # ── P1: limited 服务 ──
-    if severity == "P1":
-        allowed_services = allowed_services[:3]  # 限制数量
-        extra_warnings.append("⚠️ P1 风险升高：服务受限，建议医疗评估")
+    if policy.service_permission == "limited":
+        allowed_services = allowed_services[:3]
+        extra_warnings.append(f"⚠️ {policy.service_block_reason}")
 
-    # ── 门店阻断条件（facts 层，优先级最高）──
+    # ── facts 层补充阻断 ──
     if facts.get("bowel_bladder_abnormality") is True:
         if store_routes:
             extra_warnings.append("⚠️ 大小便异常：门店服务已阻断，建议立即就医")
