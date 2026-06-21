@@ -30,24 +30,28 @@
         },
         {
           "question_id": "RF-LB-003",
-          "display_text": "有没有新出现腿越来越无力？",
+          "display_text": "最近有没有新出现，或越来越明显的腿无力？",
           "fact_key": "progressive_weakness",
           "answer_options": ["yes", "no", "uncertain"],
           "priority": 3,
           "confirm_on_yes": false,
           "policy_input_key": "progressive_weakness",
-          "risk_level": "hard",
+          "risk_level": "onset_confirm",
+          "needs_onset_confirmation": true,
+          "onset_fields": ["weakness_onset", "weakness_progressive", "weakness_unilateral"],
           "enabled": true
         },
         {
           "question_id": "RF-LB-004",
-          "display_text": "有没有走路明显不稳？",
+          "display_text": "最近有没有新出现，或明显加重的走路不稳？",
           "fact_key": "gait_instability",
           "answer_options": ["yes", "no", "uncertain"],
           "priority": 4,
           "confirm_on_yes": false,
           "policy_input_key": "gait_instability",
-          "risk_level": "soft",
+          "risk_level": "onset_confirm",
+          "needs_onset_confirmation": true,
+          "onset_fields": ["gait_onset", "gait_progressive", "gait_unilateral"],
           "enabled": true
         },
         {

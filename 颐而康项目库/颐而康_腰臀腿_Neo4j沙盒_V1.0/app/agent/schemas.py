@@ -286,18 +286,19 @@ class AgentAssistResponse(BaseModel):
 
 
 class SafetyScreenResponse(BaseModel):
-    """快速安全筛查响应 — 仅含 PolicyDecision 核心字段"""
-    route: str = ""
-    decision_status: str = ""
-    red_flag_severity: str = ""
-    service_permission: Optional[str] = None
-    referral_timing: str = ""
-    allow_image: bool = True
-    stop_current_service: bool = False
-    need_retriage: bool = False
+    """快速安全筛查响应 — 仅输出筛查状态，不替代最终 PolicyDecision"""
+    # ── 筛查阶段字段 ──
+    safety_screen_status: str = "incomplete"     # "incomplete" | "cleared" | "pending" | "blocked"
+    workflow_stage: str = "quick_safety_screen"   # "quick_safety_screen" | "detail_collection" | "detail_clarification" | "final_decision"
+    next_action: str = "answer_remaining_questions"  # "answer_remaining_questions" | "collect_detail_symptoms" | "clarify_risk" | "stop_and_refer" | "show_final_result"
+    # ── 事实汇总 ──
     positive_facts: list[str] = Field(default_factory=list)
     negative_facts: list[str] = Field(default_factory=list)
     uncertain_facts: list[str] = Field(default_factory=list)
-    safety_message: str = ""
-    safety_complete: bool = False
+    # ── 特殊标记 ──
     hard_confirm_triggered: list[str] = Field(default_factory=list)
+    onset_confirmation_needed: list[str] = Field(default_factory=list)  # 步态/无力需确认新发进行性
+    # ── 仅 blocked/pending 时附带 PolicyDecision（不用于 cleared 场景）──
+    policy_decision: Optional[dict] = None
+    # ── 安全提示 ──
+    safety_message: str = ""

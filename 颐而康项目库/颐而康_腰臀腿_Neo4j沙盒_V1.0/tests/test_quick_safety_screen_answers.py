@@ -40,13 +40,16 @@ def test_unanswered_is_not_no():
 
 
 def test_no_goes_to_negative_facts():
-    """"没有"正确进入 negative_facts"""
+    """"没有"正确进入 negative_facts，不应返回 P2 allowed"""
     resp = _screen(ALL_NO_ANSWERS)
     data = resp.json()
-    assert data["route"] == "P2"
+    assert data["safety_screen_status"] == "cleared"
+    assert data["next_action"] == "collect_detail_symptoms"
     assert "major_trauma" in data["negative_facts"]
     assert "bowel_bladder_abnormality" in data["negative_facts"]
     assert data["positive_facts"] == []
+    # 关键：全否时不应输出 P2 allowed
+    assert data["policy_decision"] is None, "全否筛查不应输出 P2 allowed"
 
 
 def test_yes_goes_to_positive_facts():
@@ -59,32 +62,37 @@ def test_yes_goes_to_positive_facts():
 
 
 def test_uncertain_goes_to_pending():
-    """"不确定"进入 pending_question"""
+    """"不确定"进入 pending"""
     answers = [dict(a) for a in ALL_NO_ANSWERS]
     answers[1] = {"question_id": "RF-LB-002", "fact_key": "bowel_bladder_abnormality", "answer_code": "uncertain"}
     resp = _screen(answers)
     data = resp.json()
-    assert data["route"] == "pending_question"
-    assert data["service_permission"] is None
+    assert data["safety_screen_status"] == "pending"
+    assert data["next_action"] == "clarify_risk"
     assert "bowel_bladder_abnormality" in data["uncertain_facts"]
 
 
-def test_hard_yes_triggers_p0():
-    """明确 hard 阳性触发 P0 blocked"""
+def test_hard_yes_triggers_blocked():
+    """明确 hard 阳性触发 blocked"""
     resp = _screen([
         {"question_id": "RF-LB-002", "fact_key": "bowel_bladder_abnormality", "answer_code": "yes"},
     ])
     data = resp.json()
-    assert data["route"] == "P0"
-    assert data["service_permission"] == "blocked"
-    assert data["stop_current_service"] is True
+    assert data["safety_screen_status"] == "blocked"
+    assert data["next_action"] == "stop_and_refer"
+    assert data["policy_decision"] is not None
+    assert data["policy_decision"]["service_permission"] == "blocked"
 
 
-def test_soft_yes_triggers_p1():
-    """走路不稳 yes 触发 P1 limited"""
+def test_gait_yes_needs_onset_confirmation():
+    """走路不稳 yes 需确认新发/进行性，不得直接 P1"""
     answers = [dict(a) for a in ALL_NO_ANSWERS]
     answers[3] = {"question_id": "RF-LB-004", "fact_key": "gait_instability", "answer_code": "yes"}
     resp = _screen(answers)
     data = resp.json()
-    assert data["route"] == "P1"
-    assert data["service_permission"] == "limited"
+    assert data["safety_screen_status"] == "pending"
+    assert data["next_action"] == "clarify_risk"
+    assert "gait_instability" in data["onset_confirmation_needed"]
+    # 关键：不得直接输出 P1 limited
+    assert data["policy_decision"] is not None
+    assert data["policy_decision"]["route"] == "pending_question"

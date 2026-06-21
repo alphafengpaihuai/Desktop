@@ -543,8 +543,10 @@ async function submitSafetyScreen(){
     if(!resp.ok){btn.disabled=false;btn.textContent='提交安全筛查';alert('分析失败');return}
     safetyScreenResult=await resp.json();
     renderSafetyResult(safetyScreenResult);
-    // 调用完整分析获取技师卡
-    _runFullAnalyze(text);
+    // 仅在 blocked 时调用完整分析获取技师卡（供技师参考）
+    if(safetyScreenResult.safety_screen_status==='blocked'){
+      _runFullAnalyze(text);
+    }
     btn.disabled=false;btn.textContent='提交安全筛查';
   }catch(e){btn.disabled=false;btn.textContent='提交安全筛查';alert('网络错误');}
 }
@@ -575,13 +577,18 @@ function renderSafetyResult(r){
   document.getElementById('cust-right-empty').style.display='none';
   document.getElementById('cust-next').style.display='block';
 
+  const status=r.safety_screen_status;
+  const next=r.next_action;
+
   const header=document.getElementById('cust-result-header');
-  if(r.stop_current_service||r.service_permission==='blocked'){
+  if(status==='blocked'){
     header.innerHTML=`<div style="font-size:20px">⚠️</div><div style="font-size:16px;font-weight:700;color:var(--red)">需要暂停调理</div>`;
-  }else if(r.service_permission===null||r.decision_status==='pending'){
+  }else if(status==='pending'){
     header.innerHTML=`<div style="font-size:20px">📋</div><div style="font-size:16px;font-weight:700;color:var(--yellow)">还需要补充确认</div>`;
+  }else if(status==='cleared'){
+    header.innerHTML=`<div style="font-size:20px">✅</div><div style="font-size:16px;font-weight:700;color:var(--green)">安全确认已完成</div>`;
   }else{
-    header.innerHTML=`<div style="font-size:20px">✅</div><div style="font-size:16px;font-weight:700;color:var(--green)">安全筛查完成</div>`;
+    header.innerHTML=`<div style="font-size:20px">?</div><div style="font-size:16px;font-weight:700;color:var(--gray)">安全筛查未完成</div>`;
   }
 
   document.getElementById('cust-empty').style.display='none';
@@ -591,33 +598,40 @@ function renderSafetyResult(r){
   const posLabels={'bowel_bladder_abnormality':'排尿异常','major_trauma':'外伤','progressive_weakness':'进行性无力','gait_instability':'走路不稳','perineal_numbness':'会阴麻木','fever':'发热/感染','cancer_history':'肿瘤史','weight_loss':'体重下降','night_pain':'夜间痛'};
   const pos=(r.positive_facts||[]).map(fk=>posLabels[fk]||fk);
   const neg=(r.negative_facts||[]).map(fk=>posLabels[fk]||fk);
-  const unc=(r.uncertain_facts||[]).map(fk=>posLabels[fk]||fk);
 
   document.getElementById('cust-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   document.getElementById('cust-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
 
   // 安全提示
   const s=document.getElementById('cust-safety');
-  const perm=r.service_permission;
-  const _stop=r.stop_current_service||false;
-  if(perm==='blocked'&&_stop){
-    s.className='status-msg status-blocked';s.innerHTML='请暂停调理并尽快去医院检查。';
-  }else if(perm==='blocked'){
-    s.className='status-msg status-blocked';s.innerHTML='本次暂不建议操作，建议先进一步确认后再安排服务。';
-  }else if(perm==='limited'){
-    s.className='status-msg status-limited';s.innerHTML='本次仅建议轻柔舒缓，并注意过程中出现的不适变化。';
-  }else if(perm==null){
-    s.className='status-msg status-pending';s.innerHTML='还需要补充确认，暂不生成最终操作建议。';
+  if(status==='blocked'){
+    s.className='status-msg status-blocked';s.innerHTML=r.safety_message||'请暂停调理并尽快去医院检查。';
+  }else if(status==='pending'){
+    s.className='status-msg status-pending';s.innerHTML=r.safety_message||'还需要补充确认，暂不生成最终操作建议。';
+  }else if(status==='cleared'){
+    s.className='status-msg status-allowed';s.innerHTML=r.safety_message||'安全确认已完成，请继续描述最主要的不舒服。';
   }else{
-    s.className='status-msg status-allowed';s.innerHTML=r.safety_message||'可为您安排相应的放松服务';
+    s.className='status-msg status-pending';s.innerHTML='安全筛查未完成，请回答所有问题。';
   }
 
   document.getElementById('completed-card').style.display='block';
-  document.getElementById('completed-msg').innerHTML=r.safety_complete?'安全筛查已通过，可进入详细评估':'安全筛查结果如上，请根据提示操作';
+  const msg=document.getElementById('completed-msg');
+  if(status==='cleared'){
+    msg.innerHTML='安全确认已完成，请继续描述最主要的不舒服，完成后可获取详细建议。';
+    // 不要触发技师卡/全面分析 — 等详细输入后
+  }else if(status==='blocked'){
+    msg.innerHTML='根据安全筛查结果，建议暂缓服务并进一步确认。';
+  }else if(status==='pending'){
+    if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length){
+      msg.innerHTML='请补充确认步态或乏力症状是否为最近新出现或明显加重。';
+    }else{
+      msg.innerHTML='还需要补充确认判断，请联系技师协助评估。';
+    }
+  }
 
-  // 图片
+  // 仅 block 时不显示图片，其余都不显示（cleared 也不显示操作图）
   const imgBox=document.getElementById('cust-img');
-  if(!r.allow_image){imgBox.style.display='block';}else{imgBox.style.display='none';}
+  imgBox.style.display='none';
 
   // 技术端安全筛查结果
   renderTechSafetyScreen(r);
@@ -631,6 +645,10 @@ function renderTechSafetyScreen(r){
   if(r.positive_facts&&r.positive_facts.length) parts.push('<span style="color:var(--red)">⚠已明确：'+r.positive_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
   if(r.negative_facts&&r.negative_facts.length) parts.push('<span style="color:var(--green)">✓已排除：'+r.negative_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
   if(r.uncertain_facts&&r.uncertain_facts.length) parts.push('<span style="color:var(--yellow)">?仍需确认：'+r.uncertain_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
+  if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length) parts.push('<span style="color:var(--yellow)">⏳需确认新发/进行性：未完成</span>');
+  if(!parts.length&&r.safety_screen_status==='cleared'){
+    parts.push('<span style="color:var(--green)">✓ 筛查通过，等待详细输入</span>');
+  }
   el.innerHTML=parts.length?parts.join('<br>'):'<span style="color:var(--gray)">—</span>';
 }
 

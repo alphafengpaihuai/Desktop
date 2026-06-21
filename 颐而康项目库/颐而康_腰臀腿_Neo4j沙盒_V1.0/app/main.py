@@ -731,21 +731,24 @@ async def graph_image_retrieve(req: ImageRetrieveRequest):
 # ════════════════════════════════════════════════════════════════════════
 
 HARD_FACT_KEYS = {
-    "major_trauma", "bowel_bladder_abnormality", "progressive_weakness",
-    "gait_instability", "perineal_numbness", "fever",
+    "major_trauma", "bowel_bladder_abnormality",
+    "perineal_numbness", "fever",
     "cancer_history",
+}
+# 步态/无力在筛查阶段不能直接进入 P1，需先确认新发/进行性
+ONSET_CONFIRM_KEYS = {
+    "progressive_weakness", "gait_instability",
 }
 
 @app.post("/safety-screen", response_model=SafetyScreenResponse)
 async def safety_screen(req: SafetyScreenRequest):
-    """快速安全筛查：结构化答案 → PolicyEngine 决策（不调用 LLM）"""
+    """快速安全筛查：结构化答案 → 筛查状态，不替代最终 PolicyDecision"""
     try:
         pos_facts = []
         neg_facts = []
         unc_facts = []
-        has_hard_yes = False
         hard_confirmed = []
-        facts_dict = {}
+        onset_needed = []
 
         for a in req.answers:
             qid = a.get("question_id", "")
@@ -753,92 +756,98 @@ async def safety_screen(req: SafetyScreenRequest):
             code = a.get("answer_code", "")
             if code == "yes":
                 pos_facts.append(fk)
-                facts_dict[fk] = True
                 if fk in HARD_FACT_KEYS:
-                    has_hard_yes = True
                     hard_confirmed.append(qid)
+                if fk in ONSET_CONFIRM_KEYS:
+                    onset_needed.append(fk)
             elif code == "no":
                 neg_facts.append(fk)
-                facts_dict[fk] = False
             elif code == "uncertain":
                 unc_facts.append(fk)
 
-        # 构建 severity 关键词（仅从阳性事实中判断）
-        has_p0 = any(
-            fk in pos_facts
-            for fk in ("bowel_bladder_abnormality", "major_trauma", "perineal_numbness", "cancer_history")
-        )
-        has_p1 = any(
-            fk in pos_facts
-            for fk in ("progressive_weakness", "gait_instability", "fever", "weight_loss")
-        )
-        has_p2 = any(
-            fk in pos_facts
-            for fk in ("night_pain",)
-        )
-        has_suspicion = has_p0 or has_p1
+        # ── 规则1: 存在 hard 阳性 → blocked ──
+        if hard_confirmed:
+            has_p0 = any(fk in pos_facts for fk in ("bowel_bladder_abnormality", "major_trauma", "perineal_numbness", "cancer_history"))
+            # 仅对 true hard（非 gait/weakness）调用 PolicyEngine
+            engine = PolicyEngine()
+            policy = engine.decide(
+                severity="P0" if has_p0 else "pending",
+                facts={fk: True for fk in pos_facts if fk in HARD_FACT_KEYS},
+                has_p0_keyword=has_p0,
+                has_confirmed_red_flag=bool(hard_confirmed),
+                has_medical_route=has_p0,
+                need_clarification=bool(unc_facts),
+            )
+            contract = _policy_to_contract(policy)
 
-        # 确定 severity 级别
-        if has_p0:
-            severity = "P0"
-        elif has_p1:
-            severity = "P1"
-        elif has_p2:
-            severity = "P2"
-        elif unc_facts:
-            severity = "pending"
-        else:
-            severity = ""
-
-        need_clarification = len(unc_facts) > 0
-
-        engine = PolicyEngine()
-        policy = engine.decide(
-            severity=severity,
-            facts=facts_dict,
-            has_suspicion=has_suspicion,
-            has_p0_keyword=has_p0,
-            has_p1_keyword=has_p1,
-            has_p2_keyword=has_p2,
-            has_confirmed_red_flag=has_hard_yes,
-            has_medical_route=has_p0,
-            need_clarification=need_clarification,
-        )
-
-        contract = _policy_to_contract(policy)
-
-        # 安全文案
-        safety_msg = ""
-        perm_val = contract["service_permission"]
-        if contract["stop_current_service"]:
+            # 构建安全提示
             safety_msg = "请暂停调理并尽快去医院检查。"
-        elif perm_val == "blocked":
-            safety_msg = "本次暂不建议操作，建议先进一步确认后再安排服务。"
-        elif perm_val == "limited":
-            safety_msg = "本次仅建议轻柔舒缓，并注意过程中出现的不适变化。"
-        elif perm_val is None:
-            safety_msg = "还需要补充确认，暂不生成最终操作建议。"
-        else:
-            safety_msg = "可为您安排相应的放松服务"
+            if contract["service_permission"] != "blocked":
+                safety_msg = "本次暂不建议操作，建议先进一步确认后再安排服务。"
 
-        safety_complete = perm_val is not None and perm_val != "blocked" and contract["decision_status"] == "final"
+            return SafetyScreenResponse(
+                safety_screen_status="blocked",
+                workflow_stage="quick_safety_screen",
+                next_action="stop_and_refer",
+                positive_facts=pos_facts,
+                negative_facts=neg_facts,
+                uncertain_facts=unc_facts,
+                hard_confirm_triggered=hard_confirmed,
+                onset_confirmation_needed=onset_needed,
+                policy_decision=contract,
+                safety_message=safety_msg,
+            )
 
+        # ── 规则2: 存在 uncertain → pending ──
+        if unc_facts:
+            return SafetyScreenResponse(
+                safety_screen_status="pending",
+                workflow_stage="quick_safety_screen",
+                next_action="clarify_risk",
+                positive_facts=pos_facts,
+                negative_facts=neg_facts,
+                uncertain_facts=unc_facts,
+                hard_confirm_triggered=hard_confirmed,
+                onset_confirmation_needed=onset_needed,
+                policy_decision={"route": "pending_question", "decision_status": "pending", "service_permission": None},
+                safety_message="还需要补充确认，暂不生成最终操作建议。",
+            )
+
+        # ── 规则3: 步态/无力 yes 但未确认 onset → pending ──
+        if onset_needed:
+            # 检查是否有 onset_detail 在 answers 中
+            has_onset_detail = any(
+                a.get("fact_key") in ("gait_onset", "weakness_onset") and a.get("answer_code") in ("yes", "no")
+                for a in req.answers
+            )
+            if not has_onset_detail:
+                return SafetyScreenResponse(
+                    safety_screen_status="pending",
+                    workflow_stage="quick_safety_screen",
+                    next_action="clarify_risk",
+                    positive_facts=pos_facts,
+                    negative_facts=neg_facts,
+                    uncertain_facts=unc_facts,
+                    onset_confirmation_needed=onset_needed,
+                    policy_decision={"route": "pending_question", "decision_status": "pending", "service_permission": None},
+                    safety_message="请确认步态异常或无力是否为最近新出现或明显加重。",
+                )
+
+        # ── 规则4: 所有回答为 no → cleared（不作最终决策）──
+        # 此时仅表示快速筛查通过，需要进入详细症状收集
         return SafetyScreenResponse(
-            route=contract["route"],
-            decision_status=contract["decision_status"],
-            red_flag_severity=contract["red_flag_severity"],
-            service_permission=contract["service_permission"],
-            referral_timing=contract["referral_timing"],
-            allow_image=contract["allow_image"],
-            stop_current_service=contract["stop_current_service"],
-            need_retriage=contract["need_retriage"],
-            positive_facts=pos_facts,
+            safety_screen_status="cleared",
+            workflow_stage="detail_collection",
+            next_action="collect_detail_symptoms",
+            positive_facts=[],
             negative_facts=neg_facts,
-            uncertain_facts=unc_facts,
-            safety_message=safety_msg,
-            safety_complete=safety_complete,
-            hard_confirm_triggered=hard_confirmed,
+            uncertain_facts=[],
+            hard_confirm_triggered=[],
+            onset_confirmation_needed=[],
+            policy_decision=None,  # 明确: 不输出 P2 allowed
+            safety_message="安全确认已完成，请继续描述最主要的不舒服。",
         )
+
     except Exception as exc:
         import traceback
         raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
