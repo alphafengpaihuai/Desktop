@@ -30,12 +30,8 @@
 }
 body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
   background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
-
-/* ── 顶部 ──────────────── */
-#topbar{
-  height:52px;background:var(--accent);color:#c8d6e0;
-  display:flex;align-items:center;padding:0 20px;gap:20px;flex-shrink:0;font-size:14px;z-index:100;
-}
+#topbar{height:52px;background:var(--accent);color:#c8d6e0;
+  display:flex;align-items:center;padding:0 20px;gap:20px;flex-shrink:0;font-size:14px;z-index:100;}
 #topbar .logo{font-size:18px;font-weight:700;color:#fff;letter-spacing:.03em;}
 .mode-btns{display:flex;gap:4px;margin-left:auto;}
 .mode-btn{padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600;border:1.5px solid transparent;
@@ -43,22 +39,32 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-s
 .mode-btn:hover{color:#fff;border-color:rgba(255,255,255,.3);}
 .mode-btn.active{color:var(--accent);background:#fff;border-color:#fff;}
 
-/* ── 主布局 ─────────────── */
 #main-layout{flex:1;display:flex;overflow:hidden;}
 .page-mode{display:none;flex:1;width:100%;}
 .page-active{display:flex!important;}
 
-/* Customer 三列 */
-.col-left{width:300px;background:var(--surface);border-right:1.5px solid var(--border);padding:20px 18px 40px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;}
-.col-center{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
-.col-right{width:340px;background:var(--surface);border-left:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+/* ── 步骤条（Customer 顶部） ── */
+.step-bar{display:flex;gap:0;padding:12px 20px;margin-bottom:8px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);flex-shrink:0;}
+.step-item{flex:1;text-align:center;padding:8px 4px;position:relative;font-size:13px;font-weight:600;color:var(--gray);transition:all .3s;}
+.step-item.active{color:var(--primary);}
+.step-item.done{color:var(--green);}
+.step-item::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:24px;height:3px;border-radius:2px;background:var(--border);transition:all .3s;}
+.step-item.active::after{background:var(--primary);}
+.step-item.done::after{background:var(--green);}
 
-/* Technician 布局 */
-.col-tech-left{width:340px;background:var(--surface);border-right:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
-.col-tech-center{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;}
-.col-tech-right{width:320px;background:var(--surface);border-left:1.5px solid var(--border);padding:20px 18px 40px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;}
+/* ── Customer 三列布局 ── */
+#page-cust{flex-direction:column;}
+.cust-body{flex:1;display:flex;overflow:hidden;}
+.col-cust-left{width:280px;background:var(--surface);border-right:1.5px solid var(--border);padding:16px 14px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
+.col-cust-center{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.col-cust-right{width:280px;background:var(--surface);border-left:1.5px solid var(--border);padding:16px 14px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
 
-/* Developer 三列 */
+/* ── Technician 布局 ── */
+.col-tech-left{width:300px;background:var(--surface);border-right:1.5px solid var(--border);padding:20px 14px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.col-tech-center{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+.col-tech-right{width:300px;background:var(--surface);border-left:1.5px solid var(--border);padding:20px 14px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+
+/* Developer */
 #dev-grid{flex:1;display:grid;grid-template-columns:260px 1fr 320px;gap:0;overflow:hidden;}
 .col-dev-left{background:var(--surface);border-right:1.5px solid var(--border);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;}
 .col-dev-center{overflow:hidden;position:relative;}
@@ -66,45 +72,29 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-s
 
 /* 通用 */
 .section-title{font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.05em;margin-bottom:6px;}
-textarea{width:100%;min-height:90px;border:1.5px solid var(--border);border-radius:8px;
+textarea{width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:8px;
   padding:10px 12px;font-size:14px;font-family:inherit;color:var(--text);resize:vertical;outline:none;}
 textarea:focus{border-color:var(--primary);}
 .btn{width:100%;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
 .btn-primary{background:var(--primary);color:#fff;}
 .btn-primary:hover{background:#228b7e;}
 .btn-primary:disabled{background:var(--gray);cursor:not-allowed;}
-.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);}
+.btn-outline{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;}
 .btn-outline:hover{background:var(--blue-l);}
-.ans-btn{padding:10px 14px;font-size:14px;border-radius:8px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;font-weight:600;transition:all .15s;flex:1;text-align:center;}
-.ans-btn:hover{background:var(--blue-l);border-color:var(--primary);color:var(--primary);}
-.ans-btn.ans-yes:hover{background:var(--green-l);border-color:var(--green);color:var(--green);}
-.ans-btn.ans-no:hover{background:var(--red-l);border-color:var(--red);color:var(--red);}
 
-.card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px;}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:8px;}
 .card-header{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-.card-body{font-size:13px;line-height:1.8;color:var(--text-sub);}
 .tag-list{display:flex;flex-wrap:wrap;gap:5px;}
-.tag{padding:4px 10px;border-radius:16px;font-size:12px;font-weight:500;
-  background:var(--primary-l);color:var(--primary);border:1px solid #b8e0db;}
+.tag{padding:4px 10px;border-radius:16px;font-size:12px;font-weight:500;background:var(--primary-l);color:var(--primary);border:1px solid #b8e0db;}
 .tag.green{background:var(--green-l);color:var(--green);border-color:#a7d7b5;}
 .tag.red{background:var(--red-l);color:var(--red);border-color:#ef9a9a;}
 .tag.orange{background:var(--orange-l);color:var(--orange);border-color:#ffcc80;}
 .tag.blue{background:var(--blue-l);color:var(--blue);border-color:#c0d8eb;}
+.tag.gray{background:var(--gray-l);color:var(--gray);border-color:#ccc;}
 
-.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
-.fact-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub);
-  padding:5px 7px;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;}
-.fact-item.checked{background:var(--primary-l);border-color:var(--primary);color:var(--primary);}
-
-.preset-btn{width:100%;text-align:left;padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;
-  background:#fff;cursor:pointer;font-size:12px;color:var(--text-sub);transition:all .15s;margin-bottom:4px;}
+.preset-btn{width:100%;text-align:left;padding:7px 10px;border:1.5px solid var(--border);border-radius:7px;
+  background:#fff;cursor:pointer;font-size:12px;color:var(--text-sub);transition:all .15s;margin-bottom:3px;}
 .preset-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-l);}
-
-.main-img-box{width:100%;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
-  background:var(--gray-l);min-height:200px;display:flex;align-items:center;justify-content:center;position:relative;}
-.main-img-box img{width:100%;max-height:420px;object-fit:contain;display:block;}
-.img-status{position:absolute;top:8px;right:8px;font-size:11px;padding:3px 8px;border-radius:10px;
-  background:rgba(0,0,0,.6);color:#fff;}
 
 .status-msg{font-size:14px;font-weight:600;padding:12px 16px;border-radius:var(--radius);text-align:center;}
 .status-blocked{background:var(--red-l);color:var(--red);}
@@ -117,46 +107,32 @@ textarea:focus{border-color:var(--primary);}
 .op-item{padding:6px 0;font-size:13px;display:flex;gap:8px;align-items:flex-start;}
 .op-item .n{color:var(--primary);font-weight:700;}
 .stop-cond{background:var(--red-l);border:1.5px solid var(--red);border-radius:var(--radius);padding:12px 16px;font-size:13px;color:var(--red);margin-top:8px;}
+.caution-card{border-left:4px solid var(--warn);background:var(--warn-l);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;}
+.caution-card .caution-title{font-size:12px;font-weight:700;color:var(--warn);margin-bottom:6px;}
+.caution-card .caution-item{font-size:12px;color:var(--text-sub);padding:3px 0;display:flex;gap:6px;align-items:flex-start;}
 
-#cy-container{width:100%;height:100%;position:relative;}
-#cy{width:100%;height:100%;}
+.main-img-box{width:100%;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  background:var(--gray-l);min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;}
+.main-img-box img{width:100%;max-height:380px;object-fit:contain;display:block;}
 
-.loader{width:30px;height:30px;border:3px solid var(--gray-l);border-top-color:var(--primary);
-  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-ov{display:none;position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
-.loading-ov.show{display:flex;}
+/* ── 人体选区 SVG ── */
+.body-selector-container{display:flex;gap:12px;align-items:flex-start;justify-content:center;}
+.body-svg-panel{flex:1;max-width:200px;}
+.body-svg-panel svg{width:100%;height:auto;}
+.body-hotspot{cursor:pointer;transition:all .2s;opacity:.12;fill:var(--primary);}
+.body-hotspot:hover{opacity:.3;fill:var(--primary);}
+.body-hotspot.selected{opacity:.45;fill:var(--primary);stroke:var(--primary);stroke-width:2;}
+.body-hotspot.blocked{opacity:.4;fill:var(--red);}
+.body-outline{fill:none;stroke:#ccc;stroke-width:1;}
 
-#dev-tabbar{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1.5px solid var(--border);padding-bottom:8px;margin-bottom:8px;}
-.dtab{padding:5px 10px;border-radius:5px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:11px;color:var(--text-sub);}
-.dtab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
-
-.placeholder{text-align:center;padding:30px;color:var(--gray);}
-.placeholder .ph-icon{font-size:48px;margin-bottom:8px;}
-
-/* ── 快速安全筛查 ── */
-.safety-step-indicator{display:flex;gap:0;margin-bottom:20px;padding:12px 16px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);}
-.safety-step-item{flex:1;text-align:center;padding:8px 4px;position:relative;font-size:13px;font-weight:600;color:var(--gray);transition:all .3s;}
-.safety-step-item.active{color:var(--primary);}
-.safety-step-item.done{color:var(--green);}
-.safety-step-item::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:24px;height:3px;border-radius:2px;background:var(--border);transition:all .3s;}
-.safety-step-item.active::after{background:var(--primary);}
-.safety-step-item.done::after{background:var(--green);}
-
-.region-card{cursor:pointer;border:2px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center;background:var(--surface);transition:all .2s;}
-.region-card:hover{border-color:var(--primary);box-shadow:0 4px 16px rgba(42,157,143,.15);transform:translateY(-2px);}
-.region-card.selected{border-color:var(--primary);background:var(--primary-l);}
-.region-card .region-icon{font-size:40px;margin-bottom:8px;}
-.region-card .region-label{font-size:16px;font-weight:700;color:var(--text);}
-.region-card .region-desc{font-size:12px;color:var(--gray);margin-top:4px;}
-
-.safety-q-card{padding:20px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;border-left:4px solid var(--border);transition:all .2s;}
+/* ── 快速筛查 ── */
+.safety-q-card{padding:18px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:8px;border-left:4px solid var(--border);transition:all .2s;}
 .safety-q-card.answered{border-left-color:var(--primary);}
 .safety-q-card.answered-yes{border-left-color:var(--green);}
 .safety-q-card.answered-no{border-left-color:var(--red);}
 .safety-q-card.answered-uncertain{border-left-color:var(--yellow);}
 .safety-q-card .q-num{font-size:11px;color:var(--gray);font-weight:700;}
-.safety-q-card .q-text{font-size:16px;font-weight:600;color:var(--text);margin:6px 0 10px;}
+.safety-q-card .q-text{font-size:15px;font-weight:600;color:var(--text);margin:6px 0 10px;}
 .safety-answer-row{display:flex;gap:8px;}
 .safety-ans-btn{flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;}
 .safety-ans-btn:hover{border-color:var(--primary);}
@@ -171,6 +147,33 @@ textarea:focus{border-color:var(--primary);}
 .confirm-box .confirm-text{font-size:15px;color:var(--text);margin-bottom:16px;}
 
 .prefill-notice{font-size:11px;padding:4px 10px;background:var(--blue-l);border-radius:6px;color:var(--blue);margin-bottom:8px;}
+
+.region-card{cursor:pointer;border:2px solid var(--border);border-radius:var(--radius);padding:14px 10px;text-align:center;background:var(--surface);transition:all .2s;}
+.region-card:hover{border-color:var(--primary);box-shadow:0 4px 16px rgba(42,157,143,.15);}
+.region-card.selected{border-color:var(--primary);background:var(--primary-l);}
+.region-card .region-label{font-size:13px;font-weight:700;color:var(--text);}
+
+.summary-section{margin-bottom:8px;}
+.summary-section .sum-label{font-size:11px;color:var(--gray);font-weight:700;margin-bottom:3px;}
+.summary-section .sum-value{font-size:13px;color:var(--text);}
+
+.loader{width:30px;height:30px;border:3px solid var(--gray-l);border-top-color:var(--primary);
+  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-ov{display:none;position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.loading-ov.show{display:flex;}
+
+#dev-tabbar{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1.5px solid var(--border);padding-bottom:8px;margin-bottom:8px;}
+.dtab{padding:5px 10px;border-radius:5px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:11px;color:var(--text-sub);}
+.dtab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+.placeholder{text-align:center;padding:24px;color:var(--gray);}
+.placeholder .ph-icon{font-size:40px;margin-bottom:8px;}
+
+#cy-container{width:100%;height:100%;position:relative;}
+#cy{width:100%;height:100%;}
+
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 </style>
 </head>
 <body>
@@ -191,68 +194,71 @@ textarea:focus{border-color:var(--primary);}
 
 <!-- ═══════ Customer ═══════ -->
 <div id="page-cust" class="page-mode page-active">
-  <div class="col-left">
-    <div class="safety-step-indicator" id="cust-steps">
-      <div class="safety-step-item active" id="step-text">① 描述不适</div>
-      <div class="safety-step-item" id="step-safety">② 安全确认</div>
-      <div class="safety-step-item" id="step-result">③ 形成建议</div>
-    </div>
-
-    <!-- Step 1: Region selection + free text -->
-    <div id="cust-step1">
-      <div class="section-title">选择不适部位</div>
-      <div id="region-select" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
-      <div class="section-title" style="margin-top:8px">描述不适</div>
+  <div class="step-bar" id="cust-steps">
+    <div class="step-item active" id="step-text">① 描述不适</div>
+    <div class="step-item" id="step-safety">② 安全确认</div>
+    <div class="step-item" id="step-result">③ 形成建议</div>
+  </div>
+  <div class="cust-body">
+    <!-- 左列：输入区 -->
+    <div class="col-cust-left">
+      <div class="section-title">描述不适</div>
       <textarea id="main-input" rows="3" placeholder="用简单话描述：比如坐久了腰酸，走路时腿上麻…"></textarea>
       <button class="btn btn-primary" id="main-btn" onclick="startSafetyScreen()">开始安全确认</button>
-
-      <div class="section-title" style="margin-top:12px">常见案例</div>
+      <div class="section-title" style="margin-top:6px">快速选择部位</div>
+      <div id="region-cards-mini" style="display:flex;flex-direction:column;gap:4px;"></div>
+      <div class="section-title" style="margin-top:6px">常见案例</div>
       <button class="preset-btn" onclick="loadCase('腰痛伴腿麻，没有无力')">腰痛伴腿麻，没有无力</button>
       <button class="preset-btn" onclick="loadCase('腰痛，大小便正常，没有会阴麻木')">大小便目前正常</button>
-      <button class="preset-btn" onclick="loadCase('腰痛，小便不太好')">小便有点不好（需确认）</button>
-      <button class="preset-btn" onclick="loadCase('腰痛，最近尿不出来')">新出现排尿困难，请暂停调理尽快去医院检查</button>
     </div>
 
-    <!-- Step 2: Safety screen questions -->
-    <div id="cust-step2" style="display:none">
-      <div class="section-title">快速安全筛查</div>
-      <div id="prefill-notice" class="prefill-notice" style="display:none"></div>
-      <div id="safety-questions"></div>
-      <button class="btn btn-primary" id="safety-submit-btn" onclick="submitSafetyScreen()" style="margin-top:12px">提交安全筛查</button>
-      <button class="btn-outline" style="padding:8px;font-size:12px;margin-top:6px" onclick="showSafetyStep(1)">← 返回修改描述</button>
-    </div>
-  </div>
-
-  <div class="col-center">
-    <div id="cust-empty" class="placeholder"><div class="ph-icon">👤</div>请先在左侧描述不适并完成安全确认</div>
-    <!-- Result area -->
-    <div id="cust-main" style="display:none">
-      <div id="cust-result-header" style="text-align:center;margin-bottom:12px"></div>
-      <div class="card"><div class="card-header" style="color:var(--green)">✅ 已明确</div><div class="tag-list" id="cust-yes"></div></div>
-      <div class="card"><div class="card-header" style="color:var(--red)">❌ 已经排除</div><div class="tag-list" id="cust-no"></div></div>
-      <div class="card" id="cust-history-card" style="display:none"><div class="card-header" style="color:var(--orange)">📋 顾客自述病史</div><div class="tag-list" id="cust-history"></div></div>
-    </div>
-  </div>
-
-  <div class="col-right">
-    <div id="cust-right-empty" class="placeholder"><div class="ph-icon">💡</div>完成安全确认后会显示后续建议</div>
-    <div id="cust-next" style="display:none">
-      <div class="card" id="completed-card" style="display:none"><div class="card-header" style="color:var(--green)">✓ 分析完成</div>
-        <div id="completed-msg" style="font-size:14px;color:var(--text-sub)"></div>
+    <!-- 中列：主工作区 -->
+    <div class="col-cust-center" id="cust-center">
+      <!-- Step 1: 人体选区 -->
+      <div id="cust-step1-content">
+        <div class="card"><div class="card-header">👆 点击人体图选择不适部位</div>
+          <div class="body-selector-container">
+            <div class="body-svg-panel" id="body-svg-front"></div>
+            <div class="body-svg-panel" id="body-svg-back"></div>
+          </div>
+          <div style="text-align:center;margin-top:8px;font-size:12px;color:var(--gray)">点击身体区域可切换部位 · 正面 / 背面</div>
+        </div>
       </div>
-      <div id="cust-safety" class="status-msg status-allowed">正在分析...</div>
-      <div class="main-img-box" id="cust-img" style="display:none">
-        <div class="placeholder"><div class="ph-icon">🦴</div>腰臀腿区域示意</div>
+      <!-- Step 2: 安全筛查 -->
+      <div id="cust-step2-content" style="display:none">
+        <div class="card"><div class="card-header">快速安全筛查</div>
+          <div id="prefill-notice" class="prefill-notice" style="display:none"></div>
+          <div id="safety-questions"></div>
+        </div>
+        <button class="btn btn-primary" id="safety-submit-btn" onclick="submitSafetyScreen()">提交安全筛查</button>
+        <button class="btn-outline" style="font-size:12px" onclick="showSafetyStep(1)">← 返回修改</button>
       </div>
+      <!-- Step 3: 结果 -->
+      <div id="cust-step3-content" style="display:none">
+        <div id="cust-result-header" style="text-align:center;margin-bottom:8px"></div>
+        <div class="card"><div class="card-header" style="color:var(--green)">✅ 已明确</div><div class="tag-list" id="cust-yes"></div></div>
+        <div class="card"><div class="card-header" style="color:var(--red)">❌ 已经排除</div><div class="tag-list" id="cust-no"></div></div>
+        <div id="cust-safety-main" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <!-- 右列：摘要区 -->
+    <div class="col-cust-right">
+      <div class="card">
+        <div class="card-header">📍 当前部位</div>
+        <div id="summary-region" style="font-size:14px;font-weight:600;color:var(--primary)">腰臀腿</div>
+      </div>
+      <div class="summary-section"><div class="sum-label">描述摘要</div><div class="sum-value" id="summary-text" style="color:var(--gray)">等待输入...</div></div>
+      <div class="summary-section"><div class="sum-label">安全状态</div><div class="sum-value" id="summary-safety" style="color:var(--gray)">未开始</div></div>
+      <div id="cust-safety" class="status-msg status-allowed" style="margin-top:8px">请描述不适并完成安全确认</div>
+      <div id="cust-right-img" style="margin-top:8px"></div>
     </div>
   </div>
 </div>
 
 <!-- 二次确认弹窗 -->
 <div class="confirm-overlay" id="confirm-overlay">
-  <div class="confirm-box">
-    <h3>⚠️ 请再次确认</h3>
-    <div class="confirm-text" id="confirm-text"></div>
+  <div class="confirm-box"><h3>⚠️ 请再次确认</h3><div class="confirm-text" id="confirm-text"></div>
     <div style="display:flex;gap:8px;margin-top:16px">
       <button class="btn-outline" style="flex:1;color:var(--red);border-color:var(--red)" onclick="cancelConfirm()">取消</button>
       <button class="btn-primary" style="flex:1" id="confirm-final-btn">确认</button>
@@ -263,26 +269,25 @@ textarea:focus{border-color:var(--primary);}
 <!-- ═══════ Technician ═══════ -->
 <div id="page-tech" class="page-mode">
   <div class="col-tech-left">
-    <div class="section-title">顾客摘要</div>
-    <div id="tech-sum" style="font-size:13px;color:var(--text-sub);line-height:1.8;margin-bottom:10px;">等待分析...</div>
-    <div class="section-title">已确认</div><div class="tag-list" id="tech-yes" style="margin-bottom:8px;"></div>
-    <div class="section-title">已排除</div><div class="tag-list" id="tech-no" style="margin-bottom:8px;"></div>
-    <div class="section-title">仍需确认</div><div id="tech-need" style="font-size:12px;color:var(--text-sub);margin-bottom:8px;"></div>
-    <div class="section-title">症状变化</div><div style="font-size:12px;color:var(--gray)">—</div>
-    <!-- 安全筛查结果 -->
-    <div class="section-title" style="margin-top:8px">🔒 安全筛查</div>
-    <div id="tech-safety-screen" style="font-size:12px;color:var(--gray)"></div>
+    <div class="section-title">顾客摘要</div><div id="tech-sum" style="font-size:13px;color:var(--text-sub);line-height:1.8;margin-bottom:8px;">等待分析...</div>
+    <div class="section-title">已确认</div><div class="tag-list" id="tech-yes" style="margin-bottom:6px;"></div>
+    <div class="section-title">已排除</div><div class="tag-list" id="tech-no" style="margin-bottom:6px;"></div>
+    <div class="section-title">仍需确认</div><div id="tech-need" style="font-size:12px;color:var(--text-sub);margin-bottom:6px;"></div>
+    <div class="section-title" style="margin-top:4px">🔒 安全筛查</div><div id="tech-safety-screen" style="font-size:12px;color:var(--gray)"></div>
   </div>
   <div class="col-tech-center">
     <div class="main-img-box" id="tech-img"><div class="placeholder"><div class="ph-icon">🩻</div>操作主图将在此显示</div></div>
     <div style="text-align:center;font-size:11px;color:var(--gray)" id="tech-img-label"></div>
-    <div class="card" style="margin-top:8px"><div class="card-header" style="color:var(--orange)">🔗 可能相关结构</div><div id="tech-struct" style="font-size:12px;color:var(--text-sub)"></div></div>
+    <div class="tech-grid" style="margin-top:8px">
+      <div class="card"><div class="card-header" style="color:var(--orange)">🔗 可能相关结构</div><div id="tech-struct" style="font-size:12px;color:var(--text-sub)"></div></div>
+      <div class="card"><div class="card-header" style="color:var(--warn)">⚠️ 按摩手法注意事项</div><div id="tech-cautions" style="font-size:12px;color:var(--text-sub)"></div></div>
+    </div>
   </div>
   <div class="col-tech-right">
     <div id="tech-status" class="status-msg status-allowed">等待分析...</div>
     <div id="tech-op" class="op-card" style="display:none"><h3>本次操作重点</h3><div id="tech-focus"></div></div>
     <div id="tech-stop" class="stop-cond" style="display:none"></div>
-    <button class="btn btn-outline" style="margin-top:8px;font-size:12px" onclick="switchMode('dev');handleDevAnalyze()">📊 查看图谱依据</button>
+    <button class="btn btn-outline" style="margin-top:6px;font-size:12px" onclick="switchMode('dev');handleDevAnalyze()">📊 查看图谱依据</button>
   </div>
 </div>
 
@@ -290,16 +295,13 @@ textarea:focus{border-color:var(--primary);}
 <div id="page-dev" class="page-mode">
   <div id="dev-grid">
     <div class="col-dev-left">
-      <div class="section-title">输入</div>
-      <textarea id="dev-in" rows="3" placeholder="输入描述..."></textarea>
+      <div class="section-title">输入</div><textarea id="dev-in" rows="3" placeholder="输入描述..."></textarea>
       <button class="btn btn-primary" style="padding:8px;font-size:12px" onclick="doAnalyze()">分析</button>
       <div class="section-title" style="margin-top:8px">角色</div>
       <div style="display:flex;gap:4px">
         <button class="btn-outline" style="flex:1;padding:6px;font-size:11px" id="dev-role-c" onclick="setDevRole('customer')">顾客</button>
         <button class="btn-outline active" style="flex:1;padding:6px;font-size:11px" id="dev-role-t" onclick="setDevRole('technician')">技师</button>
       </div>
-      <div class="section-title" style="margin-top:8px">确认</div>
-      <div class="facts-grid" id="dev-facts-g"></div>
       <div class="section-title" style="margin-top:8px">案例</div>
       <button class="preset-btn" onclick="loadDevCase('腰痛伴腿麻，没有无力')">腿麻无力</button>
       <div class="section-title" style="margin-top:8px">百科</div>
@@ -311,7 +313,6 @@ textarea:focus{border-color:var(--primary);}
         <div id="graph-empty" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray)">
           <div style="font-size:48px;margin-bottom:10px">🔍</div><div>分析后显示决策路径图</div>
         </div>
-        <div id="graph-loading" style="display:none;position:absolute;inset:0;background:rgba(255,255,255,.8);flex-direction:column;align-items:center;justify-content:center"><div class="loader"></div><div style="margin-top:8px;color:var(--gray)">查询中...</div></div>
       </div>
     </div>
     <div class="col-dev-right">
@@ -332,7 +333,6 @@ textarea:focus{border-color:var(--primary);}
 let curData=null,curSid='',devRole='technician',curRole='technician',cy=null,loadingT=null;
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-// ── PolicyDecision 契约标准化 ──
 function normalizeLegacyPolicy(d){
   if(d.service_permission===""||d.service_permission===undefined) d.service_permission=null;
   else if(d.service_permission==="allow") d.service_permission="allowed";
@@ -351,21 +351,16 @@ function switchMode(m){
   document.getElementById('dev-info').style.display=m==='dev'?'flex':'none';
 }
 
-function getFacts(elId){
-  const f={},c=elId?document.getElementById(elId):document;
-  c.querySelectorAll('.fact-item.checked').forEach(e=>f[e.dataset.key]=true);return f;
-}
-function toggleFact(el){el.classList.toggle('checked');}
 function loadDevCase(t){document.getElementById('dev-in').value=t;doAnalyze();}
 function setDevRole(r){devRole=r;curRole=r;document.getElementById('dev-role-c').classList.toggle('active',r==='customer');document.getElementById('dev-role-t').classList.toggle('active',r==='technician');}
 function handleDevAnalyze(){if(!curData){document.getElementById('dev-in').value=document.getElementById('main-input').value;doAnalyze();}}
 
-const IMG_MSGS=['正在查询知识图谱…','解析症状关键词…','匹配关联结构…','生成安全评估…'];
+const IMG_MSGS=['正在查询…','解析关键词…','匹配结构…','安全评估…'];
 
 // ── 安全筛查配置 ──
 let safetyConfig=null;
-let safetyAnswers={};        // {question_id: answer_code}
-let safetyQuestionMap={};   // {question_id: {fact_key,display_text,...}}
+let safetyAnswers={};
+let safetyQuestionMap={};
 let selectedRegion='low_back_leg';
 let pendingConfirmQid=null;
 
@@ -376,58 +371,107 @@ async function loadSafetyConfig(){
   return safetyConfig;
 }
 
+// ── SVG 人体选区 ──
+function buildBodySVG(isBack){
+  const sel=selectedRegion;
+  const map={low_back_leg:'hotspot-lowback',neck_shoulder_arm:'hotspot-neckshoulder',chest_back:'hotspot-chestback',knee_ankle_foot:'hotspot-kneeankle',head_neck:'hotspot-headneck'};
+  // 前身 hotspots (x,y,w,h)
+  const frontHotspots=[
+    {id:'hotspot-headneck',x:75,y:4,w:50,h:52,label:'头颈'},
+    {id:'hotspot-neckshoulder',x:55,y:48,w:90,h:52,label:'颈肩臂'},
+    {id:'hotspot-chestback',x:55,y:96,w:90,h:56,label:'胸背'},
+    {id:'hotspot-lowback',x:55,y:148,w:90,h:56,label:'腰臀腿'},
+    {id:'hotspot-kneeankle',x:55,y:200,w:90,h:70,label:'膝踝足'},
+  ];
+  const backHotspots=[
+    {id:'hotspot-headneck',x:75,y:4,w:50,h:48,label:'头颈'},
+    {id:'hotspot-neckshoulder',x:55,y:44,w:90,h:52,label:'颈肩臂'},
+    {id:'hotspot-chestback',x:55,y:92,w:90,h:60,label:'胸背'},
+    {id:'hotspot-lowback',x:55,y:148,w:90,h:52,label:'腰臀腿'},
+    {id:'hotspot-kneeankle',x:55,y:196,w:90,h:74,label:'膝踝足'},
+  ];
+  const hotspots=isBack?backHotspots:frontHotspots;
+  const fillColor=isBack?'#d4c5b0':'#f5e6d3';
+  // 简化人体轮廓
+  const outline=`<ellipse cx="100" cy="28" rx="16" ry="20" class="body-outline"/><path d="M60 46 Q60 260 100 280 Q140 260 140 46" class="body-outline"/><path d="M60 46 Q30 40 20 120" class="body-outline"/><path d="M140 46 Q170 40 180 120" class="body-outline"/><path d="M20 120 Q20 180 40 220 M180 120 Q180 180 160 220" class="body-outline"/><path d="M60 260 Q50 320 40 340 M140 260 Q150 320 160 340" class="body-outline"/>`;
+  let svg=`<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="340" fill="${fillColor}" rx="12"/>${outline}`;
+  hotspots.forEach(h=>{const selCls=h.id===map[sel]?' selected':''; svg+=`<rect id="${h.id}" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="8" class="body-hotspot${selCls}" onclick="clickBodyHotspot('${h.id}')"><title>${h.label}</title></rect>`;});
+  svg+=`<text x="100" y="330" text-anchor="middle" font-size="9" fill="#999">${isBack?'背面':'正面'}</text></svg>`;
+  return svg;
+}
+
+function updateBodySVGs(){
+  document.getElementById('body-svg-front').innerHTML=buildBodySVG(false);
+  document.getElementById('body-svg-back').innerHTML=buildBodySVG(true);
+}
+
+function clickBodyHotspot(hid){
+  const map={'hotspot-headneck':'head_neck','hotspot-neckshoulder':'neck_shoulder_arm','hotspot-chestback':'chest_back','hotspot-lowback':'low_back_leg','hotspot-kneeankle':'knee_ankle_foot'};
+  const rk=map[hid];if(!rk)return;
+  selectRegion(rk);
+}
+
+function selectRegion(rk){
+  selectedRegion=rk;
+  const cfg=safetyConfig;if(!cfg)return;
+  const reg=cfg.regions[rk];
+  document.getElementById('summary-region').textContent=reg?reg.label:rk;
+  // 更新人体图
+  updateBodySVGs();
+  // 更新小卡片
+  document.querySelectorAll('#region-cards-mini .region-card').forEach(c=>c.classList.toggle('selected',c.dataset.region===rk));
+  // 显示部位说明
+  const center=document.getElementById('cust-center');
+  if(reg&&custStep===1){
+    const step1=document.getElementById('cust-step1-content');
+    if(step1)step1.style.display='block';
+  }
+}
+
 // ── Customer 状态机 ──
-let custStep=1;  // 1=描述, 2=安全筛查, 3=结果
+let custStep=1;
 let safetyScreenResult=null;
 
 function showSafetyStep(n){
   custStep=n;
-  document.getElementById('cust-step1').style.display=n===1?'block':'none';
-  document.getElementById('cust-step2').style.display=n===2?'block':'none';
+  document.getElementById('cust-step1-content').style.display=n===1?'block':'none';
+  document.getElementById('cust-step2-content').style.display=n===2?'block':'none';
+  document.getElementById('cust-step3-content').style.display=n===3?'block':'none';
   document.getElementById('step-text').classList.toggle('active',n===1);document.getElementById('step-text').classList.toggle('done',n>1);
   document.getElementById('step-safety').classList.toggle('active',n===2);document.getElementById('step-safety').classList.toggle('done',n>2);
   document.getElementById('step-result').classList.toggle('active',n===3);
 }
 
-// ── 初始：渲染部位选择 ──
-(async function initRegionSelect(){
+// ── 初始化 ──
+(async function init(){
   const cfg=await loadSafetyConfig();
-  const rs=document.getElementById('region-select');
-  const regions=cfg.regions;
-  Object.keys(regions).forEach(rk=>{
-    const reg=regions[rk];
+  updateBodySVGs();
+  // 小卡片
+  const rc=document.getElementById('region-cards-mini');
+  Object.keys(cfg.regions).forEach(rk=>{
+    const reg=cfg.regions[rk];
     const card=document.createElement('div');
     card.className='region-card'+(rk===selectedRegion?' selected':'');
-    card.innerHTML=`<div class="region-icon">${reg.icon||'📍'}</div><div class="region-label">${reg.label}</div><div class="region-desc">${reg.description||''}</div>`;
-    card.onclick=()=>{
-      document.querySelectorAll('.region-card').forEach(c=>c.classList.remove('selected'));
-      card.classList.add('selected');
-      selectedRegion=rk;
-    };
-    rs.appendChild(card);
+    card.dataset.region=rk;
+    card.innerHTML=`<span class="region-label">${reg.icon||''} ${reg.label}</span>`;
+    card.onclick=()=>selectRegion(rk);
+    rc.appendChild(card);
   });
 })();
 
-// ── 自由文本预填逻辑 ──
+// ── 自由文本预填 ──
 function prefillFromFreeText(text){
   const prefills={};
-  const notFull=text.replace(/\s+/g,'');
-  // 否定表达 → prefill "no"
   const negPatterns=[
     {re:/没有.{0,4}(无力|力弱|没劲|腿软)/,fk:'progressive_weakness'},
-    {re:/(无力|没劲|力弱).{0,3}没有/,fk:'progressive_weakness'},
     {re:/没有.{0,3}(麻木|麻|发麻)/,fk:'perineal_numbness'},
     {re:/没有.{0,4}(走路.{0,2}不稳|步态不稳|走不稳)/,fk:'gait_instability'},
-    {re:/(不稳|走不稳).{0,3}没有/,fk:'gait_instability'},
     {re:/(大小便|排尿|尿|便).{0,4}(正常|没问题|无|没问题)/,fk:'bowel_bladder_abnormality'},
     {re:/没有.{0,4}(外伤|摔伤|碰撞)/,fk:'major_trauma'},
     {re:/(发热|发烧|温度).{0,3}没有/,fk:'fever'},
     {re:/没有.{0,4}(发热|发烧)/,fk:'fever'},
   ];
-  for(const p of negPatterns){
-    if(p.re.test(text)) prefills[p.fk]='no';
-  }
-  // 明确肯定 → prefill "yes"
+  for(const p of negPatterns){if(p.re.test(text))prefills[p.fk]='no';}
   const posPatterns=[
     {re:/(尿不出来|排尿困难|大小便失控|失禁)/,fk:'bowel_bladder_abnormality'},
     {re:/(越来越|进行性).{0,3}(无力|没劲)/,fk:'progressive_weakness'},
@@ -438,9 +482,7 @@ function prefillFromFreeText(text){
     {re:/(肿瘤史|癌症|癌|化疗)/,fk:'cancer_history'},
     {re:/(夜间痛|晚上.*痛|痛醒)/,fk:'night_pain'},
   ];
-  for(const p of posPatterns){
-    if(p.re.test(text)) prefills[p.fk]='yes';
-  }
+  for(const p of posPatterns){if(p.re.test(text))prefills[p.fk]='yes';}
   return prefills;
 }
 
@@ -451,23 +493,20 @@ async function startSafetyScreen(){
   const cfg=await loadSafetyConfig();
   const region=cfg.regions[selectedRegion];
   if(!region||!region.priority_questions.length){alert('该部位暂无筛查问题');return}
-
-  // 预填
+  document.getElementById('summary-text').textContent=text.length>40?text.slice(0,40)+'…':text;
+  document.getElementById('summary-safety').textContent='筛查中…';
   const prefills=prefillFromFreeText(text);
   const prefillNotice=document.getElementById('prefill-notice');
   const hasPrefill=Object.keys(prefills).length>0;
   prefillNotice.style.display=hasPrefill?'block':'none';
   prefillNotice.textContent=hasPrefill?'已根据您的描述填入，可修改':'';
-
-  // 构建问题列表
   const questions=region.priority_questions.filter(q=>q.enabled);
   safetyAnswers={};safetyQuestionMap={};
-
   const container=document.getElementById('safety-questions');
   container.innerHTML=questions.map((q,i)=>{
     safetyQuestionMap[q.question_id]=q;
     return `<div class="safety-q-card" id="qcard-${q.question_id}">
-      <div class="q-num">问题 ${i+1}/${questions.length}${q.risk_level==='hard'?' · <span style="color:var(--red)">⚠重要</span>':''}</div>
+      <div class="q-num">问题 ${i+1}/${questions.length}${q.risk_level==='hard'?' · <span style="color:var(--red)">⚠重要</span>':''}${q.risk_level==='onset_confirm'?' · <span style="color:var(--orange)">需确认</span>':''}</div>
       <div class="q-text">${q.display_text}</div>
       <div class="safety-answer-row">
         <div class="safety-ans-btn" id="ans-yes-${q.question_id}" onclick="setSafetyAnswer('${q.question_id}','yes')">✅ 有</div>
@@ -476,20 +515,16 @@ async function startSafetyScreen(){
       </div>
     </div>`;
   }).join('');
-
-  // 应用预填
   Object.keys(prefills).forEach(fk=>{
     const qid=questions.find(q=>q.fact_key===fk)?.question_id;
     if(qid){setSafetyAnswer(qid,prefills[fk]);safetyAnswers[qid]=prefills[fk];}
   });
-
   showSafetyStep(2);
 }
 
 function setSafetyAnswer(qid,code){
   const q=safetyQuestionMap[qid];
   if(!q)return;
-  // 二次确认
   if(code==='yes'&&q.confirm_on_yes){
     pendingConfirmQid=qid;
     document.getElementById('confirm-text').textContent=q.display_text+' — 请确认您选择了"有"';
@@ -502,296 +537,214 @@ function setSafetyAnswer(qid,code){
   }
   _applyAnswer(qid,code);
 }
-function cancelConfirm(){
-  document.getElementById('confirm-overlay').classList.remove('show');
-  pendingConfirmQid=null;
-}
+function cancelConfirm(){document.getElementById('confirm-overlay').classList.remove('show');pendingConfirmQid=null;}
 function _applyAnswer(qid,code){
   safetyAnswers[qid]=code;
   const card=document.getElementById('qcard-'+qid);
   card.className='safety-q-card answered answered-'+code;
   ['yes','no','uncertain'].forEach(c=>{
     const btn=document.getElementById('ans-'+c+'-'+qid);
-    const selected=(c===code);
-    btn.className='safety-ans-btn'+(selected?' selected-'+c:'');
+    btn.className='safety-ans-btn'+(c===code?' selected-'+c:'');
   });
   pendingConfirmQid=null;
 }
 
-// ── 提交安全筛查 ──
 async function submitSafetyScreen(){
   const unanswered=Object.keys(safetyQuestionMap).filter(qid=>!safetyAnswers[qid]);
-  if(unanswered.length>0){
-    const q=safetyQuestionMap[unanswered[0]];
-    alert('请先回答所有问题：'+q.display_text);
-    return;
-  }
-  const btn=document.getElementById('safety-submit-btn');
-  btn.disabled=true;btn.textContent='分析中...';
+  if(unanswered.length>0){const q=safetyQuestionMap[unanswered[0]];alert('请先回答所有问题：'+q.display_text);return;}
+  const btn=document.getElementById('safety-submit-btn');btn.disabled=true;btn.textContent='分析中...';
   const text=document.getElementById('main-input').value.trim();
-
   try{
     const answers=Object.keys(safetyAnswers).map(qid=>({
-      question_id:qid,
-      fact_key:safetyQuestionMap[qid]?.fact_key||'',
-      answer_code:safetyAnswers[qid],
+      question_id:qid,fact_key:safetyQuestionMap[qid]?.fact_key||'',answer_code:safetyAnswers[qid],
     }));
-    const resp=await fetch('/safety-screen',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({body_region:selectedRegion,free_text:text,answers,role:'customer'}),
-    });
+    const resp=await fetch('/safety-screen',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body_region:selectedRegion,free_text:text,answers,role:'customer'})});
     if(!resp.ok){btn.disabled=false;btn.textContent='提交安全筛查';alert('分析失败');return}
     safetyScreenResult=await resp.json();
     renderSafetyResult(safetyScreenResult);
-    // 仅在 blocked 时调用完整分析获取技师卡（供技师参考）
-    if(safetyScreenResult.safety_screen_status==='blocked'){
-      _runFullAnalyze(text);
-    }
+    if(safetyScreenResult.safety_screen_status==='blocked'){_runFullAnalyze(text);}
     btn.disabled=false;btn.textContent='提交安全筛查';
   }catch(e){btn.disabled=false;btn.textContent='提交安全筛查';alert('网络错误');}
 }
 
 function _runFullAnalyze(text){
-  curRole='customer';
-  const facts={};
-  // 从 safetyAnswers 构建 facts
+  curRole='customer';const facts={};
   Object.keys(safetyAnswers).forEach(qid=>{
     const fk=safetyQuestionMap[qid]?.fact_key;
-    if(fk){
-      if(safetyAnswers[qid]==='yes')facts[fk]=true;
-      else if(safetyAnswers[qid]==='no')facts[fk]=false;
-    }
+    if(fk){if(safetyAnswers[qid]==='yes')facts[fk]=true;else if(safetyAnswers[qid]==='no')facts[fk]=false;}
   });
-  fetch('/agent/assist',{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text,facts,role:'technician',show_trace:true}),
-  }).then(r=>r.json()).then(d=>{
-    curData=d;if(d.session_id)curSid=d.session_id;
-    if(d.reasoning_graph)initCy(d.reasoning_graph);
-    renderTech(d);renderDevTabs(d);
-  }).catch(()=>{});
+  fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts,role:'technician',show_trace:true})})
+  .then(r=>r.json()).then(d=>{curData=d;if(d.session_id)curSid=d.session_id;if(d.reasoning_graph)initCy(d.reasoning_graph);renderTech(d);renderDevTabs(d);renderTechCautions(d);}).catch(()=>{});
+}
+
+// ── 按摩手法注意事项渲染 ──
+function renderTechCautions(d){
+  const el=document.getElementById('tech-cautions');if(!el)return;
+  const tc=d.technician_card||{};
+  const items=[];
+
+  // 从技师卡提取禁忌提醒
+  const contras=(tc.contraindication_reminders||[]).slice(0,3);
+  contras.forEach(c=>items.push({t:'禁忌',v:c,color:true}));
+
+  // 从评审标记提取
+  (tc.review_required||[]).slice(0,2).forEach(r=>items.push({t:'注意',v:r}));
+
+  // 从 PolicyDecision 提取
+  if(d.service_permission==='limited'&&!items.length)items.push({t:'注意',v:'仅建议轻柔舒缓操作，力度不宜过重'});
+  if(d.service_permission==='blocked'||d.stop_current_service)items.push({t:'禁忌',v:'暂不建议进行按摩操作，请先确认',color:true});
+
+  if(!items.length){el.innerHTML='<span style="color:var(--gray)">—</span>';return;}
+
+  el.innerHTML=items.map(i=>{
+    const prefix=i.color?'<span style="color:var(--red);font-weight:700">⚠</span>':'<span style="color:var(--warn)">·</span>';
+    return `<div class="caution-item"><span>${prefix}</span><span>${esc(i.v)}</span></div>`;
+  }).join('');
 }
 
 function renderSafetyResult(r){
   showSafetyStep(3);
-  document.getElementById('cust-right-empty').style.display='none';
-  document.getElementById('cust-next').style.display='block';
-
   const status=r.safety_screen_status;
-  const next=r.next_action;
+  document.getElementById('summary-safety').textContent=status==='cleared'?'已通过':status==='blocked'?'已阻断':status==='pending'?'待确认':'未完成';
+  document.getElementById('summary-safety').style.color=status==='cleared'?var(--green):status==='blocked'?var(--red):var(--yellow);
 
   const header=document.getElementById('cust-result-header');
-  if(status==='blocked'){
-    header.innerHTML=`<div style="font-size:20px">⚠️</div><div style="font-size:16px;font-weight:700;color:var(--red)">需要暂停调理</div>`;
-  }else if(status==='pending'){
-    header.innerHTML=`<div style="font-size:20px">📋</div><div style="font-size:16px;font-weight:700;color:var(--yellow)">还需要补充确认</div>`;
-  }else if(status==='cleared'){
-    header.innerHTML=`<div style="font-size:20px">✅</div><div style="font-size:16px;font-weight:700;color:var(--green)">安全确认已完成</div>`;
-  }else{
-    header.innerHTML=`<div style="font-size:20px">?</div><div style="font-size:16px;font-weight:700;color:var(--gray)">安全筛查未完成</div>`;
-  }
+  if(status==='blocked'){header.innerHTML=`<div style="font-size:20px">⚠️</div><div style="font-size:16px;font-weight:700;color:var(--red)">需要暂停调理</div>`;}
+  else if(status==='pending'){header.innerHTML=`<div style="font-size:20px">📋</div><div style="font-size:16px;font-weight:700;color:var(--yellow)">还需要补充确认</div>`;}
+  else if(status==='cleared'){header.innerHTML=`<div style="font-size:20px">✅</div><div style="font-size:16px;font-weight:700;color:var(--green)">安全确认已完成</div>`;}
+  else{header.innerHTML=`<div style="font-size:20px">?</div><div style="font-size:16px;font-weight:700;color:var(--gray)">安全筛查未完成</div>`;}
 
-  document.getElementById('cust-empty').style.display='none';
-  document.getElementById('cust-main').style.display='block';
-
-  // 显示阳性/阴性事实
-  const posLabels={'bowel_bladder_abnormality':'排尿异常','major_trauma':'外伤','progressive_weakness':'进行性无力','gait_instability':'走路不稳','perineal_numbness':'会阴麻木','fever':'发热/感染','cancer_history':'肿瘤史','weight_loss':'体重下降','night_pain':'夜间痛'};
+  const posLabels={'bowel_bladder_abnormality':'排尿异常','major_trauma':'外伤','progressive_weakness':'进行性无力','gait_instability':'走路不稳','perineal_numbness':'会阴麻木','fever':'发热/感染','cancer_history':'肿瘤史','weight_loss':'体重下降','night_pain':'夜间痛','chest_pain':'胸痛','breathing_difficulty':'呼吸困难','arm_weakness':'手臂无力','dizziness_balance':'头晕不稳','vision_change':'视力变化','neck_trauma':'颈部外伤','head_trauma':'头外伤','severe_headache':'剧烈头痛','vertigo':'眩晕','speech_facial':'言语/面部','joint_swelling':'关节肿痛','cannot_bear_weight':'无法负重','knee_locking':'膝盖卡住','leg_trauma':'下肢外伤','back_trauma':'背外伤','neck_pain_fever':'颈痛发热','leg_weakness':'下肢无力','leg_numbness':'下肢麻木'};
   const pos=(r.positive_facts||[]).map(fk=>posLabels[fk]||fk);
   const neg=(r.negative_facts||[]).map(fk=>posLabels[fk]||fk);
-
   document.getElementById('cust-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   document.getElementById('cust-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
 
-  // 安全提示
   const s=document.getElementById('cust-safety');
-  if(status==='blocked'){
-    s.className='status-msg status-blocked';s.innerHTML=r.safety_message||'请暂停调理并尽快去医院检查。';
-  }else if(status==='pending'){
-    s.className='status-msg status-pending';s.innerHTML=r.safety_message||'还需要补充确认，暂不生成最终操作建议。';
-  }else if(status==='cleared'){
-    s.className='status-msg status-allowed';s.innerHTML=r.safety_message||'安全确认已完成，请继续描述最主要的不舒服。';
-  }else{
-    s.className='status-msg status-pending';s.innerHTML='安全筛查未完成，请回答所有问题。';
-  }
+  if(status==='blocked'){s.className='status-msg status-blocked';s.innerHTML=r.safety_message||'请暂停调理并尽快去医院检查。';}
+  else if(status==='pending'){s.className='status-msg status-pending';s.innerHTML=r.safety_message||'还需要补充确认，暂不生成最终操作建议。';}
+  else if(status==='cleared'){s.className='status-msg status-allowed';s.innerHTML=r.safety_message||'安全确认已完成，请继续描述最主要的不舒服。';}
+  else{s.className='status-msg status-pending';s.innerHTML='安全筛查未完成，请回答所有问题。';}
 
-  document.getElementById('completed-card').style.display='block';
-  const msg=document.getElementById('completed-msg');
-  if(status==='cleared'){
-    msg.innerHTML='安全确认已完成，请继续描述最主要的不舒服，完成后可获取详细建议。';
-    // 不要触发技师卡/全面分析 — 等详细输入后
-  }else if(status==='blocked'){
-    msg.innerHTML='根据安全筛查结果，建议暂缓服务并进一步确认。';
-  }else if(status==='pending'){
-    if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length){
-      msg.innerHTML='请补充确认步态或乏力症状是否为最近新出现或明显加重。';
-    }else{
-      msg.innerHTML='还需要补充确认判断，请联系技师协助评估。';
-    }
-  }
+  const safetyMain=document.getElementById('cust-safety-main');
+  if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length){
+    safetyMain.innerHTML=`<div class="caution-card"><div class="caution-title">⚠️ 需补充确认</div><div class="caution-item"><span>·</span><span>请确认步态或无力症状是否为最近新出现或明显加重</span></div></div>`;
+  }else{safetyMain.innerHTML='';}
 
-  // 仅 block 时不显示图片，其余都不显示（cleared 也不显示操作图）
-  const imgBox=document.getElementById('cust-img');
-  imgBox.style.display='none';
-
-  // 技术端安全筛查结果
   renderTechSafetyScreen(r);
 }
 
 function renderTechSafetyScreen(r){
-  const el=document.getElementById('tech-safety-screen');
-  if(!el)return;
-  const labels={'bowel_bladder_abnormality':'排尿异常','major_trauma':'外伤','progressive_weakness':'进行性无力','gait_instability':'走路不稳','perineal_numbness':'会阴麻木','fever':'发热/感染','cancer_history':'肿瘤史','weight_loss':'体重下降','night_pain':'夜间痛'};
+  const el=document.getElementById('tech-safety-screen');if(!el)return;
+  const labels={'bowel_bladder_abnormality':'排尿异常','major_trauma':'外伤','progressive_weakness':'进行性无力','gait_instability':'走路不稳','perineal_numbness':'会阴麻木','fever':'发热/感染','cancer_history':'肿瘤史','weight_loss':'体重下降','night_pain':'夜间痛','chest_pain':'胸痛','breathing_difficulty':'呼吸困难','arm_weakness':'手臂无力','dizziness_balance':'头晕不稳','vision_change':'视力变化','neck_trauma':'颈部外伤','head_trauma':'头外伤','severe_headache':'剧烈头痛','vertigo':'眩晕','speech_facial':'言语/面部','joint_swelling':'关节肿痛','cannot_bear_weight':'无法负重','knee_locking':'膝盖卡住'};
   const parts=[];
   if(r.positive_facts&&r.positive_facts.length) parts.push('<span style="color:var(--red)">⚠已明确：'+r.positive_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
   if(r.negative_facts&&r.negative_facts.length) parts.push('<span style="color:var(--green)">✓已排除：'+r.negative_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
   if(r.uncertain_facts&&r.uncertain_facts.length) parts.push('<span style="color:var(--yellow)">?仍需确认：'+r.uncertain_facts.map(fk=>labels[fk]||fk).join('、')+'</span>');
-  if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length) parts.push('<span style="color:var(--yellow)">⏳需确认新发/进行性：未完成</span>');
-  if(!parts.length&&r.safety_screen_status==='cleared'){
-    parts.push('<span style="color:var(--green)">✓ 筛查通过，等待详细输入</span>');
-  }
+  if(r.onset_confirmation_needed&&r.onset_confirmation_needed.length) parts.push('<span style="color:var(--yellow)">⏳需确认新发/进行性</span>');
+  if(!parts.length&&r.safety_screen_status==='cleared') parts.push('<span style="color:var(--green)">✓ 筛查通过，等待详细输入</span>');
   el.innerHTML=parts.length?parts.join('<br>'):'<span style="color:var(--gray)">—</span>';
 }
 
-// ── 保留旧 doAnalyze (dev视图中使用) ──
+// ── 通用 ──
+function loadCase(t){document.getElementById('main-input').value=t;startSafetyScreen();}
+const setLoading=function(on){
+  const b=document.getElementById('main-btn');const g=document.getElementById('global-loading');
+  if(on){b&&(b.disabled=true);g.classList.add('show');
+    let i=0;loadingT=setInterval(()=>{const m=document.getElementById('loading-msg');m&&(m.textContent=IMG_MSGS[i%IMG_MSGS.length]);i++;},900);}
+  else{b&&(b.disabled=false);g.classList.remove('show');clearInterval(loadingT);}
+};
+
 async function doAnalyze(){
   const isDev=document.getElementById('page-dev').classList.contains('page-active');
   const text=isDev?document.getElementById('dev-in').value.trim():document.getElementById('main-input').value.trim();
   if(!text){alert('请输入描述');return}
   setLoading(true);
   try{
-    const facts=getFacts();
-    const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts,role:curRole,show_trace:true})});
-    if(!resp.ok){let m='';try{const b=await resp.json();m=String(b.detail||b.message||'').slice(0,200)}catch(e){}setLoading(false);showError(m);return}
+    const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,facts:{},role:curRole,show_trace:true})});
+    if(!resp.ok){setLoading(false);return}
     const d=await resp.json();curData=d;if(d.session_id)curSid=d.session_id;
-    document.getElementById('dev-info').innerHTML=`<span>🟢 Neo4j</span><span>Planner: ${d.planner_mode||''}</span><span>Session: ${d.session_id||''}</span>`;
+    document.getElementById('dev-info').innerHTML=`<span>Neo4j</span><span>Planner: ${d.planner_mode||''}</span><span>Session: ${d.session_id||''}</span>`;
     if(d.reasoning_graph)initCy(d.reasoning_graph);
-    // 在dev视图也用安全筛查结果显示
-    renderCust(d);renderTech(d);renderDevTabs(d);
+    renderCustLegacy(d);renderTech(d);renderDevTabs(d);renderTechCautions(d);
     setLoading(false);
-  }catch(e){setLoading(false);showError('网络错误: '+e.message);}
-}
-function loadCase(t){document.getElementById('main-input').value=t;startSafetyScreen();}
-
-function setLoading(on){
-  const b=document.getElementById('main-btn');const g=document.getElementById('global-loading');
-  const gl=document.getElementById('graph-loading');
-  if(on){b&&(b.disabled=true);g.classList.add('show');gl&&(gl.style.display='flex');document.getElementById('graph-empty')&&(document.getElementById('graph-empty').style.display='none');
-    let i=0;loadingT=setInterval(()=>{const m=document.getElementById('loading-msg');m&&(m.textContent=IMG_MSGS[i%IMG_MSGS.length]);i++;},900);}
-  else{b&&(b.disabled=false);g.classList.remove('show');gl&&(gl.style.display='none');clearInterval(loadingT);}
-}
-function showError(m){
-  document.getElementById('cust-right-empty').style.display='none';
-  document.getElementById('cust-next').style.display='block';
-  const s=document.getElementById('cust-safety');s.className='status-msg status-blocked';
-  s.innerHTML='<strong>⚠️ 服务暂不可用</strong><br>'+esc(m);
+  }catch(e){setLoading(false);}
 }
 
-// ── 保留 renderCust（dev视图用）──
-function renderCust(d){
+function renderCustLegacy(d){
   normalizeLegacyPolicy(d);
-  document.getElementById('cust-empty').style.display='none';
-  document.getElementById('cust-main').style.display='block';
-  document.getElementById('cust-right-empty').style.display='none';
-  document.getElementById('cust-next').style.display='block';
+  document.getElementById('cust-step1-content').style.display='none';
+  document.getElementById('cust-step2-content').style.display='none';
+  document.getElementById('cust-step3-content').style.display='block';
   const cc=d.customer_card||{},ni=d.normalized_input||{},perm=d.service_permission;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2),rec=(cc.recognized||[]).filter(r=>r.length>=2).filter(r=>!pos.includes(r));
   document.getElementById('cust-yes').innerHTML=[...pos,...rec].length?[...pos,...rec].map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
   document.getElementById('cust-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
-  const hist=ni.medical_history_terms||[];
-  const histCard=document.getElementById('cust-history-card');
-  if(hist.length){histCard.style.display='block';document.getElementById('cust-history').innerHTML=hist.map(h=>`<span class="tag orange">${esc(h)}</span>`).join('');}else{histCard.style.display='none';}
-  document.getElementById('completed-card').style.display='none';
-
   const s=document.getElementById('cust-safety');
-  const _perm=perm,_stop=d.stop_current_service||false,_retriage=d.need_retriage||false;
-  if(_perm==='blocked'&&_stop){s.className='status-msg status-blocked';s.innerHTML='请暂停调理并尽快去医院检查。';}
-  else if(_perm==='blocked'&&!_stop&&_retriage){s.className='status-msg status-blocked';s.innerHTML='本次暂不建议操作，建议先进一步确认后再安排服务。';}
-  else if(_perm==='limited'){s.className='status-msg status-limited';s.innerHTML='本次仅建议轻柔舒缓，并注意过程中出现的不适变化。';}
-  else if(_perm==null){s.className='status-msg status-pending';s.innerHTML='还需要补充确认，暂不生成最终操作建议。';}
+  const _stop=d.stop_current_service||false;
+  if(perm==='blocked'&&_stop){s.className='status-msg status-blocked';s.innerHTML='请暂停调理并尽快去医院检查。';}
+  else if(perm==='blocked'){s.className='status-msg status-blocked';s.innerHTML='本次暂不建议操作，建议先进一步确认后再安排服务。';}
+  else if(perm==='limited'){s.className='status-msg status-limited';s.innerHTML='本次仅建议轻柔舒缓，并注意过程中出现的不适变化。';}
+  else if(perm==null){s.className='status-msg status-pending';s.innerHTML='还需要补充确认，暂不生成最终操作建议。';}
   else{s.className='status-msg status-allowed';s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';}
-  const allowImg=d.allow_image!==false,imgBox=document.getElementById('cust-img');
-  if(!allowImg){imgBox.style.display='block';}else{imgBox.style.display='none';}
+  showSafetyStep(3);
 }
 
 // ── Technician ──
 function renderTech(d){
-  normalizeLegacyPolicy(d);  // 标准化为契约字段
-  const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},
-    perm=d.service_permission,_stop=d.stop_current_service||false;
+  normalizeLegacyPolicy(d);
+  const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},perm=d.service_permission,_stop=d.stop_current_service||false;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2);
   document.getElementById('tech-sum').innerHTML=pos.length?'顾客描述了：'+pos.map(esc).join('、'):'等待分析...';
   document.getElementById('tech-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
   document.getElementById('tech-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
-  const ask=(cc.need_to_ask||[]);
-  document.getElementById('tech-need').innerHTML=ask.length?ask.map(q=>'· '+esc(q)).join('<br>'):'—';
-  // 契约字段: service_permission ∈ {null, "allowed", "limited", "blocked"}
+  document.getElementById('tech-need').innerHTML=(cc.need_to_ask||[]).length?(cc.need_to_ask||[]).map(q=>'· '+esc(q)).join('<br>'):'—';
   const stat=document.getElementById('tech-status');
-  if(perm==='blocked'&&_stop){
-    stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';
-  }else if(perm==='blocked'){
-    stat.className='status-msg status-blocked';stat.textContent='⛔ 暂不建议操作 — 需先确认';
-  }else if(perm==='limited'){
-    stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';
-  }else if(perm==null){
-    stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';
-  }else{
-    stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';
-  }
-
+  if(perm==='blocked'&&_stop){stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';}
+  else if(perm==='blocked'){stat.className='status-msg status-blocked';stat.textContent='⛔ 暂不建议操作 — 需先确认';}
+  else if(perm==='limited'){stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';}
+  else if(perm==null){stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';}
+  else{stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';}
   const allowImg=d.allow_image!==false,images=tc.trigger_point_images||[],imgBox=document.getElementById('tech-img'),imgLabel=document.getElementById('tech-img-label');
   if(!allowImg){imgBox.innerHTML='<div class="placeholder"><div class="ph-icon">🚫</div>不显示操作图<br><span style="font-size:11px;color:var(--gray)">禁止操作</span></div>';imgLabel.textContent='';}
-  else if(images.length===0){imgBox.innerHTML=`<div class="placeholder" style="min-height:200px"><svg width="100" height="160" viewBox="0 0 100 180" style="opacity:.12"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/></svg><div style="color:var(--gray);margin-top:8px">暂无匹配主图</div></div>`;imgLabel.textContent='';}
-  else{const img=images[0];imgBox.innerHTML=`<img src="${img.url||''}" alt="${esc(img.title)}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'><div class=\\'ph-icon\\'>⚠️</div>图片加载失败</div>'"><div class="img-status">主图 · ${esc(img.title)}</div>`;imgLabel.textContent='主图 · '+esc(img.title)+' (仅1张)';}
+  else if(images.length===0){imgBox.innerHTML='<div class="placeholder" style="min-height:180px"><svg width="100" height="160" viewBox="0 0 100 180" style="opacity:.12"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/></svg><div style="color:var(--gray);margin-top:8px">暂无匹配主图</div></div>';imgLabel.textContent='';}
+  else{const img=images[0];imgBox.innerHTML=`<img src="${img.url||''}" alt="${esc(img.title)}" onerror="this.parentElement.innerHTML='<div class=placeholder><div class=ph-icon>⚠️</div>图片加载失败</div>'"><div class="img-status">主图 · ${esc(img.title)}</div>`;imgLabel.textContent='主图 · '+esc(img.title)+' (仅1张)';}
   document.getElementById('tech-struct').innerHTML=(tc.possible_structures||[]).slice(0,3).map(s=>'<div style="padding:3px 0">· '+esc(s)+'</div>').join('')||'分析中...';
   const op=document.getElementById('tech-op'),focus=document.getElementById('tech-focus'),stop=document.getElementById('tech-stop');
-  // 契约字段映射：blocked/pending 不显示操作卡
   if(perm==='blocked'||perm==null){
-    op.style.display='none';
-    stop.style.display='block';
+    op.style.display='none';stop.style.display='block';
     stop.textContent=_stop?'⛔ 请暂停调理并尽快去医院检查':'⛔ 暂不具备操作条件，请先确认';
   }else if(perm==='limited'){
-    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));
-    (tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('轻柔舒缓操作');
+    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));(tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('轻柔舒缓操作');
     focus.innerHTML=ops.slice(0,3).map((o,i)=>`<div class="op-item"><span class="n">${i+1}.</span><span>${esc(o)}</span></div>`).join('');
     const contras=(tc.contraindication_reminders||[]).slice(0,2);
     if(contras.length){stop.style.display='block';stop.innerHTML='<strong>🚫 停止条件</strong><br>'+contras.map(esc).join('<br>');}else{stop.style.display='none';}
   }else{
-    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));
-    (tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('常规放松');
+    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));(tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('常规放松');
     focus.innerHTML=ops.slice(0,3).map((o,i)=>`<div class="op-item"><span class="n">${i+1}.</span><span>${esc(o)}</span></div>`).join('');
     const contras=(tc.contraindication_reminders||[]).slice(0,2);
     if(contras.length){stop.style.display='block';stop.innerHTML='<strong>🚫 停止条件</strong><br>'+contras.map(esc).join('<br>');}else{stop.style.display='none';}
   }
 }
 
-// ── Dev Tabs ──
+// ── Dev ──
 function renderDevTabs(d){
   const cc=d.customer_card||{},tc=d.technician_card||{},severity=d.red_flag_severity||'';
   let h='';if(cc.recognized?.length)h+=`<div class="card"><div class="card-header">已识别</div><div class="tag-list">${cc.recognized.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`;
   if(cc.need_to_ask?.length)h+=`<div class="card"><div class="card-header" style="color:var(--blue)">还需了解</div>${cc.need_to_ask.map(t=>'<div>· '+esc(t)+'</div>').join('')}</div>`;
   h+=`<div class="card"><div class="card-header">安全提示</div>${esc(cc.safety_message||'—')}</div>`;
   document.getElementById('dt-cust').innerHTML=h||'<div style="color:var(--gray);padding:10px">暂无</div>';
-
   h=`<div style="font-size:11px;color:var(--gray);margin-bottom:4px">severity: ${severity||'—'} | permission: ${d.service_permission||'—'}</div>`;
   if(tc.possible_structures?.length)h+=`<div class="card"><div class="card-header">结构</div>${tc.possible_structures.slice(0,4).map(s=>'<div style="font-size:12px">· '+esc(s)+'</div>').join('')}</div>`;
   if(tc.review_required?.length)h+=`<div class="card"><div style="font-size:12px;color:var(--warn)">${tc.review_required.slice(0,3).map(s=>'<div>⚠ '+esc(s)+'</div>').join('')}</div></div>`;
   document.getElementById('dt-tech').innerHTML=h||'<div style="color:var(--gray);padding:10px">暂无</div>';
-
   h=`<div class="card"><div class="card-header">路由</div><div>门店: ${(d.store_route||[]).join(', ')||'—'}</div><div>医疗: ${(d.medical_route||[]).join(', ')||'—'}</div><div>服务: ${(d.allowed_services||[]).join(', ')||'—'}</div></div>`;
-  if(d.warnings?.length)h+=`<div class="card"><div style="font-size:11px;color:var(--warn)">${d.warnings.map(w=>'<div>⚠ '+esc(w)+'</div>').join('')}</div></div>`;
   document.getElementById('dt-safety').innerHTML=h;
-
-  document.getElementById('dt-audit').innerHTML=`<div style="font-size:11px"><div><b>severity:</b> ${severity||'—'}</div><div><b>permission:</b> ${d.service_permission||'—'}</div><div><b>referral:</b> ${d.referral_timing||'—'}</div><div><b>allow_image:</b> ${d.allow_image!==false}</div><div><b>clar:</b> ${d.clarification?.needed?'YES':'no'}</div></div>`;
+  document.getElementById('dt-audit').innerHTML=`<div style="font-size:11px"><div><b>severity:</b> ${severity||'—'}</div><div><b>permission:</b> ${d.service_permission||'—'}</div><div><b>referral:</b> ${d.referral_timing||'—'}</div></div>`;
 }
-
-function devTab(t){
-  ['cust','tech','safety','audit'].forEach(k=>{document.getElementById('dt-'+k).style.display=k===t?'block':'none';});
-  document.querySelectorAll('#dev-tabbar .dtab').forEach((b,i)=>{b.classList.toggle('active',['cust','tech','safety','audit'][i]===t);});
-}
-
-// ── Cyto ──
+function devTab(t){['cust','tech','safety','audit'].forEach(k=>{document.getElementById('dt-'+k).style.display=k===t?'block':'none';});document.querySelectorAll('#dev-tabbar .dtab').forEach((b,i)=>{b.classList.toggle('active',['cust','tech','safety','audit'][i]===t);});}
 function initCy(rg){
   if(!window.cytoscape)return;document.getElementById('graph-empty').style.display='none';if(cy){cy.destroy();cy=null;}
   const sc={1:'#e0e0e0',2:'#90caf9',3:'#66bb6a',4:'#ffa726',5:'#ef5350',6:'#ffd54f'},els=[];
@@ -799,25 +752,16 @@ function initCy(rg){
   (rg.edges||[]).forEach(e=>els.push({group:'edges',data:{id:e.id,source:e.source,target:e.target,label:e.label||e.relation_type||''}}));
   cy=window.cytoscape({container:document.getElementById('cy'),elements:els,style:[{selector:'node',style:{label:'data(label)','background-color':'data(color)',color:'#333','font-size':'9px','text-valign':'center','text-halign':'center',width:38,height:38,'border-width':2,'border-color':'#fff'}},{selector:'edge',style:{width:1.5,'line-color':'#ccc','target-arrow-color':'#ccc','target-arrow-shape':'triangle','curve-style':'bezier','font-size':7,color:'#999'}}],layout:{name:'breadthfirst',directed:true,spacingFactor:1.2}});
 }
-
 async function knowledgeAsk(){
   const q=document.getElementById('dev-kb').value.trim();if(!q){alert('请输入问题');return}
   try{
-    const resp=await fetch('/agent/knowledge-ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:curSid,question:q,current_case_context:{text:document.getElementById('dev-in').value.trim(),facts:getFacts()},role:curRole})});
+    const resp=await fetch('/agent/knowledge-ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:curSid,question:q,current_case_context:{text:document.getElementById('dev-in').value.trim(),facts:{}},role:curRole})});
     const d=await resp.json(),kc=d.knowledge_card||{};
     let h='<div style="padding:10px;font-size:12px"><b>'+esc(q)+'</b><br><br>'+esc(kc.answer_text||'暂无');
     if(kc.sources?.length)h+='<br><br><small style="color:var(--gray)">来源: '+kc.sources.map(s=>s.display_name||'').join(', ')+'</small>';
-    h+='</div>';
-    document.getElementById('dt-cust').innerHTML=h;document.getElementById('dt-cust').style.display='block';devTab('cust');
+    h+='</div>';document.getElementById('dt-cust').innerHTML=h;document.getElementById('dt-cust').style.display='block';devTab('cust');
   }catch(e){alert('失败: '+e.message);}
 }
-
-(function(){
-  const fa=['progressive_weakness','gait_instability','bowel_bladder_abnormality','fever','major_trauma','night_pain'];
-  const la=['进行性无力','步态不稳','大小便异常','发热','明显外伤','夜间痛醒'];
-  const g=document.getElementById('dev-facts-g');if(!g)return;
-  fa.forEach((k,i)=>{const d=document.createElement('div');d.className='fact-item';d.dataset.key=k;d.textContent=la[i];d.onclick=function(){this.classList.toggle('checked')};g.appendChild(d);});
-})();
 </script>
 </body>
 </html>

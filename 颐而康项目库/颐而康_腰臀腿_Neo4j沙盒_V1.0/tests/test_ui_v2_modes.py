@@ -63,9 +63,7 @@ def test_customer_view_hides_operation_images():
     """/demo 顾客视图不显示技师操作图入口"""
     resp = client.get("/demo")
     content = resp.text
-    # 顾客视图主图片区域应该是中性示意而非操作图
-    assert "cust-img" in content or "customer-img" in content, "缺少顾客图片区域"
-    # 但不应该直接引用操作图
+    assert "cust-right-img" in content or "cust-img" in content, "缺少顾客图片区域"
     assert "operation_image" not in content.lower()
 
 

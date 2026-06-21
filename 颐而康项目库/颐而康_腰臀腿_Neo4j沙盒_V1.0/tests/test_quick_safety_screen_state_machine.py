@@ -10,8 +10,8 @@ def test_demo_page_has_step_indicator():
     """/demo 页面包含步骤指示器"""
     resp = client.get("/demo")
     content = resp.text
-    assert "safety-step-indicator" in content, "缺少步骤指示器"
-    assert "安全确认" in content or "safety" in content.lower(), "缺少安全确认步骤"
+    assert "step-bar" in content or "step-item" in content, "缺少步骤指示器"
+    assert "安全确认" in content, "缺少安全确认步骤"
 
 
 def test_demo_page_has_region_selection():
