@@ -82,15 +82,15 @@ def build_customer_card(
 
     # ── PolicyEngine V1: 安全提示从 policy 生成，不再手动判断 severity ──
     if policy.red_flag_severity == "P0":
-        safety_message = "根据您描述的情况，建议您立即到医疗机构就诊，以确保安全。暂时无法为您提供门店服务。"
+        safety_message = "根据您描述的情况，建议您立即去医院做个检查，以确保安全。暂时无法为您提供门店服务。"
     elif policy.red_flag_severity == "P1":
-        safety_message = "您的情况需要关注，建议到医疗机构做进一步评估后再决定是否适合门店服务。"
+        safety_message = "您的情况需要关注，建议先做一个专业检查，我们再为您推荐合适的服务。"
     elif policy.red_flag_severity == "pending" or need_clarification:
         safety_message = "为了更准确地了解您的情况，我们还需要和您确认几个问题。确认后再为您推荐合适的服务。"
     elif has_confirmed_red_flag or has_medical_route:
-        safety_message = "根据您描述的情况，我们建议您先到医疗机构做进一步检查，以便更安全地为您提供服务。"
+        safety_message = "根据您描述的情况，我们建议您先去医院做个检查，以便更安全地为您提供服务。"
     else:
-        safety_message = "已识别您的不适情况，请稍等，我们正在为您进行进一步分析。"
+        safety_message = "已识别您的不适情况，请稍等，我们正在为您做进一步分析。"
 
     return CustomerCard(
         recognized=[r for r in recognized if r],

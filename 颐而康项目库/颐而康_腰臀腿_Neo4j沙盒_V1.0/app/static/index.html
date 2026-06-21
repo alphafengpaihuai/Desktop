@@ -160,8 +160,8 @@ textarea:focus{border-color:var(--primary);}
 
     <div class="section-title" style="margin-top:8px">补充确认（可选）</div>
     <div class="facts-grid">
-      <div class="fact-item" data-key="progressive_weakness" onclick="toggleFact(this)">进行性无力</div>
-      <div class="fact-item" data-key="gait_instability" onclick="toggleFact(this)">步态不稳</div>
+      <div class="fact-item" data-key="progressive_weakness" onclick="toggleFact(this)">越来越无力</div>
+      <div class="fact-item" data-key="gait_instability" onclick="toggleFact(this)">走路不稳</div>
       <div class="fact-item" data-key="bowel_bladder_abnormality" onclick="toggleFact(this)">大小便异常</div>
       <div class="fact-item" data-key="fever" onclick="toggleFact(this)">发热</div>
       <div class="fact-item" data-key="major_trauma" onclick="toggleFact(this)">明显外伤</div>
@@ -170,9 +170,9 @@ textarea:focus{border-color:var(--primary);}
 
     <div class="section-title" style="margin-top:8px">常见案例</div>
     <button class="preset-btn" onclick="loadCase('腰痛伴腿麻，没有无力')">腰痛伴腿麻，没有无力</button>
-    <button class="preset-btn" onclick="loadCase('腰痛，大小便正常，没有会阴麻木')">大小便正常排除红旗</button>
-    <button class="preset-btn" onclick="loadCase('腰痛，小便不太好')">小便不好需确认</button>
-    <button class="preset-btn" onclick="loadCase('腰痛伴新发尿潴留')">新发尿潴留 高危</button>
+    <button class="preset-btn" onclick="loadCase('腰痛，大小便正常，没有会阴麻木')">大小便目前正常</button>
+    <button class="preset-btn" onclick="loadCase('腰痛，小便不太好')">小便有点不好（需确认）</button>
+    <button class="preset-btn" onclick="loadCase('腰痛，最近尿不出来')">新出现排尿困难，请暂停调理尽快去医院检查</button>
     <button class="preset-btn" onclick="loadCase('长期腿麻，走路正常，没有加重')">长期腿麻稳定</button>
     <button class="preset-btn" onclick="loadCase('既往肿瘤史，当前轻微腰酸且稳定')">肿瘤史稳定</button>
     <button class="preset-btn" onclick="loadCase('肿瘤史，近期背痛加重并出现下肢无力')">肿瘤史加重</button>
@@ -361,11 +361,33 @@ function renderCust(d){
     curState='COMPLETED';
   }
   const s=document.getElementById('cust-safety');
-  if(severity==='P0'||perm==='blocked'){s.className='status-msg status-blocked';s.innerHTML=cc.safety_message||'建议您立即就医，暂不适合门店服务';}
-  else if(needClar){s.className='status-msg status-pending';s.innerHTML=cc.safety_message||'请先补充关键信息后再确认服务方案';}
-  else{s.className='status-msg status-allowed';s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';}
+  // PolicyDecision 字段映射顾客端文案，不直接判断 severity
+  const _perm = perm || '';
+  const _stop = d.stop_current_service || false;
+  const _retriage = d.need_retriage || false;
+  if (_perm === 'blocked' && _stop) {
+    // P0 + blocked: stop_current_service=true
+    s.className='status-msg status-blocked';
+    s.innerHTML='请暂停调理并尽快去医院检查。';
+  } else if (_perm === 'blocked' && !_stop && _retriage) {
+    // P1 + blocked
+    s.className='status-msg status-blocked';
+    s.innerHTML='本次暂不建议操作，建议先进一步确认后再安排服务。';
+  } else if (_perm === 'limited') {
+    // P1 + limited
+    s.className='status-msg status-limited';
+    s.innerHTML='本次仅建议轻柔舒缓，并注意过程中出现的不适变化。';
+  } else if (!_perm || _perm === '') {
+    // pending_question: service_permission=null → 空字符串
+    s.className='status-msg status-pending';
+    s.innerHTML='还需要补充确认，暂不生成最终操作建议。';
+  } else {
+    // allowed: 读取后端 customer_card.safety_message
+    s.className='status-msg status-allowed';
+    s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';
+  }
   const allowImg=d.allow_image!==false,imgBox=document.getElementById('cust-img');
-  if(!allowImg||severity==='P0'||needClar){imgBox.style.display='block';imgBox.innerHTML=`<div class="placeholder" style="min-height:140px"><svg width="80" height="140" viewBox="0 0 100 180" style="opacity:.15"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/><rect x="28" y="60" width="44" height="30" rx="4" stroke="#999" stroke-width="1" fill="none" stroke-dasharray="3"/></svg><div style="color:var(--gray);font-size:11px">腰臀腿区域示意</div></div>`;}else{imgBox.style.display='none';}
+  if(!allowImg){imgBox.style.display='block';imgBox.innerHTML=`<div class="placeholder" style="min-height:140px"><svg width="80" height="140" viewBox="0 0 100 180" style="opacity:.15"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/><rect x="28" y="60" width="44" height="30" rx="4" stroke="#999" stroke-width="1" fill="none" stroke-dasharray="3"/></svg><div style="color:var(--gray);font-size:11px">腰臀腿区域示意</div></div>`;}else{imgBox.style.display='none';}
 }
 
 let curState='IDLE';
@@ -381,7 +403,7 @@ async function answerClar(answer){
     curState='COMPLETED';
     document.getElementById('clar-card').style.display='none';
     document.getElementById('completed-card').style.display='block';
-    document.getElementById('completed-msg').innerHTML='已达到最大追问次数，建议人工复核。可前往技师视角查看当前评估结果。';
+    document.getElementById('completed-msg').innerHTML='已达到最大追问次数，还需要补充确认，暂不生成最终操作建议。';
     setLoading(false);
     return;
   }
@@ -405,7 +427,7 @@ async function answerClar(answer){
 // ── Technician ──
 function renderTech(d){
   const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},
-    severity=d.red_flag_severity||'',perm=d.service_permission||'',needClar=d.clarification?.needed||false;
+    perm=d.service_permission||'',_stop=d.stop_current_service||false;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2);
   document.getElementById('tech-sum').innerHTML=pos.length?'顾客描述了：'+pos.map(esc).join('、'):'等待分析...';
   document.getElementById('tech-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
@@ -413,20 +435,38 @@ function renderTech(d){
   document.getElementById('tech-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const ask=(cc.need_to_ask||[]);
   document.getElementById('tech-need').innerHTML=ask.length?ask.map(q=>'· '+esc(q)).join('<br>'):'—';
+  // PolicyDecision 字段映射技师端状态
   const stat=document.getElementById('tech-status');
-  if(severity==='P0'||perm==='blocked'){stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';}
-  else if(perm==='limited'){stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';}
-  else if(needClar){stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';}
-  else{stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';}
+  if(perm==='blocked'&&_stop){
+    stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';
+  }else if(perm==='blocked'){
+    stat.className='status-msg status-blocked';stat.textContent='⛔ 暂不建议操作 — 需先确认';
+  }else if(perm==='limited'){
+    stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';
+  }else if(!perm||perm===''){
+    stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';
+  }else{
+    stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';
+  }
 
   const allowImg=d.allow_image!==false,images=tc.trigger_point_images||[],imgBox=document.getElementById('tech-img'),imgLabel=document.getElementById('tech-img-label');
-  if(severity==='P0'||!allowImg){imgBox.innerHTML='<div class="placeholder"><div class="ph-icon">🚫</div>不显示操作图<br><span style="font-size:11px;color:var(--gray)">高风险，禁止操作</span></div>';imgLabel.textContent='';}
+  if(!allowImg){imgBox.innerHTML='<div class="placeholder"><div class="ph-icon">🚫</div>不显示操作图<br><span style="font-size:11px;color:var(--gray)">禁止操作</span></div>';imgLabel.textContent='';}
   else if(images.length===0){imgBox.innerHTML=`<div class="placeholder" style="min-height:200px"><svg width="100" height="160" viewBox="0 0 100 180" style="opacity:.12"><circle cx="50" cy="22" r="14" stroke="#666" stroke-width="1.5" fill="none"/><line x1="50" y1="36" x2="50" y2="70" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="32" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="48" x2="68" y2="38" stroke="#666" stroke-width="1.5"/><line x1="50" y1="70" x2="50" y2="140" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="35" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="88" x2="65" y2="110" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="38" y2="172" stroke="#666" stroke-width="1.5"/><line x1="50" y1="140" x2="62" y2="172" stroke="#666" stroke-width="1.5"/></svg><div style="color:var(--gray);margin-top:8px">暂无匹配主图</div></div>`;imgLabel.textContent='';}
   else{const img=images[0];imgBox.innerHTML=`<img src="${img.url||''}" alt="${esc(img.title)}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'><div class=\\'ph-icon\\'>⚠️</div>图片加载失败</div>'"><div class="img-status">主图 · ${esc(img.title)}</div>`;imgLabel.textContent='主图 · '+esc(img.title)+' (仅1张)';}
   document.getElementById('tech-struct').innerHTML=(tc.possible_structures||[]).slice(0,3).map(s=>'<div style="padding:3px 0">· '+esc(s)+'</div>').join('')||'分析中...';
   const op=document.getElementById('tech-op'),focus=document.getElementById('tech-focus'),stop=document.getElementById('tech-stop');
-  if(severity==='P0'||needClar||perm==='blocked'){op.style.display='none';stop.style.display='block';stop.textContent=severity==='P0'?'⛔ 禁止操作：立即就医':'⛔ 待确认';}
-  else{
+  // PolicyDecision 映射：blocked/pending 不显示操作卡
+  if(perm==='blocked'||!perm||perm===''){
+    op.style.display='none';
+    stop.style.display='block';
+    stop.textContent=_stop?'⛔ 请暂停调理并尽快去医院检查':'⛔ 暂不具备操作条件，请先确认';
+  }else if(perm==='limited'){
+    op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));
+    (tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('轻柔舒缓操作');
+    focus.innerHTML=ops.slice(0,3).map((o,i)=>`<div class="op-item"><span class="n">${i+1}.</span><span>${esc(o)}</span></div>`).join('');
+    const contras=(tc.contraindication_reminders||[]).slice(0,2);
+    if(contras.length){stop.style.display='block';stop.innerHTML='<strong>🚫 停止条件</strong><br>'+contras.map(esc).join('<br>');}else{stop.style.display='none';}
+  }else{
     op.style.display='block';const ops=[];(tc.assessment_focus||[]).slice(0,2).forEach(f=>ops.push(f));
     (tc.operation_focus||[]).slice(0,2).forEach(f=>ops.push(f));if(!ops.length)ops.push('常规放松');
     focus.innerHTML=ops.slice(0,3).map((o,i)=>`<div class="op-item"><span class="n">${i+1}.</span><span>${esc(o)}</span></div>`).join('');
