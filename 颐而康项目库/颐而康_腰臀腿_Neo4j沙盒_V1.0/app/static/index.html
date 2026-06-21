@@ -115,15 +115,59 @@ textarea:focus{border-color:var(--primary);}
   background:var(--gray-l);min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;}
 .main-img-box img{width:100%;max-height:380px;object-fit:contain;display:block;}
 
-/* ── 人体选区 SVG ── */
-.body-selector-container{display:flex;gap:12px;align-items:flex-start;justify-content:center;}
-.body-svg-panel{flex:1;max-width:200px;}
-.body-svg-panel svg{width:100%;height:auto;}
-.body-hotspot{cursor:pointer;transition:all .2s;opacity:.12;fill:var(--primary);}
-.body-hotspot:hover{opacity:.3;fill:var(--primary);}
-.body-hotspot.selected{opacity:.45;fill:var(--primary);stroke:var(--primary);stroke-width:2;}
-.body-hotspot.blocked{opacity:.4;fill:var(--red);}
-.body-outline{fill:none;stroke:#ccc;stroke-width:1;}
+
+/* ── 3D风格人体选区 ── */
+.body-3d-container{display:flex;gap:24px;align-items:stretch;justify-content:center;padding:8px 0;}
+.body-3d-panel{flex:1;max-width:220px;position:relative;cursor:default;}
+.body-3d-panel svg{width:100%;height:auto;filter:drop-shadow(0 8px 24px rgba(26,58,74,.12));}
+.body-hotspot{cursor:pointer;transition:all .25s ease;opacity:.08;fill:var(--primary);}
+.body-hotspot:hover{opacity:.20;fill:var(--primary);filter:drop-shadow(0 2px 8px rgba(42,157,143,.3));}
+.body-hotspot.selected{opacity:.35;fill:var(--primary);}
+.body-hotspot.blocked{opacity:.40;fill:var(--red);}
+.body-region-label{font-size:11px;fill:var(--gray);text-anchor:middle;pointer-events:none;opacity:0;transition:opacity .2s;}
+.body-3d-panel:hover .body-region-label{opacity:.6;}
+.body-region-label.show{opacity:.8;}
+.view-toggle{display:flex;gap:4px;justify-content:center;margin-top:12px;}
+.view-toggle-btn{padding:8px 20px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;color:var(--text-sub);transition:all .2s;}
+.view-toggle-btn:hover{border-color:var(--primary);color:var(--primary);}
+.view-toggle-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.body-view-icon{font-size:16px;margin-right:4px;}
+
+/* ── Landing hero section ── */
+.landing-hero{display:flex;flex-direction:column;align-items:center;padding:8px 16px 0;}
+.landing-hero h2{font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:.02em;}
+.landing-hero .subtitle{font-size:14px;color:var(--text-sub);margin-bottom:4px;}
+.landing-steps{display:flex;gap:16px;margin-bottom:12px;}
+.landing-step-num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--primary-l);color:var(--primary);font-size:12px;font-weight:700;align-items:center;justify-content:center;margin-right:6px;}
+.landing-step-text{font-size:13px;color:var(--text-sub);}
+
+/* ── Region info card ── */
+.region-info-card{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:2px solid var(--border);transition:all .3s;}
+.region-info-card.has-selection{border-color:var(--primary);box-shadow:0 4px 20px rgba(42,157,143,.12);}
+.region-info-card .ri-title{font-size:12px;color:var(--gray);font-weight:700;margin-bottom:6px;letter-spacing:.04em;}
+.region-info-card .ri-region{font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.region-info-card .ri-region.selected{color:var(--primary);}
+.region-info-card .ri-desc{font-size:13px;color:var(--text-sub);line-height:1.6;margin-bottom:8px;}
+.region-info-card .ri-subregions{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;}
+.region-info-card .ri-subtag{padding:3px 8px;border-radius:10px;font-size:11px;background:var(--blue-l);color:var(--blue);}
+
+/* ── Quick region cards ── */
+.quick-region-grid{display:grid;grid-template-columns:1fr;gap:6px;}
+.quick-region-card{cursor:pointer;border:2px solid var(--border);border-radius:var(--radius);padding:12px 12px;display:flex;align-items:center;gap:10px;background:var(--surface);transition:all .2s;}
+.quick-region-card:hover{border-color:var(--primary);transform:translateX(3px);box-shadow:0 2px 8px rgba(42,157,143,.08);}
+.quick-region-card.selected{border-color:var(--primary);background:var(--primary-l);}
+.quick-region-card .qrc-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--gray-l);flex-shrink:0;}
+.quick-region-card.selected .qrc-icon{background:var(--primary);color:#fff;}
+.quick-region-card .qrc-label{font-size:14px;font-weight:600;color:var(--text);}
+.quick-region-card .qrc-sublabel{font-size:11px;color:var(--text-sub);}
+
+/* ── Local structure preview ── */
+.structure-preview{border:1.5px dashed var(--border);border-radius:var(--radius);padding:12px;margin-top:8px;text-align:center;color:var(--gray);font-size:12px;}
+.structure-preview.active{border-color:var(--primary);border-style:solid;text-align:left;}
+.structure-preview .sp-title{font-size:11px;font-weight:700;color:var(--primary);margin-bottom:6px;}
+.structure-preview .sp-item{font-size:12px;color:var(--text-sub);padding:2px 0;display:flex;gap:6px;align-items:center;}
+.structure-preview .sp-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);flex-shrink:0;}
+
 
 /* ── 快速筛查 ── */
 .safety-q-card{padding:18px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:8px;border-left:4px solid var(--border);transition:all .2s;}
@@ -200,29 +244,50 @@ textarea:focus{border-color:var(--primary);}
     <div class="step-item" id="step-result">③ 形成建议</div>
   </div>
   <div class="cust-body">
-    <!-- 左列：输入区 -->
-    <div class="col-cust-left">
-      <div class="section-title">描述不适</div>
-      <textarea id="main-input" rows="3" placeholder="用简单话描述：比如坐久了腰酸，走路时腿上麻…"></textarea>
-      <button class="btn btn-primary" id="main-btn" onclick="startSafetyScreen()">开始安全确认</button>
-      <div class="section-title" style="margin-top:6px">快速选择部位</div>
-      <div id="region-cards-mini" style="display:flex;flex-direction:column;gap:4px;"></div>
-      <div class="section-title" style="margin-top:6px">常见案例</div>
-      <button class="preset-btn" onclick="loadCase('腰痛伴腿麻，没有无力')">腰痛伴腿麻，没有无力</button>
-      <button class="preset-btn" onclick="loadCase('腰痛，大小便正常，没有会阴麻木')">大小便目前正常</button>
-    </div>
-
-    <!-- 中列：主工作区 -->
+    <!-- 中列：主工作区 - 3D人体选区 -->
     <div class="col-cust-center" id="cust-center">
-      <!-- Step 1: 人体选区 -->
+      <!-- Step 1: 3D人体选区 Landing Page -->
       <div id="cust-step1-content">
-        <div class="card"><div class="card-header">👆 点击人体图选择不适部位</div>
-          <div class="body-selector-container">
-            <div class="body-svg-panel" id="body-svg-front"></div>
-            <div class="body-svg-panel" id="body-svg-back"></div>
+        <div class="landing-hero">
+          <h2>颐而康 · 疼痛服务助手</h2>
+          <div class="subtitle">请选择您最不舒服的部位</div>
+          <div class="landing-steps">
+            <span><span class="landing-step-num">1</span><span class="landing-step-text">选择部位</span></span>
+            <span style="color:var(--gray)">→</span>
+            <span><span class="landing-step-num">2</span><span class="landing-step-text">安全确认</span></span>
+            <span style="color:var(--gray)">→</span>
+            <span><span class="landing-step-num">3</span><span class="landing-step-text">形成建议</span></span>
           </div>
-          <div style="text-align:center;margin-top:8px;font-size:12px;color:var(--gray)">点击身体区域可切换部位 · 正面 / 背面</div>
         </div>
+        <div class="card" style="text-align:center;padding:16px;">
+          <div class="body-3d-container">
+            <div class="body-3d-panel" id="body-svg-front" style="display:block"></div>
+            <div class="body-3d-panel" id="body-svg-back" style="display:none"></div>
+          </div>
+          <div class="view-toggle">
+            <button class="view-toggle-btn active" data-view="front" onclick="toggleBodyView(true)"><span class="body-view-icon">🧍</span>正面</button>
+            <button class="view-toggle-btn" data-view="back" onclick="toggleBodyView(false)"><span class="body-view-icon">🧍</span>背面</button>
+          </div>
+          <div style="font-size:11px;color:var(--gray);margin-top:8px">👆 点击身体区域选择不适部位 · 可切换正面/背面视图</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:12px;">
+          <!-- 右侧：当前选中信息 + 开始按钮 -->
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;">
+            <div class="region-info-card" id="region-info-panel">
+              <div class="ri-title">请选择部位</div>
+              <div class="ri-region" style="color:var(--gray)">👆 点击左侧人体图</div>
+              <div class="ri-desc">在上方人体模型上点击您感到不适的身体部位，系统将引导您完成安全确认。</div>
+            </div>
+            <textarea id="main-input" rows="2" placeholder="补充描述：比如坐久了腰酸，走路时腿上麻…（可选）"></textarea>
+            <button class="btn btn-primary" id="main-btn" onclick="startSafetyScreen()">开始安全确认</button>
+          </div>
+          <!-- 左侧：快捷部位卡片 -->
+          <div style="width:180px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
+            <div class="section-title">快捷选择部位</div>
+            <div class="quick-region-grid" id="region-cards-mini"></div>
+          </div>
+        </div>
+        <div class="structure-preview" id="structure-preview" style="margin-top:8px;">选择部位后可预览相关结构</div>
       </div>
       <!-- Step 2: 安全筛查 -->
       <div id="cust-step2-content" style="display:none">
@@ -371,62 +436,289 @@ async function loadSafetyConfig(){
   return safetyConfig;
 }
 
-// ── SVG 人体选区 ──
-function buildBodySVG(isBack){
-  const sel=selectedRegion;
-  const map={low_back_leg:'hotspot-lowback',neck_shoulder_arm:'hotspot-neckshoulder',chest_back:'hotspot-chestback',knee_ankle_foot:'hotspot-kneeankle',head_neck:'hotspot-headneck'};
-  // 前身 hotspots (x,y,w,h)
-  const frontHotspots=[
-    {id:'hotspot-headneck',x:75,y:4,w:50,h:52,label:'头颈'},
-    {id:'hotspot-neckshoulder',x:55,y:48,w:90,h:52,label:'颈肩臂'},
-    {id:'hotspot-chestback',x:55,y:96,w:90,h:56,label:'胸背'},
-    {id:'hotspot-lowback',x:55,y:148,w:90,h:56,label:'腰臀腿'},
-    {id:'hotspot-kneeankle',x:55,y:200,w:90,h:70,label:'膝踝足'},
-  ];
-  const backHotspots=[
-    {id:'hotspot-headneck',x:75,y:4,w:50,h:48,label:'头颈'},
-    {id:'hotspot-neckshoulder',x:55,y:44,w:90,h:52,label:'颈肩臂'},
-    {id:'hotspot-chestback',x:55,y:92,w:90,h:60,label:'胸背'},
-    {id:'hotspot-lowback',x:55,y:148,w:90,h:52,label:'腰臀腿'},
-    {id:'hotspot-kneeankle',x:55,y:196,w:90,h:74,label:'膝踝足'},
-  ];
-  const hotspots=isBack?backHotspots:frontHotspots;
-  const fillColor=isBack?'#d4c5b0':'#f5e6d3';
-  // 简化人体轮廓
-  const outline=`<ellipse cx="100" cy="28" rx="16" ry="20" class="body-outline"/><path d="M60 46 Q60 260 100 280 Q140 260 140 46" class="body-outline"/><path d="M60 46 Q30 40 20 120" class="body-outline"/><path d="M140 46 Q170 40 180 120" class="body-outline"/><path d="M20 120 Q20 180 40 220 M180 120 Q180 180 160 220" class="body-outline"/><path d="M60 260 Q50 320 40 340 M140 260 Q150 320 160 340" class="body-outline"/>`;
-  let svg=`<svg viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="340" fill="${fillColor}" rx="12"/>${outline}`;
-  hotspots.forEach(h=>{const selCls=h.id===map[sel]?' selected':''; svg+=`<rect id="${h.id}" x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="8" class="body-hotspot${selCls}" onclick="clickBodyHotspot('${h.id}')"><title>${h.label}</title></rect>`;});
-  svg+=`<text x="100" y="330" text-anchor="middle" font-size="9" fill="#999">${isBack?'背面':'正面'}</text></svg>`;
+// ── 3D风格人体选区 SVG ──
+// 人体热点配置
+const BODY_HOTSPOT_CONFIG = [
+  // [hotspot_id, path_d_front, path_d_back, label, subregion, display_order]
+  // 头颈区域
+  ["hotspot-headneck", "M72 2 Q96 0 128 2 Q128 14 135 22 Q140 32 136 46 Q132 52 120 56 Q108 59 96 58 Q84 59 72 56 Q60 52 56 46 Q52 34 58 22 Q64 14 72 2",
+   "M72 2 Q96 0 128 2 Q128 14 135 22 Q140 32 136 46 Q132 52 120 56 Q108 59 96 58 Q84 59 72 56 Q60 52 56 46 Q52 34 58 22 Q64 14 72 2",
+   "头颈","head_neck",0],
+  // 颈肩臂
+  ["hotspot-neckshoulder",
+   "M56 53 Q50 58 44 70 Q38 82 36 96 L26 120 Q22 130 20 140 Q18 150 22 158 Q26 166 38 168 L40 168 L40 150 Q40 138 44 128 L56 100 Q62 86 74 74 L96 54 Q108 50 126 54 L136 74 Q142 86 148 100 L158 128 Q162 138 162 150 L162 168 Q174 166 178 158 Q182 150 180 140 Q178 130 174 120 L166 96 Q162 82 156 70 Q150 58 144 53 Z",
+   "M56 53 Q44 56 38 64 Q28 78 24 94 Q20 104 22 112 Q24 120 32 124 L38 124 L46 110 Q54 94 64 80 L90 56 Q100 50 110 56 Q120 62 130 80 Q138 94 146 110 L154 124 L160 124 Q168 120 170 112 Q172 104 168 94 Q164 78 154 64 Q148 56 144 53 Z",
+   "颈肩臂","neck_shoulder_arm",1],
+  // 胸背
+  ["hotspot-chestback",
+   "M44 74 Q44 62 52 56 L74 54 L96 54 L128 54 L148 56 Q156 62 156 74 L156 100 Q156 116 152 130 Q148 140 142 146 Q136 150 130 152 Q124 146 120 138 Q116 130 114 120 L114 104 L110 96 L90 96 L86 104 L86 120 Q84 130 80 138 Q76 146 70 152 Q64 150 58 146 Q52 140 48 130 Q44 116 44 100 Z",
+   "M44 56 Q44 46 52 44 L74 42 Q90 40 100 38 Q110 40 126 42 L148 44 Q156 46 156 56 L156 82 Q156 98 152 112 Q148 122 142 128 Q136 132 130 134 L126 130 Q124 124 120 112 Q114 98 110 88 L100 78 L90 88 Q84 98 78 112 Q74 124 72 130 L68 134 Q62 132 58 128 Q52 122 48 112 Q44 98 44 82 Z",
+   "胸背","chest_back",2],
+  // 腰臀腿
+  ["hotspot-lowback",
+   "M52 140 Q48 152 48 164 Q48 176 52 188 Q56 196 64 200 L88 204 L112 204 L136 200 Q144 196 148 188 Q152 176 152 164 Q152 152 148 140 L148 128 L136 128 L136 140 Q136 154 132 164 L124 172 L112 176 Q100 180 88 176 L76 172 Q68 164 64 154 L64 140 L64 128 L52 128 Z",
+   "M52 130 Q48 144 48 158 Q48 172 52 184 Q56 194 64 198 L88 202 L112 202 L136 198 Q144 194 148 184 Q152 172 152 158 Q152 144 148 130 L148 118 L136 118 L136 130 Q136 146 132 156 L124 166 L112 172 Q100 176 88 172 L76 166 Q68 156 64 146 L64 130 L64 118 L52 118 Z",
+   "腰臀腿","low_back_leg",3],
+  // 膝踝足
+  ["hotspot-kneeankle",
+   "M56 198 Q50 208 48 220 Q46 232 48 242 Q52 250 60 256 L82 260 L118 260 L140 256 Q148 250 152 242 Q154 232 152 220 Q150 208 144 198 L144 196 L134 196 L134 206 Q134 218 130 228 L124 238 L112 244 Q100 248 88 244 L76 238 Q70 228 66 218 L66 206 L66 196 L56 196 Z",
+   "M56 198 Q50 208 48 220 Q46 232 48 242 Q52 250 60 256 L82 260 L118 260 L140 256 Q148 250 152 242 Q154 232 152 220 Q150 208 144 198 L144 196 L134 196 L134 206 Q134 218 130 228 L124 238 L112 244 Q100 248 88 244 L76 238 Q70 228 66 218 L66 206 L66 196 L56 196 Z",
+   "膝踝足","knee_ankle_foot",4],
+];
+
+const HOTSPOT_TO_REGION = Object.fromEntries(BODY_HOTSPOT_CONFIG.map(h => [h[0], h[4]]));
+const REGION_DISPLAY = {"head_neck":"头颈","neck_shoulder_arm":"颈肩臂","chest_back":"胸背","low_back_leg":"腰臀腿","knee_ankle_foot":"膝踝足"};
+const REGION_SUBAREAS = {
+  "head_neck": ["头","面部","颈部","枕后"],
+  "neck_shoulder_arm": ["肩膀","肩胛","上臂","前臂","手腕"],
+  "chest_back": ["前胸","后背","肩胛间","肋骨"],
+  "low_back_leg": ["腰","臀","大腿","小腿后侧","坐骨"],
+  "knee_ankle_foot": ["膝盖","脚踝","足跟","脚底","足弓"],
+};
+const REGION_ICONS = {"head_neck":"🧠","neck_shoulder_arm":"💪","chest_back":"🫁","low_back_leg":"🦵","knee_ankle_foot":"🦶"};
+
+let bodyViewFront = true;
+
+function buildBody3DSVG(viewFront){
+  // 人体主轮廓 - 正面或背面
+  const frontOutline = `
+    <!-- 头部 -->
+    <ellipse cx="100" cy="24" rx="28" ry="32" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1.5"/>
+    <!-- 脖子 -->
+    <path d="M78 52 Q78 56 80 60 Q84 72 88 76 Q92 78 100 78 Q108 78 112 76 Q116 72 120 60 Q122 56 122 52" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 躯干 -->
+    <path d="M64 72 Q60 76 56 88 Q50 108 48 128 Q46 148 48 168 Q52 188 60 198 L80 204 L120 204 L140 198 Q148 188 152 168 Q154 148 152 128 Q150 108 144 88 Q140 76 136 72" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1.2"/>
+    <!-- 左臂 -->
+    <path d="M64 74 Q52 80 44 100 Q40 112 40 124 Q40 136 44 148 Q48 156 56 158 L58 158 Q56 146 56 136 Q56 124 60 112 L72 88 Q76 80 84 76" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 右臂 -->
+    <path d="M136 74 Q148 80 156 100 Q160 112 160 124 Q160 136 156 148 Q152 156 144 158 L142 158 Q144 146 144 136 Q144 124 140 112 L128 88 Q124 80 116 76" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 左腿 -->
+    <path d="M64 200 Q58 206 56 216 Q54 228 54 240 Q54 254 58 264 Q64 272 76 276 L82 278 Q80 270 80 260 Q82 250 86 240 L92 220 Q94 212 96 206" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 右腿 -->
+    <path d="M136 200 Q142 206 144 216 Q146 228 146 240 Q146 254 142 264 Q136 272 124 276 L118 278 Q120 270 120 260 Q118 250 114 240 L108 220 Q106 212 104 206" fill="url(#skinGradFront)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 锁骨 -->
+    <path d="M68 88 Q84 84 100 86 Q116 84 132 88" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+    <!-- 胸廓中线 -->
+    <line x1="100" y1="78" x2="100" y2="198" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+    <!-- 肚脐 -->
+    <ellipse cx="100" cy="154" rx="3" ry="2" fill="rgba(255,255,255,.25)"/>
+    <!-- 膝盖 -->
+    <ellipse cx="88" cy="236" rx="8" ry="6" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="0.8"/>
+    <ellipse cx="112" cy="236" rx="8" ry="6" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="0.8"/>
+  `;
+  
+  const backOutline = `
+    <ellipse cx="100" cy="24" rx="28" ry="32" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1.5"/>
+    <path d="M78 52 Q78 56 80 60 Q84 72 88 76 Q92 78 100 78 Q108 78 112 76 Q116 72 120 60 Q122 56 122 52" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <path d="M64 72 Q60 76 56 88 Q50 108 48 128 Q46 148 48 168 Q52 188 60 198 L80 204 L120 204 L140 198 Q148 188 152 168 Q154 148 152 128 Q150 108 144 88 Q140 76 136 72" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1.2"/>
+    <path d="M64 74 Q52 80 44 100 Q40 112 40 124 Q40 136 44 148 Q48 156 56 158 L58 158 Q56 146 56 136 Q56 124 60 112 L72 88 Q76 80 84 76" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <path d="M136 74 Q148 80 156 100 Q160 112 160 124 Q160 136 156 148 Q152 156 144 158 L142 158 Q144 146 144 136 Q144 124 140 112 L128 88 Q124 80 116 76" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <path d="M64 200 Q58 206 56 216 Q54 228 54 240 Q54 254 58 264 Q64 272 76 276 L82 278 Q80 270 80 260 Q82 250 86 240 L92 220 Q94 212 96 206" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <path d="M136 200 Q142 206 144 216 Q146 228 146 240 Q146 254 142 264 Q136 272 124 276 L118 278 Q120 270 120 260 Q118 250 114 240 L108 220 Q106 212 104 206" fill="url(#skinGradBack)" stroke="url(#outlineGrad)" stroke-width="1"/>
+    <!-- 脊柱 -->
+    <line x1="100" y1="56" x2="100" y2="196" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+    <!-- 肩胛骨 -->
+    <path d="M72 106 Q66 112 64 122 Q62 132 66 140 Q68 144 72 142" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+    <path d="M128 106 Q134 112 136 122 Q138 132 134 140 Q132 144 128 142" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+    <!-- 腰部横线 -->
+    <path d="M56 162 Q76 156 100 158 Q124 156 144 162" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="0.8"/>
+  `;
+
+  const outline = viewFront ? frontOutline : backOutline;
+  const baseUrl = viewFront ? '#baseFront' : '#baseBack';
+
+  // 构建渐变定义
+  const gradients = viewFront ? `
+    <defs>
+      <radialGradient id="skinGradFront" cx="45%" cy="35%">
+        <stop offset="0%" stop-color="#fdf4e8"/>
+        <stop offset="40%" stop-color="#f5e6d3"/>
+        <stop offset="80%" stop-color="#e8d5bc"/>
+        <stop offset="100%" stop-color="#d4c0a5"/>
+      </radialGradient>
+      <linearGradient id="outlineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c5b8a5"/>
+        <stop offset="100%" stop-color="#a89880"/>
+      </linearGradient>
+      <filter id="bodyShadow">
+        <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1a3a4a" flood-opacity=".08"/>
+      </filter>
+      <filter id="hotspotHover">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2a9d8f" flood-opacity=".25"/>
+      </filter>
+    </defs>
+  ` : `
+    <defs>
+      <radialGradient id="skinGradBack" cx="45%" cy="35%">
+        <stop offset="0%" stop-color="#ede0d0"/>
+        <stop offset="40%" stop-color="#e0d0bc"/>
+        <stop offset="80%" stop-color="#d0bfa8"/>
+        <stop offset="100%" stop-color="#bda88e"/>
+      </radialGradient>
+      <linearGradient id="outlineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b5a898"/>
+        <stop offset="100%" stop-color="#988878"/>
+      </linearGradient>
+      <filter id="bodyShadow">
+        <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1a3a4a" flood-opacity=".08"/>
+      </filter>
+      <filter id="hotspotHover">
+        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2a9d8f" flood-opacity=".25"/>
+      </filter>
+    </defs>
+  `;
+
+  // 构建热点
+  const sel = selectedRegion;
+  let hotspots = '';
+  BODY_HOTSPOT_CONFIG.forEach(h => {
+    const [hid, pathFront, pathBack, label, region, order] = h;
+    const pathData = viewFront ? pathFront : pathBack;
+    const selCls = region === sel ? ' selected' : '';
+    hotspots += `<path id="${hid}" d="${pathData}" class="body-hotspot${selCls}" onclick="event.stopPropagation();clickBodyHotspot('${hid}')" onmouseenter="showHotspotLabel(event,'${label}')" onmouseleave="hideHotspotLabel()"><title>${label}</title></path>`;
+  });
+
+  // 区域标签
+  let labels = '';
+  if (sel) {
+    BODY_HOTSPOT_CONFIG.forEach(h => {
+      const [hid, , , label, region] = h;
+      if (region === sel) {
+        // 在热点路径的重心位置
+        labels += `<text x="100" y="275" class="body-region-label show">${label}</text>`;
+      }
+    });
+  }
+  // 浮动提示文本
+  labels += `<text id="body-hotspot-tooltip" x="100" y="275" class="body-region-label" style="display:none"></text>`;
+
+  let svg = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+    ${gradients}
+    <rect width="200" height="300" fill="${viewFront?'#faf8f5':'#f5f2ed'}" rx="10"/>
+    <!-- 背景装饰网格 -->
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0L0 0L0 20" fill="none" stroke="rgba(0,0,0,.02)" stroke-width="0.5"/>
+    </pattern>
+    <rect width="200" height="300" fill="url(#grid)" rx="10"/>
+    <g filter="url(#bodyShadow)">${outline}</g>
+    ${hotspots}
+    ${labels}
+    <text x="100" y="293" text-anchor="middle" font-size="9" fill="#999" font-family="sans-serif">${viewFront?'正面':'背面'}视图</text>
+  </svg>`;
   return svg;
 }
 
+function showHotspotLabel(evt, label){
+  const tooltip = document.getElementById('body-hotspot-tooltip');
+  if(tooltip){
+    tooltip.textContent = label;
+    tooltip.setAttribute('style','display:block;opacity:.9;fill:var(--primary);font-weight:600;font-size:12px;');
+  }
+}
+function hideHotspotLabel(){
+  const tooltip = document.getElementById('body-hotspot-tooltip');
+  if(tooltip) tooltip.setAttribute('style','display:none');
+}
+
 function updateBodySVGs(){
-  document.getElementById('body-svg-front').innerHTML=buildBodySVG(false);
-  document.getElementById('body-svg-back').innerHTML=buildBodySVG(true);
+  const frontEl = document.getElementById('body-svg-front');
+  const backEl = document.getElementById('body-svg-back');
+  if(frontEl) frontEl.innerHTML = buildBody3DSVG(true);
+  if(backEl) backEl.innerHTML = buildBody3DSVG(false);
+  
+  // 切换视图显示
+  if(bodyViewFront){
+    if(frontEl) frontEl.style.display = 'block';
+    if(backEl) backEl.style.display = 'none';
+  } else {
+    if(frontEl) frontEl.style.display = 'none';
+    if(backEl) backEl.style.display = 'block';
+  }
+}
+
+function toggleBodyView(front){
+  bodyViewFront = front;
+  // 更新按钮状态
+  document.querySelectorAll('.view-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === (front?'front':'back'));
+  });
+  updateBodySVGs();
 }
 
 function clickBodyHotspot(hid){
-  const map={'hotspot-headneck':'head_neck','hotspot-neckshoulder':'neck_shoulder_arm','hotspot-chestback':'chest_back','hotspot-lowback':'low_back_leg','hotspot-kneeankle':'knee_ankle_foot'};
-  const rk=map[hid];if(!rk)return;
+  const rk = HOTSPOT_TO_REGION[hid];
+  if(!rk) return;
   selectRegion(rk);
 }
 
 function selectRegion(rk){
-  selectedRegion=rk;
-  const cfg=safetyConfig;if(!cfg)return;
-  const reg=cfg.regions[rk];
-  document.getElementById('summary-region').textContent=reg?reg.label:rk;
-  // 更新人体图
+  selectedRegion = rk;
   updateBodySVGs();
-  // 更新小卡片
-  document.querySelectorAll('#region-cards-mini .region-card').forEach(c=>c.classList.toggle('selected',c.dataset.region===rk));
-  // 显示部位说明
-  const center=document.getElementById('cust-center');
-  if(reg&&custStep===1){
-    const step1=document.getElementById('cust-step1-content');
-    if(step1)step1.style.display='block';
+  
+  // 更新快捷卡片选中状态
+  document.querySelectorAll('.quick-region-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.region === rk);
+  });
+  
+  // 更新区域信息面板
+  const infoPanel = document.getElementById('region-info-panel');
+  if(infoPanel){
+    const label = REGION_DISPLAY[rk] || rk;
+    const subs = REGION_SUBAREAS[rk] || [];
+    const icon = REGION_ICONS[rk] || '📍';
+    infoPanel.classList.add('has-selection');
+    infoPanel.innerHTML = `
+      <div class="ri-title">已选择部位</div>
+      <div class="ri-region selected">${icon} ${label}</div>
+      <div class="ri-desc">${getRegionDescription(rk)}</div>
+      <div class="ri-subregions">${subs.map(s => `<span class="ri-subtag">${s}</span>`).join('')}</div>
+    `;
+  }
+  
+  // 更新摘要
+  const summaryEl = document.getElementById('summary-region');
+  if(summaryEl) summaryEl.textContent = REGION_DISPLAY[rk] || rk;
+  
+  // 更新局部结构预览
+  updateStructurePreview(rk);
+}
+
+function getRegionDescription(rk){
+  const desc = {
+    'head_neck':'头部、面部、颈部及枕后区域的不适，包括头痛、颈痛、眩晕等',
+    'neck_shoulder_arm':'肩颈、肩胛、上臂至手部的疼痛与不适，常见于颈源性肩臂痛',
+    'chest_back':'前胸、后背及肋部的不适，需注意与内脏牵涉痛的鉴别',
+    'low_back_leg':'腰部、臀部至下肢的疼痛不适，是理疗服务中最常见的就诊区域',
+    'knee_ankle_foot':'膝关节、踝关节及足部不适，包括关节痛、足底痛等',
+  };
+  return desc[rk] || '请选择不适部位以查看详情';
+}
+
+function updateStructurePreview(rk){
+  const preview = document.getElementById('structure-preview');
+  if(!preview) return;
+  
+  // 根据部位显示可能相关的结构（占位预览 - 后续接通图谱数据）
+  const structures = {
+    'head_neck': ['枕下肌群','斜方肌上束','胸锁乳突肌','颈夹肌'],
+    'neck_shoulder_arm': ['斜方肌','肩胛提肌','三角肌','冈上肌','肱二头肌'],
+    'chest_back': ['竖脊肌','斜方肌中下束','菱形肌','前锯肌','肋间肌'],
+    'low_back_leg': ['腰方肌','竖脊肌','臀中肌','梨状肌','多裂肌'],
+    'knee_ankle_foot': ['股四头肌','腘绳肌','腓肠肌','跟腱','足底筋膜'],
+  };
+  
+  const structs = structures[rk] || [];
+  if(structs.length){
+    preview.className = 'structure-preview active';
+    preview.innerHTML = `<div class="sp-title">🔍 可能相关局部结构</div>
+      ${structs.map(s => `<div class="sp-item"><span class="sp-dot"></span>${s}</div>`).join('')}
+      <div style="font-size:10px;color:var(--gray);margin-top:6px">完成安全确认后可查看详细结构</div>`;
+  } else {
+    preview.className = 'structure-preview';
+    preview.innerHTML = '选择部位后可预览相关结构';
   }
 }
+
 
 // ── Customer 状态机 ──
 let custStep=1;
@@ -446,14 +738,16 @@ function showSafetyStep(n){
 (async function init(){
   const cfg=await loadSafetyConfig();
   updateBodySVGs();
+  selectRegion(selectedRegion);
   // 小卡片
   const rc=document.getElementById('region-cards-mini');
   Object.keys(cfg.regions).forEach(rk=>{
-    const reg=cfg.regions[rk];
-    const card=document.createElement('div');
-    card.className='region-card'+(rk===selectedRegion?' selected':'');
+    const label = REGION_DISPLAY[rk] || cfg.regions[rk].label;
+    const icon = REGION_ICONS[rk] || '';
+    const card = document.createElement('div');
+    card.className='quick-region-card'+(rk===selectedRegion?' selected':'');
     card.dataset.region=rk;
-    card.innerHTML=`<span class="region-label">${reg.icon||''} ${reg.label}</span>`;
+    card.innerHTML=`<div class="qrc-icon">${icon}</div><div><div class="qrc-label">${label}</div><div class="qrc-sublabel">${(REGION_SUBAREAS[rk]||[]).join(' · ')}</div></div>`;
     card.onclick=()=>selectRegion(rk);
     rc.appendChild(card);
   });
@@ -646,7 +940,7 @@ function renderSafetyResult(r){
   showSafetyStep(3);
   const status=r.safety_screen_status;
   document.getElementById('summary-safety').textContent=status==='cleared'?'已通过':status==='blocked'?'已阻断':status==='pending'?'待确认':'未完成';
-  document.getElementById('summary-safety').style.color=status==='cleared'?var(--green):status==='blocked'?var(--red):var(--yellow);
+  document.getElementById('summary-safety').style.color=status==='cleared'?'#16a34a':status==='blocked'?'#dc2626':'#d97706';
 
   const header=document.getElementById('cust-result-header');
   if(status==='blocked'){header.innerHTML=`<div style="font-size:20px">⚠️</div><div style="font-size:16px;font-weight:700;color:var(--red)">需要暂停调理</div>`;}

@@ -1,0 +1,6 @@
+runtime_region_key,graph_region_key,display_name,question_group,safety_group,graph_retrieval_key,candidate_structures,caution_groups
+head_neck,head_neck,头颈,head_neck_questions,head_neck_safety,head_neck_graph,"枕下肌群,斜方肌上束,胸锁乳突肌,颈夹肌",['head_neck_cautions']
+neck_shoulder_arm,neck_shoulder_arm,颈肩臂,neck_shoulder_arm_questions,neck_shoulder_arm_safety,neck_shoulder_arm_graph,"斜方肌,肩胛提肌,三角肌,冈上肌,肱二头肌",['neck_shoulder_arm_cautions']
+chest_back,chest_back,胸背,chest_back_questions,chest_back_safety,chest_back_graph,"竖脊肌,斜方肌中下束,菱形肌,前锯肌,肋间肌",['chest_back_cautions']
+low_back_leg,low_back_leg,腰臀腿,low_back_leg_questions,low_back_leg_safety,low_back_leg_graph,"腰方肌,竖脊肌,臀中肌,梨状肌,多裂肌",['low_back_leg_cautions']
+knee_ankle_foot,knee_ankle_foot,膝踝足,knee_ankle_foot_questions,knee_ankle_foot_safety,knee_ankle_foot_graph,"股四头肌,腘绳肌,腓肠肌,跟腱,足底筋膜",['knee_ankle_foot_cautions']

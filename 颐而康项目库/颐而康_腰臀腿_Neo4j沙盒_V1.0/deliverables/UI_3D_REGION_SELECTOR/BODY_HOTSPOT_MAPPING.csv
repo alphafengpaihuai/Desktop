@@ -1,0 +1,6 @@
+hotspot_id,display_name,runtime_region_key,region_aliases,display_order,default_question_group,graph_region_key
+hotspot-headneck,头颈,head_neck,头·面部·颈部·枕后,0,头颈区域的安全筛查,head_neck
+hotspot-neckshoulder,颈肩臂,neck_shoulder_arm,肩膀·肩胛·上臂·前臂·手腕,1,颈肩臂区域的安全筛查,neck_shoulder_arm
+hotspot-chestback,胸背,chest_back,前胸·后背·肩胛间·肋骨,2,胸背区域的安全筛查,chest_back
+hotspot-lowback,腰臀腿,low_back_leg,腰·臀·大腿·小腿后侧·坐骨,3,腰臀腿区域的安全筛查,low_back_leg
+hotspot-kneeankle,膝踝足,knee_ankle_foot,膝盖·脚踝·足跟·脚底·足弓,4,膝踝足区域的安全筛查,knee_ankle_foot
