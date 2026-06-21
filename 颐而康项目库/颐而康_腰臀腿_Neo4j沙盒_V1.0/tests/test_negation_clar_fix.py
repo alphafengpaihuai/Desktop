@@ -66,6 +66,6 @@ def test_pending_severity_not_blocked_service():
         'role': 'technician', 'facts': {}, 'show_trace': True
     })
     d = resp.json()
-    # pending 应是 blocked（等待确认），但需要返回追问
-    assert d.get('red_flag_severity') == 'pending'
+    # none 应是 blocked（等待确认），但需要返回追问
+    assert d.get('red_flag_severity') == 'none'
     assert d.get('clarification', {}).get('needed') == True

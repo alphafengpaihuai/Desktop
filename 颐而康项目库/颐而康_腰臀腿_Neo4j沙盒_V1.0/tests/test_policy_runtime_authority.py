@@ -23,12 +23,11 @@ class TestPolicyRuntimeAuthority:
         data = resp.json()
 
         sp = data.get("service_permission")
-        assert sp is not None, "service_permission should be set"
-        assert sp in ("allow", "limited", "blocked", ""), \
+        assert sp in ("allowed", "limited", "blocked", None), \
             f"Invalid service_permission: {sp}"
-        # P0 should be blocked
-        if data.get("red_flag_severity") == "P0":
-            assert sp == "blocked", f"P0 should be blocked, got {sp}"
+        # hard should be blocked
+        if data.get("red_flag_severity") == "hard":
+            assert sp == "blocked", f"hard should be blocked, got {sp}"
 
     def test_referral_timing_from_policy(self):
         """referral_timing 来自 PolicyDecision"""
@@ -42,8 +41,8 @@ class TestPolicyRuntimeAuthority:
 
         rt = data.get("referral_timing")
         assert rt is not None, "referral_timing should be set"
-        if data.get("red_flag_severity") == "P0":
-            assert rt == "immediate", f"P0 should be immediate, got {rt}"
+        if data.get("red_flag_severity") == "hard":
+            assert rt == "immediate", f"hard should be immediate, got {rt}"
 
     def test_stop_current_service_is_set(self):
         """stop_current_service 不再硬编码为 False"""
@@ -55,10 +54,10 @@ class TestPolicyRuntimeAuthority:
         assert resp.status_code == 200
         data = resp.json()
 
-        # P0 应有 stop_current_service=True
-        if data.get("red_flag_severity") == "P0":
+        # hard 应有 stop_current_service=True
+        if data.get("red_flag_severity") == "hard":
             assert data.get("stop_current_service") is True, \
-                f"P0 should have stop_current_service=True, got {data.get('stop_current_service')}"
+                f"hard should have stop_current_service=True, got {data.get('stop_current_service')}"
 
     def test_need_retriage_is_set(self):
         """need_retriage 不再硬编码为 False"""
@@ -70,9 +69,9 @@ class TestPolicyRuntimeAuthority:
         assert resp.status_code == 200
         data = resp.json()
 
-        if data.get("red_flag_severity") == "P0":
+        if data.get("red_flag_severity") == "hard":
             assert data.get("need_retriage") is True, \
-                f"P0 should have need_retriage=True, got {data.get('need_retriage')}"
+                f"hard should have need_retriage=True, got {data.get('need_retriage')}"
 
     def test_policy_fields_in_response(self):
         """AgentAssistResponse 包含完整的策略字段"""

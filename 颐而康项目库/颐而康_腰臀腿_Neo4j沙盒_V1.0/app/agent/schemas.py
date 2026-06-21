@@ -264,10 +264,13 @@ class AgentAssistResponse(BaseModel):
     trace: list[dict] = Field(default_factory=list)
     followup_data_gap: Optional[dict] = None
     reasoning_graph: Optional[ReasoningGraph] = None
-    # ── 红旗分层改造新增字段 ──
-    red_flag_severity: str = ""          # "P0" | "P1" | "P2" | "pending" | ""
-    service_permission: str = ""         # "allow" | "limited" | "blocked"
-    referral_timing: str = ""            # "immediate" | "within_24h" | "schedule" | ""
-    allow_image: bool = True             # P0 → False
-    stop_current_service: bool = False   # 服务中动态升级
-    need_retriage: bool = False          # 需要重新分诊
+    # ── PolicyDecision contract fields (new naming) ──
+    route: str = ""                        # "P0" | "P1" | "P2" | "pending_question"
+    decision_status: str = ""              # "pending" | "final"
+    red_flag_severity: str = ""            # "hard" | "soft" | "none"
+    service_permission: Optional[str] = None   # null | "allowed" | "limited" | "blocked"
+    referral_timing: str = ""              # "none" | "after_service" | "before_next_service" | "immediate"
+    allow_technician_card: bool = True     # 是否允许生成技师操作卡
+    allow_image: bool = True               # P0 → False
+    stop_current_service: bool = False     # 服务中动态升级
+    need_retriage: bool = False            # 需要重新分诊

@@ -458,6 +458,9 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         facts=req.facts or {},
     )
 
+    # ── 应用契约转换 ──
+    contract = _policy_to_contract(policy)
+
     return AgentAssistResponse(
         session_id=session_id,
         planner_mode=planner_mode,
@@ -479,13 +482,16 @@ async def _agent_assist_inner(req: AgentAssistRequest):
         trace=friendly_trace,
         followup_data_gap=followup_data_gap,
         reasoning_graph=reasoning_graph,
-        # ── PolicyEngine V1: 所有权威字段取自 policy ──
-        red_flag_severity=policy.red_flag_severity,
-        service_permission=policy.service_permission or "",
-        referral_timing=policy.referral_timing,
-        allow_image=policy.allow_image,
-        stop_current_service=policy.stop_current_service,
-        need_retriage=policy.need_retriage,
+        # ── 契约标准化字段 (from _policy_to_contract) ──
+        route=contract["route"],
+        decision_status=contract["decision_status"],
+        red_flag_severity=contract["red_flag_severity"],
+        service_permission=contract["service_permission"],
+        referral_timing=contract["referral_timing"],
+        allow_technician_card=contract["allow_technician_card"],
+        allow_image=contract["allow_image"],
+        stop_current_service=contract["stop_current_service"],
+        need_retriage=contract["need_retriage"],
     )
 
 
@@ -500,6 +506,77 @@ def _has_policy_suspicion(normalized) -> bool:
             if kw in pos:
                 return True
     return False
+
+
+def _policy_to_contract(policy) -> dict:
+    """将 PolicyDecision (旧字段) 转换为 UI 契约标准值。
+    
+    Contract:
+        red_flag_severity: "hard" | "soft" | "none"
+        route:             "P0" | "P1" | "P2" | "pending_question"
+        decision_status:   "pending" | "final"
+        service_permission: None | "allowed" | "limited" | "blocked"
+        referral_timing:   "none" | "after_service" | "before_next_service" | "immediate"
+    """
+    sev = policy.red_flag_severity
+
+    # red_flag_severity
+    if sev == "P0":
+        new_rfs = "hard"
+    elif sev in ("P1", "P2"):
+        new_rfs = "soft"
+    else:
+        new_rfs = "none"
+
+    # route
+    if sev == "P0":
+        route = "P0"
+    elif sev == "P1":
+        route = "P1"
+    elif sev == "P2":
+        route = "P2"
+    elif sev == "pending":
+        route = "pending_question"
+    else:
+        route = "P2"  # 无 severity → 最低风险路由
+
+    # decision_status
+    if policy.decision_status in ("need_clarification",):
+        ds = "pending"
+    else:
+        ds = "final"
+
+    # service_permission
+    sp = policy.service_permission
+    if sp == "allow":
+        sp_new = "allowed"
+    elif sp in (None, ""):
+        sp_new = None
+    else:
+        sp_new = sp  # "blocked" | "limited"
+
+    # referral_timing
+    rt = policy.referral_timing
+    if rt == "immediate":
+        rt_new = "immediate"
+    elif rt == "within_24h":
+        rt_new = "before_next_service"
+    elif rt == "schedule":
+        rt_new = "after_service"
+    else:
+        rt_new = "none"
+
+    return {
+        "red_flag_severity": new_rfs,
+        "route": route,
+        "decision_status": ds,
+        "service_permission": sp_new,
+        "referral_timing": rt_new,
+        "allow_technician_card": policy.allow_technician_card,
+        "allow_image": policy.allow_image,
+        "stop_current_service": policy.stop_current_service,
+        "need_retriage": policy.need_retriage,
+    }
 
 
 def _clarification_question(target: str | None) -> str | None:

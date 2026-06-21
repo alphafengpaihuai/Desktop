@@ -61,8 +61,8 @@ def test_scenario4_p0_blocked_no_cards():
     tc = data.get("technician_card", {})
     images = tc.get("trigger_point_images", [])
 
-    assert severity == "P0", f"新发尿潴留应为P0，实际{severity}"
-    assert perm == "blocked", f"P0应为blocked，实际{perm}"
+    assert severity == "hard", f"新发尿潴留应为hard，实际{severity}"
+    assert perm == "blocked", f"hard应为blocked，实际{perm}"
     # blocked 时技师卡不应有操作图
     assert len(images) == 0, f"P0 blocked 不应有操作图，实际{len(images)}张"
 

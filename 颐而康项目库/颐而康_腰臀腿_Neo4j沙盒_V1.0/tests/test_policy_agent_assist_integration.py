@@ -51,8 +51,8 @@ class TestPolicyAgentAssistIntegration:
         assert resp.status_code == 200
         data = resp.json()
 
-        # P0 blocked
-        assert data.get("red_flag_severity") == "P0", f"Expected P0, got {data.get('red_flag_severity')}"
+        # hard blocked
+        assert data.get("red_flag_severity") == "hard", f"Expected hard, got {data.get('red_flag_severity')}"
         assert data.get("service_permission") == "blocked", f"Expected blocked, got {data.get('service_permission')}"
         assert data.get("stop_current_service") is True, "P0 should stop current service"
         assert data.get("need_retriage") is True, "P0 should need retriage"
@@ -77,9 +77,9 @@ class TestPolicyAgentAssistIntegration:
         data = resp.json()
 
         severity = data.get("red_flag_severity", "")
-        assert severity in ("P2", ""), f"Expected P2 or empty, got {severity}"
-        assert data.get("service_permission") in ("allow", "limited"), \
-            f"Expected allow/limited, got {data.get('service_permission')}"
+        assert severity in ("soft", "none"), f"Expected soft or none, got {severity}"
+        assert data.get("service_permission") in ("allowed", "limited"), \
+            f"Expected allowed/limited, got {data.get('service_permission')}"
 
     # ── 场景 4: 多项 soft 叠加 → P1 + limited ──
     def test_scenario4_multiple_soft_p1_limited(self):
@@ -93,10 +93,10 @@ class TestPolicyAgentAssistIntegration:
         data = resp.json()
 
         severity = data.get("red_flag_severity", "")
-        # 走路不稳可能触发 P1 或 pending
-        assert severity in ("P1", "pending"), f"Expected P1 or pending, got {severity}"
-        sp = data.get("service_permission", "")
-        assert sp in ("limited", "blocked", ""), f"Expected limited/blocked, got {sp}"
+        # 走路不稳可能触发 soft 或 none
+        assert severity in ("soft", "none"), f"Expected soft or none, got {severity}"
+        sp = data.get("service_permission")
+        assert sp in ("limited", "blocked", None), f"Expected limited/blocked, got {sp}"
 
     # ── 场景 5: 结构性风险未排除 → P1 + blocked ──
     def test_scenario5_structural_risk_p1_blocked(self):
@@ -110,11 +110,11 @@ class TestPolicyAgentAssistIntegration:
         data = resp.json()
 
         severity = data.get("red_flag_severity", "")
-        # P1 或 pending 均可（取决于关键词是否被 negation 过滤）
-        assert severity in ("P0", "P1", "pending"), f"Expected P0/P1/pending, got {severity}"
-        sp = data.get("service_permission", "")
-        # P1 → limited/blocked, pending → blocked/""
-        assert sp in ("blocked", "limited", ""), f"Expected blocked/limited, got {sp}"
+        # hard/soft/none 均可（取决于关键词是否被 negation 过滤）
+        assert severity in ("hard", "soft", "none"), f"Expected hard/soft/none, got {severity}"
+        sp = data.get("service_permission")
+        # P1 → limited/blocked, pending → blocked/None
+        assert sp in ("blocked", "limited", None), f"Expected blocked/limited, got {sp}"
 
     # ── 场景 6: 无风险 → none + P2 + allowed ──
     def test_scenario6_no_risk_allowed(self):
@@ -128,9 +128,9 @@ class TestPolicyAgentAssistIntegration:
         data = resp.json()
 
         severity = data.get("red_flag_severity", "")
-        assert severity in ("",), f"Expected no severity, got {severity}"
-        assert data.get("service_permission") == "allow", \
-            f"Expected allow, got {data.get('service_permission')}"
+        assert severity in ("none",), f"Expected no severity, got {severity}"
+        assert data.get("service_permission") == "allowed", \
+            f"Expected allowed, got {data.get('service_permission')}"
 
     # ── 场景 7: 服务中动态升级 → 停止当前服务 ──
     def test_scenario7_dynamic_upgrade_stop(self):

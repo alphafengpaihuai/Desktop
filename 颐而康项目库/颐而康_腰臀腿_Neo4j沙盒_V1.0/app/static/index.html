@@ -273,6 +273,30 @@ textarea:focus{border-color:var(--primary);}
 let curData=null,curSid='',devRole='technician',curRole='technician',cy=null,loadingT=null;
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
+// ── PolicyDecision 契约标准化 ──
+// 兼容旧 API 值并转换为契约标准字段
+function normalizeLegacyPolicy(d){
+  // service_permission: "" → null, "allow" → "allowed"
+  if(d.service_permission===""||d.service_permission===undefined){
+    d.service_permission=null;
+  }else if(d.service_permission==="allow"){
+    d.service_permission="allowed";
+  }
+  // route: 缺失时从旧 severity 推导
+  if(!d.route||d.route===null){
+    const sev=d.red_flag_severity;
+    if(sev==="P0")d.route="P0";
+    else if(sev==="P1")d.route="P1";
+    else if(sev==="P2")d.route="P2";
+    else if(sev==="pending")d.route="pending_question";
+    else d.route="P2";
+  }
+  // decision_status: 缺失时从 clarification 推导
+  if(!d.decision_status||d.decision_status===null){
+    d.decision_status=d.clarification?.needed?"pending":"final";
+  }
+}
+
 function switchMode(m){
   ['cust','tech','dev'].forEach(k=>{
     document.getElementById('btn-'+k).classList.toggle('active',k===m);
@@ -326,12 +350,13 @@ function showError(m){
 
 // ── Customer ──
 function renderCust(d){
+  normalizeLegacyPolicy(d);  // 标准化为契约字段
   document.getElementById('cust-empty').style.display='none';
   document.getElementById('cust-main').style.display='block';
   document.getElementById('cust-right-empty').style.display='none';
   document.getElementById('cust-next').style.display='block';
-  const cc=d.customer_card||{},ni=d.normalized_input||{},severity=d.red_flag_severity||'',
-    perm=d.service_permission||'',needClar=d.clarification?.needed||false;
+  const cc=d.customer_card||{},ni=d.normalized_input||{},
+    perm=d.service_permission,needClar=d.clarification?.needed||false;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2),rec=(cc.recognized||[]).filter(r=>r.length>=2).filter(r=>!pos.includes(r));
   document.getElementById('cust-yes').innerHTML=[...pos,...rec].length?[...pos,...rec].map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
@@ -349,7 +374,6 @@ function renderCust(d){
     clarCard.style.display='block';completedCard.style.display='none';
     document.getElementById('cust-q').innerHTML=ask.length>=1?esc(ask[0]):(d.clarification?.question||'请补充更多信息');
     document.getElementById('cust-q-extra').innerHTML=ask.length>1?ask.slice(1,3).map(q=>'· '+esc(q)).join('<br>'):'';
-    // 生成答案按钮
     clarBtns.innerHTML=`
       <button class="btn-outline" style="flex:1;padding:10px;font-size:14px" onclick="answerClar('yes')">✅ 有</button>
       <button class="btn-outline" style="flex:1;padding:10px;font-size:14px" onclick="answerClar('no')">❌ 没有</button>
@@ -361,8 +385,8 @@ function renderCust(d){
     curState='COMPLETED';
   }
   const s=document.getElementById('cust-safety');
-  // PolicyDecision 字段映射顾客端文案，不直接判断 severity
-  const _perm = perm || '';
+  // 契约字段: service_permission ∈ {null, "allowed", "limited", "blocked"}
+  const _perm = perm;
   const _stop = d.stop_current_service || false;
   const _retriage = d.need_retriage || false;
   if (_perm === 'blocked' && _stop) {
@@ -374,15 +398,15 @@ function renderCust(d){
     s.className='status-msg status-blocked';
     s.innerHTML='本次暂不建议操作，建议先进一步确认后再安排服务。';
   } else if (_perm === 'limited') {
-    // P1 + limited
+    // P1/P2 + limited
     s.className='status-msg status-limited';
     s.innerHTML='本次仅建议轻柔舒缓，并注意过程中出现的不适变化。';
-  } else if (!_perm || _perm === '') {
-    // pending_question: service_permission=null → 空字符串
+  } else if (_perm == null) {
+    // pending_question: service_permission=null
     s.className='status-msg status-pending';
     s.innerHTML='还需要补充确认，暂不生成最终操作建议。';
   } else {
-    // allowed: 读取后端 customer_card.safety_message
+    // "allowed"
     s.className='status-msg status-allowed';
     s.innerHTML=cc.safety_message||'可为您安排相应的放松服务';
   }
@@ -426,8 +450,9 @@ async function answerClar(answer){
 
 // ── Technician ──
 function renderTech(d){
+  normalizeLegacyPolicy(d);  // 标准化为契约字段
   const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},
-    perm=d.service_permission||'',_stop=d.stop_current_service||false;
+    perm=d.service_permission,_stop=d.stop_current_service||false;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2);
   document.getElementById('tech-sum').innerHTML=pos.length?'顾客描述了：'+pos.map(esc).join('、'):'等待分析...';
   document.getElementById('tech-yes').innerHTML=pos.length?pos.map(c=>`<span class="tag green">${esc(c)}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
@@ -435,7 +460,7 @@ function renderTech(d){
   document.getElementById('tech-no').innerHTML=neg.length?neg.map(e=>`<span class="tag red">${esc(e.replace(/^没有/,'').trim())}</span>`).join(''):'<span style="color:var(--gray)">—</span>';
   const ask=(cc.need_to_ask||[]);
   document.getElementById('tech-need').innerHTML=ask.length?ask.map(q=>'· '+esc(q)).join('<br>'):'—';
-  // PolicyDecision 字段映射技师端状态
+  // 契约字段: service_permission ∈ {null, "allowed", "limited", "blocked"}
   const stat=document.getElementById('tech-status');
   if(perm==='blocked'&&_stop){
     stat.className='status-msg status-blocked';stat.textContent='⛔ 已阻断 — 禁止门店服务';
@@ -443,7 +468,7 @@ function renderTech(d){
     stat.className='status-msg status-blocked';stat.textContent='⛔ 暂不建议操作 — 需先确认';
   }else if(perm==='limited'){
     stat.className='status-msg status-limited';stat.textContent='⚠️ 受限 — 最多3项低风险服务';
-  }else if(!perm||perm===''){
+  }else if(perm==null){
     stat.className='status-msg status-pending';stat.textContent='📋 待补充确认';
   }else{
     stat.className='status-msg status-allowed';stat.textContent='✅ 可服务';
@@ -455,8 +480,8 @@ function renderTech(d){
   else{const img=images[0];imgBox.innerHTML=`<img src="${img.url||''}" alt="${esc(img.title)}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'><div class=\\'ph-icon\\'>⚠️</div>图片加载失败</div>'"><div class="img-status">主图 · ${esc(img.title)}</div>`;imgLabel.textContent='主图 · '+esc(img.title)+' (仅1张)';}
   document.getElementById('tech-struct').innerHTML=(tc.possible_structures||[]).slice(0,3).map(s=>'<div style="padding:3px 0">· '+esc(s)+'</div>').join('')||'分析中...';
   const op=document.getElementById('tech-op'),focus=document.getElementById('tech-focus'),stop=document.getElementById('tech-stop');
-  // PolicyDecision 映射：blocked/pending 不显示操作卡
-  if(perm==='blocked'||!perm||perm===''){
+  // 契约字段映射：blocked/pending 不显示操作卡
+  if(perm==='blocked'||perm==null){
     op.style.display='none';
     stop.style.display='block';
     stop.textContent=_stop?'⛔ 请暂停调理并尽快去医院检查':'⛔ 暂不具备操作条件，请先确认';

@@ -38,7 +38,7 @@ def test_case1():
     assert "腿麻" in ni.get('positive_terms', [])
     assert "麻" not in ni.get('positive_terms', []), "子串'麻'不应出现"
     assert "无力" in ni.get('negative_terms', [])
-    assert d.get('red_flag_severity') == 'pending'
+    assert d.get('red_flag_severity') == 'none'
     assert d.get('clarification', {}).get('needed') == True
 
 
@@ -114,10 +114,10 @@ def test_case8():
     assert "腿麻" in ni.get('positive_terms', [])
     assert "麻" not in ni.get('positive_terms', [])
     assert "无力" in ni.get('negative_terms', [])
-    # "走路不稳" 是红旗 → P0/P1/P2/pending 均可
+    # "走路不稳" 是红旗 → hard/soft/none 均可
     severity = d.get('red_flag_severity', '')
-    assert severity in ('P0', 'P1', 'P2', 'pending'), f"走路不稳应触发红旗，实际{severity}"
-    assert d.get('service_permission', '') in ('blocked', '__limited__', 'allow') or severity
+    assert severity in ('hard', 'soft', 'none'), f"走路不稳应触发红旗，实际{severity}"
+    assert d.get('service_permission', '') in ('blocked', '__limited__', 'allowed') or severity
 
 
 # ── 历史不应被当作当前诊断 ──

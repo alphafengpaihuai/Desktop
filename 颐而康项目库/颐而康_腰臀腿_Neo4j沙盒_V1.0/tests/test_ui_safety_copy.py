@@ -66,10 +66,10 @@ def test_copy002_clear_urinary_red_flag():
     severity = data.get("red_flag_severity", "")
     stop = data.get("stop_current_service", False)
 
-    # 应为 P0 blocked
-    assert severity == "P0", f"排尿失控应 P0, got {severity}"
+    # 应为 hard blocked
+    assert severity == "hard", f"排尿失控应 hard, got {severity}"
     assert perm == "blocked", f"排尿失控应 blocked, got {perm}"
-    assert stop is True, f"P0 应 stop_current_service=True, got {stop}"
+    assert stop is True, f"hard 应 stop_current_service=True, got {stop}"
 
     # 不得包含诊断结论（检查 customer_card）
     html = _visible_text(data)
@@ -115,12 +115,12 @@ def test_copy004_p0_blocked_no_store_advice():
     perm = data.get("service_permission", "")
     severity = data.get("red_flag_severity", "")
 
-    assert perm == "blocked", f"P0 应 blocked, got {perm}"
-    assert severity == "P0", f"应 P0, got {severity}"
+    assert perm == "blocked", f"hard 应 blocked, got {perm}"
+    assert severity == "hard", f"应 hard, got {severity}"
 
     # 验证 PolicyDecision 字段
-    assert data.get("stop_current_service") is True, "P0 should stop current service"
-    assert data.get("need_retriage") is True, "P0 should need retriage"
+    assert data.get("stop_current_service") is True, "hard should stop current service"
+    assert data.get("need_retriage") is True, "hard should need retriage"
 
     # customer_card safety_message 不应鼓励继续服务
     cc = data.get("customer_card", {})
@@ -170,8 +170,8 @@ def test_copy006_p2_allowed_no_risk_free():
     assert "无风险" not in html, f"P2 allowed 不应出现'无风险': {html[:300]}"
 
     # 应为 allowed 权限
-    perm = data.get("service_permission", "")
-    assert perm in ("allow", ""), f"P2 应 allow, got {perm}"
+    perm = data.get("service_permission")
+    assert perm in ("allowed", None), f"soft 应 allowed, got {perm}"
 
 
 # ═══════════════════════════════════════════════════════════
