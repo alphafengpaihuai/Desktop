@@ -1,0 +1,3898 @@
+{
+  "version": "V0.1_candidate",
+  "source": "颐而康常见部位问诊配置初稿_V0.1.xlsx",
+  "regions": {
+    "low_back_leg": {
+      "label": "腰臀腿",
+      "description": "腰部、臀部、大腿、小腿、脚部",
+      "priority_questions": [
+        {
+          "question_id": "LB-S01",
+          "display_text": "最近有没有摔倒、撞伤，或者突然痛到站不住、腿不能正常踩地？",
+          "fact_key": "major_trauma/sudden_inability_to_bear_weight",
+          "fact_keys": [
+            "major_trauma",
+            "sudden_inability_to_bear_weight"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": "如果只是轻微碰了一下、现在走路完全正常，可以选“没有”。"
+        },
+        {
+          "question_id": "LB-S02",
+          "display_text": "最近有没有突然出现尿不出来、排尿很困难，或者大小便控制不住？",
+          "fact_key": "bowel_bladder_abnormality/urinary_retention/new_incontinence",
+          "fact_keys": [
+            "bowel_bladder_abnormality",
+            "urinary_retention",
+            "new_incontinence"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-S03",
+          "display_text": "屁股中间、会阴或大腿根内侧，有没有新出现的麻木、感觉迟钝？",
+          "fact_key": "saddle_sensory_change",
+          "fact_keys": [
+            "saddle_sensory_change"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": "就是骑自行车时接触坐垫的那一圈位置。"
+        },
+        {
+          "question_id": "LB-S04",
+          "display_text": "最近有没有新出现，或者越来越明显的腿没力、抬腿困难？",
+          "fact_key": "lower_limb_weakness/progressive_weakness",
+          "fact_keys": [
+            "lower_limb_weakness",
+            "progressive_weakness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": true,
+          "followup_question_ids": [
+            "LB-F01",
+            "LB-F02"
+          ],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": "例如走路拖腿、抬脚费劲、上楼突然比以前困难。"
+        },
+        {
+          "question_id": "LB-S05",
+          "display_text": "最近有没有新出现，或者明显加重的走路不稳、腿发飘？",
+          "fact_key": "gait_instability",
+          "fact_keys": [
+            "gait_instability"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": true,
+          "followup_question_ids": [
+            "LB-F03",
+            "LB-F04"
+          ],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-S06",
+          "display_text": "这次腰腿不舒服时，有没有发热、发冷、打寒战，或者最近有明显感染？",
+          "fact_key": "fever/chills/recent_infection",
+          "fact_keys": [
+            "fever",
+            "chills",
+            "recent_infection"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        }
+      ],
+      "followup_questions": [
+        {
+          "question_id": "LB-F01",
+          "display_text": "腿没力主要是哪一边？",
+          "fact_key": "weakness_laterality",
+          "fact_keys": [
+            "weakness_laterality"
+          ],
+          "answer_options": [
+            {
+              "code": "left",
+              "label": "左腿",
+              "order": 1
+            },
+            {
+              "code": "right",
+              "label": "右腿",
+              "order": 2
+            },
+            {
+              "code": "bilateral",
+              "label": "两条腿",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 41,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-F02",
+          "display_text": "这种没力是突然出现，还是这几天越来越明显？",
+          "fact_key": "weakness_progression",
+          "fact_keys": [
+            "weakness_progression"
+          ],
+          "answer_options": [
+            {
+              "code": "sudden",
+              "label": "突然出现",
+              "order": 1
+            },
+            {
+              "code": "worsening",
+              "label": "越来越明显",
+              "order": 2
+            },
+            {
+              "code": "stable",
+              "label": "一直差不多",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 42,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-F03",
+          "display_text": "走路不稳是偶尔一下，还是每次走路都比较明显？",
+          "fact_key": "gait_frequency",
+          "fact_keys": [
+            "gait_frequency"
+          ],
+          "answer_options": [
+            {
+              "code": "occasional",
+              "label": "偶尔一下",
+              "order": 1
+            },
+            {
+              "code": "frequent",
+              "label": "经常出现",
+              "order": 2
+            },
+            {
+              "code": "constant",
+              "label": "每次走路都有",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 51,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-F04",
+          "display_text": "走路不稳时，有没有同时出现腿没力或麻木明显加重？",
+          "fact_key": "gait_with_weakness_or_worsening_numbness",
+          "fact_keys": [
+            "gait_with_weakness_or_worsening_numbness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 52,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        }
+      ],
+      "background_questions": [
+        {
+          "question_id": "LB-B01",
+          "display_text": "以前有没有得过肿瘤，而且最近腰背痛比以前明显加重？",
+          "fact_key": "cancer_history/progressive_spinal_pain",
+          "fact_keys": [
+            "cancer_history",
+            "progressive_spinal_pain"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 101,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-B02",
+          "display_text": "最近有没有没有刻意减肥，体重却明显下降？",
+          "fact_key": "unexplained_weight_loss",
+          "fact_keys": [
+            "unexplained_weight_loss"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 102,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-B03",
+          "display_text": "晚上会不会痛醒，而且换姿势、休息后也不缓解？",
+          "fact_key": "unrelieved_night_pain",
+          "fact_keys": [
+            "unrelieved_night_pain"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 103,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": "单独夜间不舒服不代表严重问题，系统还会结合是否持续加重和其他情况判断。"
+        }
+      ],
+      "common_inquiry": [
+        {
+          "question_id": "LB-D01",
+          "display_text": "最不舒服的是哪里？",
+          "fact_key": "primary_pain_location",
+          "fact_keys": [
+            "primary_pain_location"
+          ],
+          "answer_options": [
+            {
+              "code": "mid_low_back",
+              "label": "腰中间",
+              "order": 1
+            },
+            {
+              "code": "one_side_low_back",
+              "label": "腰一侧",
+              "order": 2
+            },
+            {
+              "code": "buttock",
+              "label": "臀部",
+              "order": 3
+            },
+            {
+              "code": "posterior_thigh",
+              "label": "大腿后侧",
+              "order": 4
+            },
+            {
+              "code": "lateral_thigh",
+              "label": "大腿外侧",
+              "order": 5
+            },
+            {
+              "code": "calf",
+              "label": "小腿",
+              "order": 6
+            },
+            {
+              "code": "foot",
+              "label": "脚部",
+              "order": 7
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 8
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 201,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D02",
+          "display_text": "主要是哪一边？",
+          "fact_key": "laterality",
+          "fact_keys": [
+            "laterality"
+          ],
+          "answer_options": [
+            {
+              "code": "left",
+              "label": "左边",
+              "order": 1
+            },
+            {
+              "code": "right",
+              "label": "右边",
+              "order": 2
+            },
+            {
+              "code": "bilateral",
+              "label": "两边",
+              "order": 3
+            },
+            {
+              "code": "midline",
+              "label": "中间",
+              "order": 4
+            },
+            {
+              "code": "variable",
+              "label": "不固定",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 202,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D03",
+          "display_text": "大概多久了？",
+          "fact_key": "duration_category",
+          "fact_keys": [
+            "duration_category"
+          ],
+          "answer_options": [
+            {
+              "code": "today",
+              "label": "今天刚出现",
+              "order": 1
+            },
+            {
+              "code": "within_3d",
+              "label": "3天以内",
+              "order": 2
+            },
+            {
+              "code": "within_1w",
+              "label": "1周以内",
+              "order": 3
+            },
+            {
+              "code": "within_1m",
+              "label": "1个月以内",
+              "order": 4
+            },
+            {
+              "code": "over_1m",
+              "label": "1个月以上",
+              "order": 5
+            },
+            {
+              "code": "recurrent",
+              "label": "反复很多次",
+              "order": 6
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 203,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D04",
+          "display_text": "这次不舒服是怎么开始的？",
+          "fact_key": "onset_trigger",
+          "fact_keys": [
+            "onset_trigger"
+          ],
+          "answer_options": [
+            {
+              "code": "after_sitting",
+              "label": "久坐后",
+              "order": 1
+            },
+            {
+              "code": "after_bending_lifting",
+              "label": "弯腰或搬东西后",
+              "order": 2
+            },
+            {
+              "code": "after_exercise",
+              "label": "运动后",
+              "order": 3
+            },
+            {
+              "code": "after_sleep",
+              "label": "睡醒后",
+              "order": 4
+            },
+            {
+              "code": "after_trauma",
+              "label": "摔倒或撞伤后",
+              "order": 5
+            },
+            {
+              "code": "no_clear_trigger",
+              "label": "没有明显原因",
+              "order": 6
+            },
+            {
+              "code": "other",
+              "label": "其他",
+              "order": 7
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 204,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D05",
+          "display_text": "不舒服会不会从腰或臀部，一路往大腿、小腿或脚延伸？",
+          "fact_key": "symptom_spread_path",
+          "fact_keys": [
+            "symptom_spread_path"
+          ],
+          "answer_options": [
+            {
+              "code": "none",
+              "label": "不会",
+              "order": 1
+            },
+            {
+              "code": "to_thigh",
+              "label": "到大腿",
+              "order": 2
+            },
+            {
+              "code": "to_calf",
+              "label": "到小腿",
+              "order": 3
+            },
+            {
+              "code": "to_foot",
+              "label": "到脚",
+              "order": 4
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 205,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D06",
+          "display_text": "如果有麻，主要麻在哪里？",
+          "fact_key": "numbness_distribution",
+          "fact_keys": [
+            "numbness_distribution"
+          ],
+          "answer_options": [
+            {
+              "code": "buttock",
+              "label": "臀部",
+              "order": 1
+            },
+            {
+              "code": "anterior_thigh",
+              "label": "大腿前面",
+              "order": 2
+            },
+            {
+              "code": "posterior_thigh",
+              "label": "大腿后面",
+              "order": 3
+            },
+            {
+              "code": "lateral_thigh",
+              "label": "大腿外侧",
+              "order": 4
+            },
+            {
+              "code": "calf",
+              "label": "小腿",
+              "order": 5
+            },
+            {
+              "code": "dorsum_foot",
+              "label": "脚背",
+              "order": 6
+            },
+            {
+              "code": "sole",
+              "label": "脚底",
+              "order": 7
+            },
+            {
+              "code": "toes",
+              "label": "脚趾",
+              "order": 8
+            },
+            {
+              "code": "none",
+              "label": "没有麻",
+              "order": 9
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 206,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D07",
+          "display_text": "什么情况下更不舒服？",
+          "fact_key": "aggravating_factors",
+          "fact_keys": [
+            "aggravating_factors"
+          ],
+          "answer_options": [
+            {
+              "code": "long_sitting",
+              "label": "坐久",
+              "order": 1
+            },
+            {
+              "code": "long_standing",
+              "label": "站久",
+              "order": 2
+            },
+            {
+              "code": "walking",
+              "label": "走路",
+              "order": 3
+            },
+            {
+              "code": "bending",
+              "label": "弯腰",
+              "order": 4
+            },
+            {
+              "code": "standing_up",
+              "label": "起身",
+              "order": 5
+            },
+            {
+              "code": "turning_in_bed",
+              "label": "翻身",
+              "order": 6
+            },
+            {
+              "code": "stairs",
+              "label": "上下楼",
+              "order": 7
+            },
+            {
+              "code": "cough_sneeze",
+              "label": "咳嗽或打喷嚏",
+              "order": 8
+            },
+            {
+              "code": "no_pattern",
+              "label": "没有明显规律",
+              "order": 9
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 207,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "LB-D08",
+          "display_text": "什么情况下会舒服一点？",
+          "fact_key": "relieving_factors",
+          "fact_keys": [
+            "relieving_factors"
+          ],
+          "answer_options": [
+            {
+              "code": "lying",
+              "label": "躺下",
+              "order": 1
+            },
+            {
+              "code": "move_around",
+              "label": "走动一下",
+              "order": 2
+            },
+            {
+              "code": "heat",
+              "label": "热敷",
+              "order": 3
+            },
+            {
+              "code": "press",
+              "label": "按一按",
+              "order": 4
+            },
+            {
+              "code": "change_position",
+              "label": "改变姿势",
+              "order": 5
+            },
+            {
+              "code": "rest",
+              "label": "休息",
+              "order": 6
+            },
+            {
+              "code": "no_relief",
+              "label": "没有明显缓解",
+              "order": 7
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 208,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        }
+      ]
+    },
+    "neck_shoulder_arm": {
+      "label": "颈肩臂",
+      "description": "颈部、肩部、肩胛、上臂、前臂、手",
+      "priority_questions": [
+        {
+          "question_id": "NS-S01",
+          "display_text": "最近有没有摔倒、车祸、撞伤，或者脖子被突然甩了一下？",
+          "fact_key": "neck_trauma/whiplash_history",
+          "fact_keys": [
+            "neck_trauma",
+            "whiplash_history"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-S02",
+          "display_text": "最近有没有新出现，或者越来越明显的手臂、手指没力？",
+          "fact_key": "upper_limb_weakness/progressive_upper_limb_weakness",
+          "fact_keys": [
+            "upper_limb_weakness",
+            "progressive_upper_limb_weakness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": true,
+          "followup_question_ids": [
+            "NS-F01",
+            "NS-F02"
+          ],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": "比如拿东西容易掉、拧毛巾明显没力、抬手比以前困难。"
+        },
+        {
+          "question_id": "NS-S03",
+          "display_text": "最近双手有没有明显变笨，比如扣扣子、拿筷子、写字比以前困难？",
+          "fact_key": "hand_clumsiness",
+          "fact_keys": [
+            "hand_clumsiness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [
+            "NS-F03"
+          ],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-S04",
+          "display_text": "最近有没有突然出现走路发飘、站不稳，或者双腿不听使唤？",
+          "fact_key": "gait_instability/possible_cervical_cord_signal",
+          "fact_keys": [
+            "gait_instability",
+            "possible_cervical_cord_signal"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-S05",
+          "display_text": "肩膀或手臂不舒服时，有没有同时出现胸口发紧、喘不过气、出冷汗或恶心？",
+          "fact_key": "chest_discomfort/shortness_of_breath/cold_sweat/nausea",
+          "fact_keys": [
+            "chest_discomfort",
+            "shortness_of_breath",
+            "cold_sweat",
+            "nausea"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-S06",
+          "display_text": "最近有没有突然出现看东西重影、说话含糊、脸歪，或者一边手脚突然没力？",
+          "fact_key": "sudden_visual_change/speech_difficulty/facial_asymmetry/sudden_unilateral_weakness",
+          "fact_keys": [
+            "sudden_visual_change",
+            "speech_difficulty",
+            "facial_asymmetry",
+            "sudden_unilateral_weakness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        }
+      ],
+      "followup_questions": [
+        {
+          "question_id": "NS-F01",
+          "display_text": "没力主要在左边、右边，还是两边？",
+          "fact_key": "upper_limb_weakness_laterality",
+          "fact_keys": [
+            "upper_limb_weakness_laterality"
+          ],
+          "answer_options": [
+            {
+              "code": "left",
+              "label": "左边",
+              "order": 1
+            },
+            {
+              "code": "right",
+              "label": "右边",
+              "order": 2
+            },
+            {
+              "code": "bilateral",
+              "label": "两边",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 21,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-F02",
+          "display_text": "这种没力是突然出现，还是越来越明显？",
+          "fact_key": "upper_limb_weakness_progression",
+          "fact_keys": [
+            "upper_limb_weakness_progression"
+          ],
+          "answer_options": [
+            {
+              "code": "sudden",
+              "label": "突然出现",
+              "order": 1
+            },
+            {
+              "code": "worsening",
+              "label": "越来越明显",
+              "order": 2
+            },
+            {
+              "code": "stable",
+              "label": "一直差不多",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 22,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-F03",
+          "display_text": "双手变笨时，有没有同时出现走路不稳或腿发飘？",
+          "fact_key": "hand_clumsiness_with_gait_change",
+          "fact_keys": [
+            "hand_clumsiness_with_gait_change"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 31,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        }
+      ],
+      "background_questions": [],
+      "common_inquiry": [
+        {
+          "question_id": "NS-D01",
+          "display_text": "最不舒服的是哪里？",
+          "fact_key": "primary_pain_location",
+          "fact_keys": [
+            "primary_pain_location"
+          ],
+          "answer_options": [
+            {
+              "code": "posterior_neck",
+              "label": "后颈",
+              "order": 1
+            },
+            {
+              "code": "one_side_neck",
+              "label": "颈部一侧",
+              "order": 2
+            },
+            {
+              "code": "shoulder",
+              "label": "肩膀",
+              "order": 3
+            },
+            {
+              "code": "medial_scapula",
+              "label": "肩胛骨内侧",
+              "order": 4
+            },
+            {
+              "code": "upper_arm",
+              "label": "上臂",
+              "order": 5
+            },
+            {
+              "code": "forearm",
+              "label": "前臂",
+              "order": 6
+            },
+            {
+              "code": "hand",
+              "label": "手",
+              "order": 7
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 8
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 201,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D02",
+          "display_text": "主要是哪一边？",
+          "fact_key": "laterality",
+          "fact_keys": [
+            "laterality"
+          ],
+          "answer_options": [
+            {
+              "code": "left",
+              "label": "左边",
+              "order": 1
+            },
+            {
+              "code": "right",
+              "label": "右边",
+              "order": 2
+            },
+            {
+              "code": "bilateral",
+              "label": "两边",
+              "order": 3
+            },
+            {
+              "code": "midline",
+              "label": "中间",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 202,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D03",
+          "display_text": "这次不舒服是怎么开始的？",
+          "fact_key": "onset_trigger",
+          "fact_keys": [
+            "onset_trigger"
+          ],
+          "answer_options": [
+            {
+              "code": "after_sleep",
+              "label": "睡醒后",
+              "order": 1
+            },
+            {
+              "code": "after_screen_time",
+              "label": "低头久坐后",
+              "order": 2
+            },
+            {
+              "code": "after_computer_phone",
+              "label": "用电脑或手机后",
+              "order": 3
+            },
+            {
+              "code": "after_lifting",
+              "label": "搬东西后",
+              "order": 4
+            },
+            {
+              "code": "after_exercise",
+              "label": "运动后",
+              "order": 5
+            },
+            {
+              "code": "after_cold",
+              "label": "受凉后",
+              "order": 6
+            },
+            {
+              "code": "no_clear_trigger",
+              "label": "没有明显原因",
+              "order": 7
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 203,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D04",
+          "display_text": "转头、低头或抬头时，会不会更不舒服？",
+          "fact_key": "neck_motion_relation",
+          "fact_keys": [
+            "neck_motion_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "turn_left",
+              "label": "转左边明显",
+              "order": 1
+            },
+            {
+              "code": "turn_right",
+              "label": "转右边明显",
+              "order": 2
+            },
+            {
+              "code": "look_down",
+              "label": "低头明显",
+              "order": 3
+            },
+            {
+              "code": "look_up",
+              "label": "抬头明显",
+              "order": 4
+            },
+            {
+              "code": "all_similar",
+              "label": "都差不多",
+              "order": 5
+            },
+            {
+              "code": "no_relation",
+              "label": "没影响",
+              "order": 6
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 204,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D05",
+          "display_text": "不舒服会不会从颈肩往手臂或手指延伸？",
+          "fact_key": "upper_limb_spread_path",
+          "fact_keys": [
+            "upper_limb_spread_path"
+          ],
+          "answer_options": [
+            {
+              "code": "none",
+              "label": "不会",
+              "order": 1
+            },
+            {
+              "code": "to_upper_arm",
+              "label": "到上臂",
+              "order": 2
+            },
+            {
+              "code": "to_forearm",
+              "label": "到前臂",
+              "order": 3
+            },
+            {
+              "code": "to_hand",
+              "label": "到手",
+              "order": 4
+            },
+            {
+              "code": "to_fingers",
+              "label": "到手指",
+              "order": 5
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 6
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 205,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D06",
+          "display_text": "如果有手麻，主要麻在哪里？",
+          "fact_key": "upper_limb_numbness_distribution",
+          "fact_keys": [
+            "upper_limb_numbness_distribution"
+          ],
+          "answer_options": [
+            {
+              "code": "thumb_side",
+              "label": "大拇指一侧",
+              "order": 1
+            },
+            {
+              "code": "little_finger_side",
+              "label": "小拇指一侧",
+              "order": 2
+            },
+            {
+              "code": "palm",
+              "label": "手掌",
+              "order": 3
+            },
+            {
+              "code": "dorsum_hand",
+              "label": "手背",
+              "order": 4
+            },
+            {
+              "code": "whole_hand",
+              "label": "整只手",
+              "order": 5
+            },
+            {
+              "code": "forearm",
+              "label": "前臂",
+              "order": 6
+            },
+            {
+              "code": "none",
+              "label": "没有麻",
+              "order": 7
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 206,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D07",
+          "display_text": "抬手、举高手臂或把手放到背后时，会不会加重？",
+          "fact_key": "shoulder_motion_relation",
+          "fact_keys": [
+            "shoulder_motion_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "raise_arm",
+              "label": "抬手加重",
+              "order": 1
+            },
+            {
+              "code": "hand_behind_back",
+              "label": "手放背后加重",
+              "order": 2
+            },
+            {
+              "code": "arm_down",
+              "label": "放下手反而加重",
+              "order": 3
+            },
+            {
+              "code": "no_relation",
+              "label": "没明显关系",
+              "order": 4
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 207,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "NS-D08",
+          "display_text": "目前最影响什么？",
+          "fact_key": "functional_impact",
+          "fact_keys": [
+            "functional_impact"
+          ],
+          "answer_options": [
+            {
+              "code": "sleep",
+              "label": "睡觉",
+              "order": 1
+            },
+            {
+              "code": "turn_head",
+              "label": "转头",
+              "order": 2
+            },
+            {
+              "code": "raise_arm",
+              "label": "抬手",
+              "order": 3
+            },
+            {
+              "code": "dress",
+              "label": "穿衣",
+              "order": 4
+            },
+            {
+              "code": "hold_objects",
+              "label": "拿东西",
+              "order": 5
+            },
+            {
+              "code": "desk_work",
+              "label": "久坐工作",
+              "order": 6
+            },
+            {
+              "code": "minimal",
+              "label": "基本不影响",
+              "order": 7
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 208,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        }
+      ]
+    },
+    "chest_back": {
+      "label": "胸背部",
+      "description": "胸口、肋骨周围、胸椎、肩胛间、上背",
+      "priority_questions": [
+        {
+          "question_id": "CB-S01",
+          "display_text": "现在有没有胸口发紧、压着痛，或者像被东西勒住一样？",
+          "fact_key": "chest_pressure/chest_tightness",
+          "fact_keys": [
+            "chest_pressure",
+            "chest_tightness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-S02",
+          "display_text": "胸背不舒服时，有没有喘不过气、出冷汗、恶心或头晕？",
+          "fact_key": "shortness_of_breath/cold_sweat/nausea/lightheadedness",
+          "fact_keys": [
+            "shortness_of_breath",
+            "cold_sweat",
+            "nausea",
+            "lightheadedness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-S03",
+          "display_text": "疼痛有没有突然非常厉害，像撕裂一样，从胸口一直到背部？",
+          "fact_key": "sudden_severe_chest_back_pain/tearing_pain_description",
+          "fact_keys": [
+            "sudden_severe_chest_back_pain",
+            "tearing_pain_description"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-S04",
+          "display_text": "最近有没有晕倒、差点晕倒，或者心跳突然特别乱？",
+          "fact_key": "syncope/near_syncope/palpitation",
+          "fact_keys": [
+            "syncope",
+            "near_syncope",
+            "palpitation"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-S05",
+          "display_text": "最近有没有摔倒、撞伤胸背部，或者呼吸时痛得很明显？",
+          "fact_key": "chest_back_trauma/pleuritic_pain",
+          "fact_keys": [
+            "chest_back_trauma",
+            "pleuritic_pain"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-S06",
+          "display_text": "有没有发热、咳嗽、喘，或者整个人明显不舒服？",
+          "fact_key": "fever/cough/breathlessness/systemic_unwell",
+          "fact_keys": [
+            "fever",
+            "cough",
+            "breathlessness",
+            "systemic_unwell"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        }
+      ],
+      "followup_questions": [],
+      "background_questions": [],
+      "common_inquiry": [
+        {
+          "question_id": "CB-D01",
+          "display_text": "最不舒服的是哪里？",
+          "fact_key": "primary_pain_location",
+          "fact_keys": [
+            "primary_pain_location"
+          ],
+          "answer_options": [
+            {
+              "code": "mid_chest",
+              "label": "胸口中间",
+              "order": 1
+            },
+            {
+              "code": "one_side_chest",
+              "label": "胸口一侧",
+              "order": 2
+            },
+            {
+              "code": "rib_side",
+              "label": "肋骨旁",
+              "order": 3
+            },
+            {
+              "code": "between_scapulae",
+              "label": "两肩胛骨之间",
+              "order": 4
+            },
+            {
+              "code": "upper_back",
+              "label": "上背",
+              "order": 5
+            },
+            {
+              "code": "one_side_back",
+              "label": "背部一侧",
+              "order": 6
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 7
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 201,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D02",
+          "display_text": "这种不舒服更像哪一种？",
+          "fact_key": "symptom_quality",
+          "fact_keys": [
+            "symptom_quality"
+          ],
+          "answer_options": [
+            {
+              "code": "sore",
+              "label": "酸",
+              "order": 1
+            },
+            {
+              "code": "distending",
+              "label": "胀",
+              "order": 2
+            },
+            {
+              "code": "tight",
+              "label": "紧",
+              "order": 3
+            },
+            {
+              "code": "stabbing",
+              "label": "刺",
+              "order": 4
+            },
+            {
+              "code": "pressure",
+              "label": "压着不舒服",
+              "order": 5
+            },
+            {
+              "code": "burning",
+              "label": "烧灼感",
+              "order": 6
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 7
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 202,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D03",
+          "display_text": "转身、抬手或伸懒腰时，会不会更明显？",
+          "fact_key": "movement_relation",
+          "fact_keys": [
+            "movement_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 203,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D04",
+          "display_text": "深呼吸、咳嗽或打喷嚏时，会不会更痛？",
+          "fact_key": "breathing_cough_relation",
+          "fact_keys": [
+            "breathing_cough_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 204,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D05",
+          "display_text": "按到某个地方时，能不能按出同样的不舒服？",
+          "fact_key": "reproducible_with_pressure",
+          "fact_keys": [
+            "reproducible_with_pressure"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 205,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D06",
+          "display_text": "走快、爬楼或用力时，会不会更明显？",
+          "fact_key": "exertional_relation",
+          "fact_keys": [
+            "exertional_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 206,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D07",
+          "display_text": "每次大概持续多久？",
+          "fact_key": "episode_duration",
+          "fact_keys": [
+            "episode_duration"
+          ],
+          "answer_options": [
+            {
+              "code": "seconds",
+              "label": "几秒",
+              "order": 1
+            },
+            {
+              "code": "minutes",
+              "label": "几分钟",
+              "order": 2
+            },
+            {
+              "code": "over_30min",
+              "label": "半小时以上",
+              "order": 3
+            },
+            {
+              "code": "continuous",
+              "label": "一直都在",
+              "order": 4
+            },
+            {
+              "code": "recurrent",
+              "label": "反复出现",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 207,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "CB-D08",
+          "display_text": "停下来休息或换姿势后，会不会轻一点？",
+          "fact_key": "relieved_by_rest_or_position",
+          "fact_keys": [
+            "relieved_by_rest_or_position"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 208,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        }
+      ]
+    },
+    "knee_ankle_foot": {
+      "label": "膝踝足",
+      "description": "膝盖、小腿、脚踝、脚背、脚底、脚跟、脚趾",
+      "priority_questions": [
+        {
+          "question_id": "KA-S01",
+          "display_text": "最近有没有扭伤、摔倒或撞伤，而且现在不能正常踩地走路？",
+          "fact_key": "lower_limb_trauma/unable_to_bear_weight",
+          "fact_keys": [
+            "lower_limb_trauma",
+            "unable_to_bear_weight"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-S02",
+          "display_text": "膝盖或脚踝有没有突然肿得很厉害，或者看起来变形了？",
+          "fact_key": "severe_swelling/visible_deformity",
+          "fact_keys": [
+            "severe_swelling",
+            "visible_deformity"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-S03",
+          "display_text": "膝盖或脚踝是不是明显发红、发烫，同时还有发热或发冷？",
+          "fact_key": "hot_red_joint/fever/infection_signal",
+          "fact_keys": [
+            "hot_red_joint",
+            "fever",
+            "infection_signal"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-S04",
+          "display_text": "最近有没有一边小腿突然肿起来、疼、发热，明显比另一边粗？",
+          "fact_key": "unilateral_calf_swelling/calf_pain/local_warmth",
+          "fact_keys": [
+            "unilateral_calf_swelling",
+            "calf_pain",
+            "local_warmth"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [
+            "KA-F01",
+            "KA-F02",
+            "KA-F03"
+          ],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-S05",
+          "display_text": "脚有没有突然发白、发凉、很麻，或者完全使不上力？",
+          "fact_key": "cold_pale_foot/sudden_foot_numbness/foot_weakness",
+          "fact_keys": [
+            "cold_pale_foot",
+            "sudden_foot_numbness",
+            "foot_weakness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-S06",
+          "display_text": "不舒服的地方有没有伤口、流脓，或者红肿范围越来越大？",
+          "fact_key": "open_wound/purulent_discharge/spreading_redness",
+          "fact_keys": [
+            "open_wound",
+            "purulent_discharge",
+            "spreading_redness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        }
+      ],
+      "followup_questions": [
+        {
+          "question_id": "KA-F01",
+          "display_text": "最近有没有做过手术、住院，或者长时间坐车、坐飞机？",
+          "fact_key": "recent_surgery/recent_hospitalization/prolonged_immobility",
+          "fact_keys": [
+            "recent_surgery",
+            "recent_hospitalization",
+            "prolonged_immobility"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 41,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-F02",
+          "display_text": "现在是否怀孕，或者刚生完宝宝不久？",
+          "fact_key": "pregnancy/postpartum_status",
+          "fact_keys": [
+            "pregnancy",
+            "postpartum_status"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 42,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-F03",
+          "display_text": "小腿肿痛时，有没有同时胸口不舒服或喘不过气？",
+          "fact_key": "chest_discomfort/shortness_of_breath",
+          "fact_keys": [
+            "chest_discomfort",
+            "shortness_of_breath"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 43,
+          "enabled": true,
+          "source_layer": "followup",
+          "helper_text": ""
+        }
+      ],
+      "background_questions": [],
+      "common_inquiry": [
+        {
+          "question_id": "KA-D01",
+          "display_text": "最不舒服的是哪里？",
+          "fact_key": "primary_pain_location",
+          "fact_keys": [
+            "primary_pain_location"
+          ],
+          "answer_options": [
+            {
+              "code": "anterior_knee",
+              "label": "膝盖前面",
+              "order": 1
+            },
+            {
+              "code": "medial_knee",
+              "label": "膝盖里面",
+              "order": 2
+            },
+            {
+              "code": "lateral_knee",
+              "label": "膝盖外面",
+              "order": 3
+            },
+            {
+              "code": "posterior_knee",
+              "label": "膝盖后面",
+              "order": 4
+            },
+            {
+              "code": "calf",
+              "label": "小腿",
+              "order": 5
+            },
+            {
+              "code": "ankle",
+              "label": "脚踝",
+              "order": 6
+            },
+            {
+              "code": "dorsum_foot",
+              "label": "脚背",
+              "order": 7
+            },
+            {
+              "code": "sole",
+              "label": "脚底",
+              "order": 8
+            },
+            {
+              "code": "heel",
+              "label": "脚跟",
+              "order": 9
+            },
+            {
+              "code": "toes",
+              "label": "脚趾",
+              "order": 10
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 201,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D02",
+          "display_text": "这次不舒服是怎么开始的？",
+          "fact_key": "onset_trigger",
+          "fact_keys": [
+            "onset_trigger"
+          ],
+          "answer_options": [
+            {
+              "code": "twist",
+              "label": "扭了一下",
+              "order": 1
+            },
+            {
+              "code": "after_exercise",
+              "label": "跑步或运动后",
+              "order": 2
+            },
+            {
+              "code": "after_walking",
+              "label": "走路多了",
+              "order": 3
+            },
+            {
+              "code": "after_standing",
+              "label": "久站后",
+              "order": 4
+            },
+            {
+              "code": "after_sleep",
+              "label": "睡醒后",
+              "order": 5
+            },
+            {
+              "code": "no_clear_trigger",
+              "label": "没有明显原因",
+              "order": 6
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 202,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D03",
+          "display_text": "有没有肿？",
+          "fact_key": "swelling_degree",
+          "fact_keys": [
+            "swelling_degree"
+          ],
+          "answer_options": [
+            {
+              "code": "marked",
+              "label": "明显肿",
+              "order": 1
+            },
+            {
+              "code": "mild",
+              "label": "有一点肿",
+              "order": 2
+            },
+            {
+              "code": "none",
+              "label": "没肿",
+              "order": 3
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 203,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D04",
+          "display_text": "膝盖有没有突然卡住、站立时打软，或者弯不了、伸不直？",
+          "fact_key": "joint_locking/joint_giving_way/restricted_motion",
+          "fact_keys": [
+            "joint_locking",
+            "joint_giving_way",
+            "restricted_motion"
+          ],
+          "answer_options": [
+            {
+              "code": "locking",
+              "label": "突然卡住",
+              "order": 1
+            },
+            {
+              "code": "giving_way",
+              "label": "站立时打软",
+              "order": 2
+            },
+            {
+              "code": "cannot_bend",
+              "label": "弯不了",
+              "order": 3
+            },
+            {
+              "code": "cannot_straighten",
+              "label": "伸不直",
+              "order": 4
+            },
+            {
+              "code": "none",
+              "label": "都没有",
+              "order": 5
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 204,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D05",
+          "display_text": "什么动作最容易不舒服？",
+          "fact_key": "aggravating_factors",
+          "fact_keys": [
+            "aggravating_factors"
+          ],
+          "answer_options": [
+            {
+              "code": "walking",
+              "label": "走路",
+              "order": 1
+            },
+            {
+              "code": "upstairs",
+              "label": "上楼",
+              "order": 2
+            },
+            {
+              "code": "downstairs",
+              "label": "下楼",
+              "order": 3
+            },
+            {
+              "code": "squat_stand",
+              "label": "蹲起",
+              "order": 4
+            },
+            {
+              "code": "running",
+              "label": "跑步",
+              "order": 5
+            },
+            {
+              "code": "long_standing",
+              "label": "站久",
+              "order": 6
+            },
+            {
+              "code": "first_steps",
+              "label": "刚起床前几步",
+              "order": 7
+            },
+            {
+              "code": "no_pattern",
+              "label": "没明显规律",
+              "order": 8
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 205,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D06",
+          "display_text": "如果是脚底或脚跟不舒服，哪种情况最明显？",
+          "fact_key": "foot_heel_pattern",
+          "fact_keys": [
+            "foot_heel_pattern"
+          ],
+          "answer_options": [
+            {
+              "code": "first_step_morning",
+              "label": "早晨第一脚最明显",
+              "order": 1
+            },
+            {
+              "code": "after_long_walk",
+              "label": "走久后明显",
+              "order": 2
+            },
+            {
+              "code": "after_long_stand",
+              "label": "站久后明显",
+              "order": 3
+            },
+            {
+              "code": "continuous",
+              "label": "一直都不舒服",
+              "order": 4
+            },
+            {
+              "code": "not_applicable",
+              "label": "不适用",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 206,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D07",
+          "display_text": "如果有麻，主要麻在哪里？",
+          "fact_key": "lower_limb_numbness_distribution",
+          "fact_keys": [
+            "lower_limb_numbness_distribution"
+          ],
+          "answer_options": [
+            {
+              "code": "dorsum_foot",
+              "label": "脚背麻",
+              "order": 1
+            },
+            {
+              "code": "sole",
+              "label": "脚底麻",
+              "order": 2
+            },
+            {
+              "code": "toes",
+              "label": "脚趾麻",
+              "order": 3
+            },
+            {
+              "code": "calf",
+              "label": "小腿麻",
+              "order": 4
+            },
+            {
+              "code": "none",
+              "label": "没有麻",
+              "order": 5
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 207,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "KA-D08",
+          "display_text": "现在走路受影响吗？",
+          "fact_key": "walking_impact",
+          "fact_keys": [
+            "walking_impact"
+          ],
+          "answer_options": [
+            {
+              "code": "normal",
+              "label": "能正常走",
+              "order": 1
+            },
+            {
+              "code": "painful",
+              "label": "能走但会痛",
+              "order": 2
+            },
+            {
+              "code": "limping",
+              "label": "明显跛行",
+              "order": 3
+            },
+            {
+              "code": "cannot_bear_weight",
+              "label": "不能正常踩地",
+              "order": 4
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 208,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        }
+      ]
+    },
+    "head_neck": {
+      "label": "头颈",
+      "description": "头部、后脑勺、太阳穴、头顶、颈部连头部",
+      "priority_questions": [
+        {
+          "question_id": "HN-S01",
+          "display_text": "这次头痛是不是突然一下子非常厉害，是以前从来没有过的？",
+          "fact_key": "sudden_severe_headache/worst_ever_headache",
+          "fact_keys": [
+            "sudden_severe_headache",
+            "worst_ever_headache"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-S02",
+          "display_text": "有没有突然出现脸歪、说话不清，或者一边手脚没力、发麻？",
+          "fact_key": "facial_asymmetry/speech_difficulty/unilateral_weakness/unilateral_numbness",
+          "fact_keys": [
+            "facial_asymmetry",
+            "speech_difficulty",
+            "unilateral_weakness",
+            "unilateral_numbness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-S03",
+          "display_text": "有没有突然看不清、看东西重影，或者突然走不稳？",
+          "fact_key": "sudden_visual_change/diplopia/sudden_balance_problem",
+          "fact_keys": [
+            "sudden_visual_change",
+            "diplopia",
+            "sudden_balance_problem"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-S04",
+          "display_text": "有没有晕倒、抽搐、意识不清，或者别人叫你反应很慢？",
+          "fact_key": "loss_of_consciousness/seizure/confusion/reduced_responsiveness",
+          "fact_keys": [
+            "loss_of_consciousness",
+            "seizure",
+            "confusion",
+            "reduced_responsiveness"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-S05",
+          "display_text": "有没有发高烧，同时脖子僵硬得很难低头，或者特别怕光？",
+          "fact_key": "high_fever/neck_stiffness/photophobia",
+          "fact_keys": [
+            "high_fever",
+            "neck_stiffness",
+            "photophobia"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-S06",
+          "display_text": "最近有没有撞到头、摔倒，或者脖子受到明显外力？",
+          "fact_key": "recent_head_injury/recent_neck_injury",
+          "fact_keys": [
+            "recent_head_injury",
+            "recent_neck_injury"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "hard",
+          "confirm_on_yes": true,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "safety",
+          "helper_text": ""
+        }
+      ],
+      "followup_questions": [],
+      "background_questions": [],
+      "common_inquiry": [
+        {
+          "question_id": "HN-D01",
+          "display_text": "头部最不舒服的是哪里？",
+          "fact_key": "headache_location",
+          "fact_keys": [
+            "headache_location"
+          ],
+          "answer_options": [
+            {
+              "code": "forehead",
+              "label": "前额",
+              "order": 1
+            },
+            {
+              "code": "temple",
+              "label": "太阳穴",
+              "order": 2
+            },
+            {
+              "code": "vertex",
+              "label": "头顶",
+              "order": 3
+            },
+            {
+              "code": "occiput",
+              "label": "后脑勺",
+              "order": 4
+            },
+            {
+              "code": "one_side",
+              "label": "一侧头部",
+              "order": 5
+            },
+            {
+              "code": "whole_head",
+              "label": "整个头",
+              "order": 6
+            },
+            {
+              "code": "from_neck",
+              "label": "从颈部往头上走",
+              "order": 7
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 201,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D02",
+          "display_text": "这种不舒服更像哪一种？",
+          "fact_key": "headache_quality",
+          "fact_keys": [
+            "headache_quality"
+          ],
+          "answer_options": [
+            {
+              "code": "band_like",
+              "label": "紧箍感",
+              "order": 1
+            },
+            {
+              "code": "distending",
+              "label": "胀",
+              "order": 2
+            },
+            {
+              "code": "throbbing",
+              "label": "跳着痛",
+              "order": 3
+            },
+            {
+              "code": "stabbing",
+              "label": "针扎样",
+              "order": 4
+            },
+            {
+              "code": "heavy",
+              "label": "沉重",
+              "order": 5
+            },
+            {
+              "code": "uncertain",
+              "label": "说不清",
+              "order": 6
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 202,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D03",
+          "display_text": "大概多久出现一次？",
+          "fact_key": "headache_frequency",
+          "fact_keys": [
+            "headache_frequency"
+          ],
+          "answer_options": [
+            {
+              "code": "first",
+              "label": "第一次出现",
+              "order": 1
+            },
+            {
+              "code": "occasional",
+              "label": "偶尔",
+              "order": 2
+            },
+            {
+              "code": "weekly",
+              "label": "每周几次",
+              "order": 3
+            },
+            {
+              "code": "daily",
+              "label": "几乎每天",
+              "order": 4
+            },
+            {
+              "code": "years",
+              "label": "反复很多年",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 203,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D04",
+          "display_text": "每次大概持续多久？",
+          "fact_key": "headache_duration",
+          "fact_keys": [
+            "headache_duration"
+          ],
+          "answer_options": [
+            {
+              "code": "minutes",
+              "label": "几分钟",
+              "order": 1
+            },
+            {
+              "code": "under_1h",
+              "label": "1小时以内",
+              "order": 2
+            },
+            {
+              "code": "half_day",
+              "label": "半天",
+              "order": 3
+            },
+            {
+              "code": "whole_day",
+              "label": "一整天",
+              "order": 4
+            },
+            {
+              "code": "days",
+              "label": "持续好几天",
+              "order": 5
+            }
+          ],
+          "answer_type": "single",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 204,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D05",
+          "display_text": "头痛时有没有恶心、想吐、怕亮光或怕声音？",
+          "fact_key": "headache_associated_symptoms",
+          "fact_keys": [
+            "headache_associated_symptoms"
+          ],
+          "answer_options": [
+            {
+              "code": "nausea",
+              "label": "恶心",
+              "order": 1
+            },
+            {
+              "code": "vomiting",
+              "label": "想吐",
+              "order": 2
+            },
+            {
+              "code": "photophobia",
+              "label": "怕亮光",
+              "order": 3
+            },
+            {
+              "code": "phonophobia",
+              "label": "怕声音",
+              "order": 4
+            },
+            {
+              "code": "none",
+              "label": "都没有",
+              "order": 5
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 205,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D06",
+          "display_text": "低头久了、转头或肩颈紧时，头痛会不会更明显？",
+          "fact_key": "neck_related_headache",
+          "fact_keys": [
+            "neck_related_headache"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 206,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D07",
+          "display_text": "最近是否睡得少、熬夜、压力大或情绪紧张？",
+          "fact_key": "sleep_stress_relation",
+          "fact_keys": [
+            "sleep_stress_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "sleep_deprivation",
+              "label": "睡得少",
+              "order": 1
+            },
+            {
+              "code": "late_night",
+              "label": "熬夜",
+              "order": 2
+            },
+            {
+              "code": "stress",
+              "label": "压力大",
+              "order": 3
+            },
+            {
+              "code": "tension",
+              "label": "情绪紧张",
+              "order": 4
+            },
+            {
+              "code": "no_relation",
+              "label": "没明显关系",
+              "order": 5
+            }
+          ],
+          "answer_type": "multi",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 207,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        },
+        {
+          "question_id": "HN-D08",
+          "display_text": "头痛是否经常在月经前后出现？",
+          "fact_key": "menstrual_relation",
+          "fact_keys": [
+            "menstrual_relation"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "none",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 208,
+          "enabled": true,
+          "source_layer": "detail",
+          "helper_text": ""
+        }
+      ]
+    },
+    "general": {
+      "label": "通用背景",
+      "description": "所有部位共用背景信息",
+      "priority_questions": [],
+      "followup_questions": [],
+      "background_questions": [
+        {
+          "question_id": "G-B01",
+          "display_text": "以前有没有得过肿瘤？",
+          "fact_key": "cancer_history",
+          "fact_keys": [
+            "cancer_history"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 1,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "G-B02",
+          "display_text": "有没有骨质疏松，或者以前轻轻摔一下就骨折过？",
+          "fact_key": "osteoporosis/fragility_fracture_history",
+          "fact_keys": [
+            "osteoporosis",
+            "fragility_fracture_history"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 2,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "G-B03",
+          "display_text": "有没有长期吃“防血栓”或“让血不容易凝住”的药？",
+          "fact_key": "anticoagulant_use",
+          "fact_keys": [
+            "anticoagulant_use"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 3,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": "不清楚可以选“不确定”。"
+        },
+        {
+          "question_id": "G-B04",
+          "display_text": "现在是否怀孕，或者刚生完宝宝不久？",
+          "fact_key": "pregnancy/postpartum_status",
+          "fact_keys": [
+            "pregnancy",
+            "postpartum_status"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 4,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "G-B05",
+          "display_text": "最近有没有做过手术、住院，或者连续坐车、坐飞机超过4小时？",
+          "fact_key": "recent_surgery/recent_hospitalization/prolonged_immobility",
+          "fact_keys": [
+            "recent_surgery",
+            "recent_hospitalization",
+            "prolonged_immobility"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 5,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        },
+        {
+          "question_id": "G-B06",
+          "display_text": "有没有糖尿病，而且脚上或腿上正好有伤口、红肿？",
+          "fact_key": "diabetes/lower_limb_wound",
+          "fact_keys": [
+            "diabetes",
+            "lower_limb_wound"
+          ],
+          "answer_options": [
+            {
+              "code": "yes",
+              "label": "有",
+              "order": 1
+            },
+            {
+              "code": "no",
+              "label": "没有",
+              "order": 2
+            },
+            {
+              "code": "uncertain",
+              "label": "不确定",
+              "order": 3
+            }
+          ],
+          "answer_type": "yes_no_uncertain",
+          "risk_level": "soft",
+          "confirm_on_yes": false,
+          "followup_question_ids": [],
+          "prefill_allowed": true,
+          "customer_visible": true,
+          "technician_visible": true,
+          "priority": 6,
+          "enabled": true,
+          "source_layer": "background",
+          "helper_text": ""
+        }
+      ],
+      "common_inquiry": []
+    }
+  }
+}

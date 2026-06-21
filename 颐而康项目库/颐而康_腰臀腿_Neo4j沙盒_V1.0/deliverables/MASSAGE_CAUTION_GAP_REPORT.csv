@@ -1,0 +1,6 @@
+region_key,region_label,currently_mapped,total_link_csv_rows,csv_trigger_point_count,unmapped_trigger_points,gap_note,recommendation
+head_neck,头颈,5,24,10,5,"未挂接触发点: digastric, orbicularis_oculi, pterygoid_lateral, pterygoid_medial, temporalis...",补挂 5 个触发点
+neck_shoulder_arm,颈肩臂,5,22,9,4,"未挂接触发点: infraspinatus, levator_scapulae, rhomboids, trapezius...",补挂 4 个触发点
+chest_back,胸背,4,10,4,0,全部已挂接,无需补
+low_back_leg,腰臀腿,3,9,3,0,全部已挂接,无需补
+knee_ankle_foot,膝踝足,4,11,4,0,全部已挂接,无需补

@@ -1,0 +1,126 @@
+excel_fact_key,status,production_equivalent,in_production_config,in_hard_fact_keys,in_onset_keys,body_regions,question_layers,import_action
+aggravating_factors,当前缺失,,否,否,否,knee_ankle_foot;low_back_leg,detail,仅作为detail层透传
+anticoagulant_use,当前缺失,,否,否,否,general,background,仅作为detail层透传
+bowel_bladder_abnormality,已有可直接复用,bowel_bladder_abnormality,是,是,否,low_back_leg,safety,直接使用
+breathing_cough_relation,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+breathlessness,需映射（名称不同）,breathing_difficulty,否,否,否,chest_back,safety,映射为 breathing_difficulty
+calf_pain,需映射（名称不同）,fever,否,否,否,knee_ankle_foot,safety,映射为 fever
+cancer_history,已有可直接复用,cancer_history,是,是,否,general;low_back_leg,background,直接使用
+chest_back_trauma,需映射（名称不同）,major_trauma,否,否,否,chest_back,safety,映射为 major_trauma
+chest_discomfort,当前缺失,,否,否,否,knee_ankle_foot;neck_shoulder_arm,followup;safety,添加至HARD_FACT_KEYS
+chest_pressure,需映射（名称不同）,chest_pain,否,否,否,chest_back,safety,映射为 chest_pain
+chest_tightness,需映射（名称不同）,chest_pain,否,否,否,chest_back,safety,映射为 chest_pain
+chills,需映射（名称不同）,fever,否,否,否,low_back_leg,safety,映射为 fever
+cold_pale_foot,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+cold_sweat,需映射（名称不同）,fever,否,否,否,chest_back;neck_shoulder_arm,safety,映射为 fever
+confusion,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+cough,需映射（名称不同）,fever,否,否,否,chest_back,safety,映射为 fever
+diabetes,当前缺失,,否,否,否,general,background,仅作为detail层透传
+diplopia,需映射（名称不同）,vision_change,否,否,否,head_neck,safety,映射为 vision_change
+duration_category,当前缺失,,否,否,否,low_back_leg,detail,仅作为detail层透传
+episode_duration,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+exertional_relation,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+facial_asymmetry,需映射（名称不同）,speech_facial,否,否,否,head_neck;neck_shoulder_arm,safety,映射为 speech_facial
+fever,已有可直接复用,fever,是,是,否,chest_back;knee_ankle_foot;low_back_leg,safety,直接使用
+foot_heel_pattern,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+foot_weakness,需映射（名称不同）,progressive_weakness,否,否,否,knee_ankle_foot,safety,映射为 progressive_weakness
+fragility_fracture_history,当前缺失,,否,否,否,general,background,仅作为detail层透传
+functional_impact,当前缺失,,否,否,否,neck_shoulder_arm,detail,仅作为detail层透传
+gait_frequency,当前缺失,,否,否,否,low_back_leg,followup,仅作为detail层透传
+gait_instability,已有可直接复用,gait_instability,是,否,是,low_back_leg;neck_shoulder_arm,safety,直接使用
+gait_with_weakness_or_worsening_numbness,当前缺失,,否,否,否,low_back_leg,followup,仅作为detail层透传
+hand_clumsiness,需映射（名称不同）,dizziness_balance,否,否,否,neck_shoulder_arm,safety,映射为 dizziness_balance
+hand_clumsiness_with_gait_change,当前缺失,,否,否,否,neck_shoulder_arm,followup,仅作为detail层透传
+headache_associated_symptoms,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+headache_duration,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+headache_frequency,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+headache_location,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+headache_quality,已有可直接复用,headache_quality,是,否,否,head_neck,detail,直接使用
+high_fever,需映射（名称不同）,fever,否,否,否,head_neck,safety,映射为 fever
+hot_red_joint,需映射（名称不同）,fever,否,否,否,knee_ankle_foot,safety,映射为 fever
+infection_signal,需映射（名称不同）,fever,否,否,否,knee_ankle_foot,safety,映射为 fever
+joint_giving_way,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+joint_locking,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+laterality,当前缺失,,否,否,否,low_back_leg;neck_shoulder_arm,detail,仅作为detail层透传
+lightheadedness,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+local_warmth,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+loss_of_consciousness,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+lower_limb_numbness_distribution,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+lower_limb_trauma,需映射（名称不同）,major_trauma,否,否,否,knee_ankle_foot,safety,映射为 major_trauma
+lower_limb_weakness,需映射（名称不同）,progressive_weakness,否,否,否,low_back_leg,safety,映射为 progressive_weakness
+lower_limb_wound,当前缺失,,否,否,否,general,background,仅作为detail层透传
+major_trauma,已有可直接复用,major_trauma,是,是,否,low_back_leg,safety,直接使用
+menstrual_relation,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+movement_relation,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+nausea,当前缺失,,否,否,否,chest_back;neck_shoulder_arm,safety,添加至HARD_FACT_KEYS
+near_syncope,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+neck_motion_relation,当前缺失,,否,否,否,neck_shoulder_arm,detail,仅作为detail层透传
+neck_related_headache,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+neck_stiffness,需映射（名称不同）,fever,否,否,否,head_neck,safety,映射为 fever
+neck_trauma,已有可直接复用,neck_trauma,是,否,否,neck_shoulder_arm,safety,直接使用
+new_incontinence,当前缺失,,否,否,否,low_back_leg,safety,添加至HARD_FACT_KEYS
+numbness_distribution,当前缺失,,否,否,否,low_back_leg,detail,仅作为detail层透传
+onset_trigger,当前缺失,,否,否,否,knee_ankle_foot;low_back_leg;neck_shoulder_arm,detail,仅作为detail层透传
+open_wound,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+osteoporosis,当前缺失,,否,否,否,general,background,仅作为detail层透传
+palpitation,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+photophobia,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+pleuritic_pain,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+possible_cervical_cord_signal,当前缺失,,否,否,否,neck_shoulder_arm,safety,添加至HARD_FACT_KEYS
+postpartum_status,当前缺失,,否,否,否,general;knee_ankle_foot,background;followup,仅作为detail层透传
+pregnancy,当前缺失,,否,否,否,general;knee_ankle_foot,background;followup,仅作为detail层透传
+primary_pain_location,当前缺失,,否,否,否,chest_back;knee_ankle_foot;low_back_leg;neck_shoulder_arm,detail,仅作为detail层透传
+progressive_spinal_pain,需映射（名称不同）,night_pain,否,否,否,low_back_leg,background,映射为 night_pain
+progressive_upper_limb_weakness,需映射（名称不同）,progressive_weakness,否,否,否,neck_shoulder_arm,safety,映射为 progressive_weakness
+progressive_weakness,已有可直接复用,progressive_weakness,是,否,是,low_back_leg,safety,直接使用
+prolonged_immobility,当前缺失,,否,否,否,general;knee_ankle_foot,background;followup,仅作为detail层透传
+purulent_discharge,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+recent_head_injury,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+recent_hospitalization,当前缺失,,否,否,否,general;knee_ankle_foot,background;followup,仅作为detail层透传
+recent_infection,需映射（名称不同）,fever,否,否,否,low_back_leg,safety,映射为 fever
+recent_neck_injury,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+recent_surgery,当前缺失,,否,否,否,general;knee_ankle_foot,background;followup,仅作为detail层透传
+reduced_responsiveness,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+relieved_by_rest_or_position,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+relieving_factors,当前缺失,,否,否,否,low_back_leg,detail,仅作为detail层透传
+reproducible_with_pressure,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+restricted_motion,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+saddle_sensory_change,需映射（名称不同）,perineal_numbness,否,否,否,low_back_leg,safety,映射为 perineal_numbness
+seizure,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+severe_swelling,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+shortness_of_breath,需映射（名称不同）,breathing_difficulty,否,否,否,chest_back;knee_ankle_foot;neck_shoulder_arm,followup;safety,映射为 breathing_difficulty
+shoulder_motion_relation,当前缺失,,否,否,否,neck_shoulder_arm,detail,仅作为detail层透传
+sleep_stress_relation,当前缺失,,否,否,否,head_neck,detail,仅作为detail层透传
+speech_difficulty,需映射（名称不同）,speech_facial,否,否,否,head_neck;neck_shoulder_arm,safety,映射为 speech_facial
+spreading_redness,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+sudden_balance_problem,需映射（名称不同）,vertigo,否,否,否,head_neck,safety,映射为 vertigo
+sudden_foot_numbness,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+sudden_inability_to_bear_weight,当前缺失,,否,否,否,low_back_leg,safety,添加至HARD_FACT_KEYS
+sudden_severe_chest_back_pain,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+sudden_severe_headache,需映射（名称不同）,severe_headache,否,否,否,head_neck,safety,映射为 severe_headache
+sudden_unilateral_weakness,当前缺失,,否,否,否,neck_shoulder_arm,safety,添加至HARD_FACT_KEYS
+sudden_visual_change,需映射（名称不同）,vision_change,否,否,否,head_neck;neck_shoulder_arm,safety,映射为 vision_change
+swelling_degree,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+symptom_quality,当前缺失,,否,否,否,chest_back,detail,仅作为detail层透传
+symptom_spread_path,当前缺失,,否,否,否,low_back_leg,detail,仅作为detail层透传
+syncope,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+systemic_unwell,需映射（名称不同）,fever,否,否,否,chest_back,safety,映射为 fever
+tearing_pain_description,当前缺失,,否,否,否,chest_back,safety,添加至HARD_FACT_KEYS
+unable_to_bear_weight,需映射（名称不同）,cannot_bear_weight,否,否,否,knee_ankle_foot,safety,映射为 cannot_bear_weight
+unexplained_weight_loss,需映射（名称不同）,weight_loss,否,否,否,low_back_leg,background,映射为 weight_loss
+unilateral_calf_swelling,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+unilateral_numbness,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+unilateral_weakness,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS
+unrelieved_night_pain,需映射（名称不同）,night_pain,否,否,否,low_back_leg,background,映射为 night_pain
+upper_limb_numbness_distribution,当前缺失,,否,否,否,neck_shoulder_arm,detail,仅作为detail层透传
+upper_limb_spread_path,当前缺失,,否,否,否,neck_shoulder_arm,detail,仅作为detail层透传
+upper_limb_weakness,需映射（名称不同）,progressive_weakness,否,否,否,neck_shoulder_arm,safety,映射为 progressive_weakness
+upper_limb_weakness_laterality,当前缺失,,否,否,否,neck_shoulder_arm,followup,仅作为detail层透传
+upper_limb_weakness_progression,当前缺失,,否,否,否,neck_shoulder_arm,followup,仅作为detail层透传
+urinary_retention,当前缺失,,否,否,否,low_back_leg,safety,添加至HARD_FACT_KEYS
+visible_deformity,当前缺失,,否,否,否,knee_ankle_foot,safety,添加至HARD_FACT_KEYS
+walking_impact,当前缺失,,否,否,否,knee_ankle_foot,detail,仅作为detail层透传
+weakness_laterality,当前缺失,,否,否,否,low_back_leg,followup,仅作为detail层透传
+weakness_progression,当前缺失,,否,否,否,low_back_leg,followup,仅作为detail层透传
+whiplash_history,需映射（名称不同）,major_trauma,否,否,否,neck_shoulder_arm,safety,映射为 major_trauma
+worst_ever_headache,当前缺失,,否,否,否,head_neck,safety,添加至HARD_FACT_KEYS

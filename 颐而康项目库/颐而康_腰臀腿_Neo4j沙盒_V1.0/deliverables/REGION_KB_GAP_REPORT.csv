@@ -1,0 +1,35 @@
+field_name,file_source,current_coverage,is_runtime_used,target_location,status,risk_notes
+priority_questions,app/static/config/safety_screen_questions.json,5/5 regions populated,Yes,前端 startSafetyScreen(),已可用,无
+background_questions,app/static/config/safety_screen_questions.json,5/5 regions populated,Yes,前端 startSafetyScreen(),已可用,无
+common_inquiry,app/static/config/safety_screen_questions.json,5/5 regions populated,No,前端待挂接（detail阶段）,已可用但未使用,前端common_inquiry尚未在UI渲染
+possible_structures,app/agent/schemas.py + response_builder.py,从图谱检索动态填充,Yes,技师端中列 tech-struct,已挂接,数据质量依赖图谱
+assessment_focus,app/agent/schemas.py + response_builder.py,从图谱 body_regions + symptoms 动态填充,Yes,技师端右列 tech-focus,已挂接,数据质量依赖图谱
+operation_focus,app/agent/schemas.py + response_builder.py,从图谱 disease_directions + prognosis 动态填充,Yes,技师端右列 tech-focus,已挂接,数据质量依赖图谱
+contraindication_reminders,app/agent/schemas.py + response_builder.py,仅全局 DANGEROUS_TECHNIQUES 列表（9项）,Yes,技师端中列 tech-cautions,已挂接但缺部位数据,不是解剖部位专用；非部位级
+review_required,app/agent/schemas.py + response_builder.py,从图谱 NEED_REVIEW + severity分层,Yes,技师端 tech-cautions,已挂接,数据质量依赖图谱
+stop_conditions,app/agent/schemas.py + PolicyDecision,从 PolicyDecision.stop_conditions 固定文本,Yes,技师端右列 tech-stop,已挂接但缺部位数据,非部位级
+trigger_point_images,app/agent/schemas.py + image_retriever,77 张触发点图含 canonical_key,Yes,技师端中列 tech-img,已挂接,body_region → canonical_key 映射已有但前端未按 region 过滤
+policy_decision (16 fields),knowledge_base/policy_engine.py,完整,Yes,全局 PolicyEngine,已挂接,禁止修改
+HARD_FACT_KEYS,app/main.py,仅5个: major_trauma/bowel_bladder/perineal_numbness/fever/cancer_history,Yes,/safety-screen endpoint,已挂接但缺口大,胸背/头颈/膝踝足 的 hard key 未识别
+ONSET_CONFIRM_KEYS,app/main.py,仅2个: progressive_weakness/gait_instability,Yes,/safety-screen endpoint,已挂接但仅腰臀腿用,其他部位的新 onset key 未添加
+DANGEROUS_TECHNIQUES,app/config.py,9项: 针刺/干针/小针刀/穴位注射/放血/正骨强扳/强牵引/骨折复位/脱位整复/药物处方,Yes,response_builder contraindication_reminders,已挂接,全局列表非部位级
+anatomical_region_cautions,不存在,完全缺失,No,技师端中列 tech-cautions,缺失需补,本轮需新建
+caution_title,不存在,完全缺失,No,技师端中列 tech-cautions 卡片标题,缺失需补,每个部位至少1条
+caution_text,不存在,完全缺失,No,技师端中列 tech-cautions 卡片内容,缺失需补,每个部位3-5条
+applicable_structure,不存在,完全缺失,No,技师端中列 tech-struct 关联,缺失需补,映射部位到解剖结构
+severity_level,不存在,完全缺失,No,caution 触发条件的 severity,缺失需补,P0/P1时不同展示规则
+blocked_when,不存在,完全缺失,No,caution 的阻断条件,缺失需补,定义何时不显示操作性建议
+stop_condition_link,不存在,完全缺失,No,caution 与 stop_condition 关联,缺失需补,部位级停止条件
+technician_visible,不存在,完全缺失,No,caution 显示权限,缺失需补,与 service_permission 联动
+customer_visible,不存在,完全缺失,No,caution 对顾客端可见性,缺失需补,通常为否
+image_body_region_filter,app/static/index.html（前端）,未实现按 selectedRegion 过滤图,No,技师端 tech-img 区域,未挂接,77张图可按部位分组
+chest_pain (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,胸痛需与心脏事件鉴别
+breathing_difficulty (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,呼吸困难可能危重
+severe_headache (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,突然剧烈头痛需排除脑血管事件
+speech_facial (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,言语不清需排除卒中
+vertigo (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,眩晕需排除中枢病变
+vision_change (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,视力变化需排除血管/神经
+cannot_bear_weight (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,无法负重需排除骨折
+arm_weakness (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,ONSET_CONFIRM_KEYS 待添加,缺失需补,手臂无力可能神经源性
+dizziness_balance (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,头晕不稳可能神经源性
+knee_locking (fact_key),app/static/config/safety_screen_questions.json,存在于问诊配置,No（后端未识别）,HARD_FACT_KEYS 待添加,缺失需补,膝盖卡住可能半月板/游离体
