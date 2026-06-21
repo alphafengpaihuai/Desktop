@@ -1,0 +1,22 @@
+region_key,region_label,caution_id,muscle_zh,caution_text,applicable_structure,technique_pathway,severity_level,source_trigger_point,source_body_region,technician_visible,customer_visible,data_source
+head_neck,头颈,CAU-HE-001,咬肌,急性外伤、张口受限明显、感染肿胀禁用。,咬肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P0,masseter,颌面,true,false,LINK_触发点肌骨联动.csv TML0007
+head_neck,头颈,CAU-HE-002,胸锁乳突肌,颈动脉区禁深压；头晕呕吐/神经症状阻断。,枕下肌群/头半棘肌/头夹肌/胸锁乳突肌后缘/上斜方肌/肩胛提肌；可伴枕大神经通路敏感。,以枕下肌群、头夹肌、上斜方肌轻柔松解；风池、天柱周围轻揉，不做强刺激。,P0,sternocleidomastoid,后枕/颈肩,true,false,LINK_触发点肌骨联动.csv TML0020
+head_neck,头颈,CAU-HE-003,后颈肌群,突发剧烈头痛、神经症状、外伤禁用。,枕下肌群/头半棘肌/头夹肌/胸锁乳突肌后缘/上斜方肌/肩胛提肌；可伴枕大神经通路敏感。,以枕下肌群、头夹肌、上斜方肌轻柔松解；风池、天柱周围轻揉，不做强刺激。,P0,posterior_cervical,后枕/颈肩,true,false,LINK_触发点肌骨联动.csv TML0026
+head_neck,头颈,CAU-HE-004,头夹肌/颈夹肌,头晕恶心、神经症状、外伤禁用。,枕下肌群/头半棘肌/头夹肌/胸锁乳突肌后缘/上斜方肌/肩胛提肌,以枕下肌群、头夹肌、上斜方肌轻柔松解；不做强刺激。,P0,splenius,后枕/颈肩,true,false,LINK_触发点肌骨联动.csv TML0031
+head_neck,头颈,CAU-HE-005,枕额肌,突发剧烈头痛、呕吐、神经症状禁门店处理。,额枕肌/颞肌/咬肌/枕下肌群/上斜方肌/肩胛提肌/胸锁乳突肌,轻柔头面部、颞肌、咬肌、枕下肌群、上斜方肌；配合肩颈舒缓，不强刺激。,P1,epicranius,头面/后枕,true,false,LINK_触发点肌骨联动.csv TML0001
+neck_shoulder_arm,颈肩臂,CAU-NE-001,斜角肌群,颈前外侧血管神经区禁深压；麻木无力需P1/P0。,斜角肌/胸小肌/锁骨下肌/上斜方肌/肩胛提肌；涉及臂丛/锁骨下血管通道,只能轻柔松斜角肌周边、胸小肌、肩胛带；不深压锁骨上窝/腋窝血管神经束。,P0,scalenes,颈肩/上肢,true,false,LINK_触发点肌骨联动.csv TML0017
+neck_shoulder_arm,颈肩臂,CAU-NE-002,胸大肌,胸痛胸闷、乳腺急性红肿、皮损禁用。,冈上肌腱/冈下肌/小圆肌/胸小肌/三角肌/前锯肌/斜方肌中下束,松胸小肌、冈下肌、小圆肌、三角肌后束、肩胛内侧缘；促进肩胛上旋/后倾。,P0,pectoralis_major,肩/胸,true,false,LINK_触发点肌骨联动.csv TML0048
+neck_shoulder_arm,颈肩臂,CAU-NE-003,肱二头肌,肩前急性疼痛、明显无力、外伤禁用。,肱二头肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P0,biceps_brachii,上肢/肩,true,false,LINK_触发点肌骨联动.csv TML0057
+neck_shoulder_arm,颈肩臂,CAU-NE-004,三角肌,急性外伤、抬臂明显无力需复核。,三角肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P1,deltoid,肩,true,false,LINK_触发点肌骨联动.csv TML0050
+neck_shoulder_arm,颈肩臂,CAU-NE-005,冈上肌,夜间痛、外展无力、外伤后疼痛需P1。,冈上肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P1,supraspinatus,肩,true,false,LINK_触发点肌骨联动.csv TML0052
+chest_back,胸背,CAU-CH-001,多裂肌/回旋肌,深部强压禁用；红旗先排除。,多裂肌/回旋肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P0,multifidus_rotatores,胸腰背/腰背,true,false,LINK_触发点肌骨联动.csv TML0029
+chest_back,胸背,CAU-CH-002,腰方肌,肾区叩痛、发热、血尿、外伤禁用。,竖脊肌/多裂肌/腰方肌/臀中肌/胸腰筋膜/背阔肌下部,大面积热敷；先松胸腰筋膜和竖脊肌，再松腰方肌/臀中肌；避免单点暴力深压。,P0,quadratus_lumborum,腰背/腰骶,true,false,LINK_触发点肌骨联动.csv TML0033
+chest_back,胸背,CAU-CH-003,竖脊肌,急性外伤、大小便异常、夜间痛、发热禁门店处理。,竖脊肌/多裂肌/腰方肌/臀中肌/胸腰筋膜/背阔肌下部,大面积热敷；先松胸腰筋膜和竖脊肌，再松腰方肌/臀中肌；避免单点暴力深压。,P1,erector_spinae,胸腰背/腰背,true,false,LINK_触发点肌骨联动.csv TML0023
+chest_back,胸背,CAU-CH-004,膈肌,胸痛、呼吸困难、腹痛急症禁门店处理。,膈肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P1,diaphragm,胸腹/呼吸,true,false,LINK_触发点肌骨联动.csv TML0039
+low_back_leg,腰臀腿,CAU-LO-001,髂腰肌,腹部深压、孕期、腹痛发热禁用。,髂腰肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P0,iliopsoas,腰臀/髋,true,false,LINK_触发点肌骨联动.csv TML0036
+low_back_leg,腰臀腿,CAU-LO-002,梨状肌,下肢麻木无力、进行性加重需P1/P0；禁暴力深压。,梨状肌/臀中肌/臀大肌/闭孔内外肌/孖肌/股方肌/腘绳肌近端；可刺激坐骨神经。,先松臀大肌/臀中肌，再轻柔处理梨状肌投影区；配合髋外旋肌群松解和热敷。,P0,piriformis,腰臀/下肢,true,false,LINK_触发点肌骨联动.csv TML0066
+low_back_leg,腰臀腿,CAU-LO-003,臀中肌,明显跛行、外伤、夜间痛需复核。,臀中肌/臀小肌/阔筋膜张肌/梨状肌/腰方肌,重点松臀中肌、臀小肌、阔筋膜张肌、腰方肌；大转子周围轻柔，不做强刮。,P1,gluteus_medius,腰臀/下肢,true,false,LINK_触发点肌骨联动.csv TML0063
+knee_ankle_foot,膝踝足,CAU-KN-001,股四头肌,外伤后不能负重、明显肿胀发热禁用。,股四头肌/股内侧肌VMO/腘绳肌/腓肠肌/腘肌/髂胫束/内收肌群,轻柔松股四头肌/腘绳肌/腓肠肌/髂胫束；膝周热敷；避免直接重压关节线和骨赘区。,P0,quadriceps,膝周/下肢,true,false,LINK_触发点肌骨联动.csv TML0069
+knee_ankle_foot,膝踝足,CAU-KN-002,腓肠肌,小腿红肿热痛、单侧肿胀、胸闷气急禁用并转评估。,腓肠肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P0,gastrocnemius,小腿/踝足,true,false,LINK_触发点肌骨联动.csv TML0072
+knee_ankle_foot,膝踝足,CAU-KN-003,腘肌,膝后血管神经区禁深压。,腘肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P1,popliteus,膝周,true,false,LINK_触发点肌骨联动.csv TML0075
+knee_ankle_foot,膝踝足,CAU-KN-004,胫骨后肌,明显肿胀、外伤、不能负重需转评估。,胫骨后肌,按触诊定位紧张带/压痛点，轻柔软组织放松；禁强刺激。,P1,tibialis_posterior,踝足/下肢,true,false,LINK_触发点肌骨联动.csv TML0077
