@@ -317,6 +317,13 @@ body{
 .symptom-chip.none-chip.chip-selected{
   background:var(--yellow-l)!important;color:#9a671c!important;border-color:#e2bc72!important;
 }
+.symptom-question-wrap{display:flex;flex-direction:column;gap:8px;width:100%;}
+.symptom-question-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.symptom-question-label{font-size:12px;color:#8a7460;line-height:28px;margin-right:2px;white-space:nowrap;}
+.symptom-detail-row{display:flex;flex-wrap:wrap;gap:7px;padding:8px 10px;border-radius:14px;background:rgba(246,242,233,.64);border:1px solid rgba(183,154,112,.16);}
+.symptom-detail-title{font-size:12px;font-weight:700;color:#6c5433;line-height:26px;margin-right:2px;}
+.symptom-chip.symptom-chip-secondary{padding:5px 10px!important;font-size:11px!important;background:#fffaf2!important;border-color:#eadcca!important;color:#6b6257!important;}
+.symptom-chip.symptom-chip-secondary.chip-selected{background:var(--yek-jade-soft)!important;border-color:#9ccbc4!important;color:var(--yek-jade-deep)!important;}
 #structure-preview,.structure-preview{
   background:#f7faf9!important;border:1px solid #e1eae8!important;
   border-radius:14px!important;padding:16px!important;
@@ -1001,6 +1008,55 @@ body{
   box-shadow:0 10px 34px rgba(83,65,40,.055)!important;
 }
 #page-tech>.step-bar .step-item.active{color:var(--yek-jade-deep)!important;}
+body.yek-tech-active #app-header{display:none!important;}
+body.yek-tech-active #app-shell{height:100vh!important;}
+#page-tech>.yek-unified-tech-head,#page-tech>.step-bar{display:none!important;}
+#page-tech>.flex-1.overflow-y-auto{height:100vh!important;overflow:hidden!important;}
+body.yek-tech-active #page-tech>.flex-1.overflow-y-auto{
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important;
+}
+body.yek-tech-active #page-tech>.flex-1.overflow-y-auto>.tech-v7-wrap{
+  width:100%!important;max-width:1440px!important;position:relative!important;top:auto!important;
+}
+.tech-v7-wrap{max-width:1480px;margin:0 auto;padding:12px 16px 20px!important;height:calc(100vh - 92px);}
+.tech-v7-grid{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important;height:100%;}
+.tech-v7-sidebar{display:flex;flex-direction:column;gap:10px;max-height:100%;overflow:auto;padding-right:2px;}
+.tech-v7-main{
+  display:flex!important;flex-direction:column;min-width:0;min-height:0;background:rgba(255,253,249,.97)!important;
+  border:1px solid rgba(154,123,80,.18)!important;border-radius:22px!important;
+  box-shadow:0 18px 56px rgba(67,54,36,.075)!important;overflow:hidden!important;
+}
+.tech-v7-main>.tech-v7-card,.tech-v7-main>#tech-conclusion-section,.tech-v7-main>#tech-suggestion,.tech-v7-main>#tech-extra{
+  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  border-bottom:1px solid rgba(154,123,80,.10)!important;padding:16px 22px!important;
+}
+.tech-v7-main>.tech-v7-card:last-child{border-bottom:0!important;}
+.tech-v7-main h2{font-size:16px!important;margin-bottom:10px!important;}
+.tech-v7-sidebar .tech-v7-card{box-shadow:none!important;}
+.tech-v7-sidebar>.tech-v7-card:nth-of-type(5),
+.tech-v7-sidebar>.tech-v7-card:nth-of-type(6){display:none!important;}
+.tech-v7-main>.yek-tech-entry{order:20;flex:0 0 auto;border-top:1px solid rgba(154,123,80,.16)!important;border-bottom:0!important;}
+.tech-v7-main>#tech-conclusion-section,.tech-v7-main>#tech-op-card,.tech-v7-main>#tech-cautions-card,.tech-v7-main>#tech-stop-card,.tech-v7-main>#tech-pathology,.tech-v7-main>#tech-evidence-card,.tech-v7-main>#tech-acupoints,.tech-v7-main>#tech-extra,.tech-v7-main>#tech-suggestion{order:10;}
+.tech-v7-main>.tech-ai-message{
+  position:relative;padding-left:56px!important;
+}
+.tech-v7-main>.tech-ai-message::before{
+  content:"AI";position:absolute;left:22px;top:18px;width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--yek-jade),var(--yek-gold));
+  color:#fff;font-size:10px;font-weight:900;letter-spacing:.02em;
+}
+.tech-v7-main>.tech-ai-image{order:11;background:linear-gradient(180deg,#fffdf9,#f8f2e8)!important;}
+.tech-v7-main>.tech-ai-image #tech-img{min-height:260px!important;max-height:380px!important;}
+.tech-v7-main>.tech-ai-image img{max-height:360px!important;}
+.tech-v7-main #tech-supplement{display:none!important;}
+.yek-tech-session-list{display:flex;flex-direction:column;gap:7px;max-height:230px;overflow:auto;}
+.yek-tech-session-item{
+  border:1px solid rgba(154,123,80,.14);background:#fffdf9;border-radius:13px;padding:10px 11px;text-align:left;
+  cursor:pointer;font-family:inherit;color:var(--yek-ink);transition:.18s;
+}
+.yek-tech-session-item:hover{border-color:rgba(23,111,104,.34);background:var(--yek-jade-soft);}
+.yek-tech-session-item strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.yek-tech-session-item span{display:block;margin-top:3px;color:var(--yek-muted);font-size:11px;}
 .tech-v7-card,.yek-tech-intake-card{
   background:rgba(255,253,249,.96)!important;
   border:1px solid rgba(154,123,80,.18)!important;
@@ -1029,7 +1085,17 @@ body{
 .yek-tech-profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
 .yek-tech-profile-grid .wide{grid-column:1/-1;}
 .yek-tech-history-hint{margin-top:10px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,#f8f2e8,#f6fbf9);border:1px solid rgba(154,123,80,.16);font-size:12px;line-height:1.65;color:#5f665f;}
-.yek-tech-entry{padding:22px 24px!important;position:relative;overflow:hidden;}
+.yek-tech-customer-list{display:flex;flex-direction:column;gap:7px;max-height:250px;overflow:auto;}
+.yek-tech-customer-item{
+  width:100%;border:1px solid rgba(154,123,80,.15);background:#fffdf9;border-radius:13px;padding:10px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;color:var(--yek-ink);
+  transition:.18s;font-family:inherit;
+}
+.yek-tech-customer-item:hover,.yek-tech-customer-item.active{border-color:rgba(23,111,104,.38);background:var(--yek-jade-soft);}
+.yek-tech-customer-item strong{font-size:13px;display:block;}
+.yek-tech-customer-item span{font-size:11px;color:var(--yek-muted);}
+.yek-tech-empty-list{font-size:12px;color:var(--yek-muted);line-height:1.65;padding:8px 2px;}
+.yek-tech-entry{padding:22px 24px!important;position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf9,#fbf7ef)!important;}
 .yek-tech-entry::after{content:"";position:absolute;right:-70px;top:-80px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(154,123,80,.10),transparent 67%);pointer-events:none;}
 .yek-tech-entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:13px;position:relative;z-index:1;}
 .yek-tech-entry h2{margin:0!important;font-size:21px!important;}
@@ -1041,16 +1107,176 @@ body{
 .yek-tech-mic:hover{border-color:var(--yek-gold);background:var(--yek-gold-soft);}
 .yek-tech-primary{padding:12px 23px;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--yek-jade),var(--yek-jade-deep));box-shadow:0 8px 20px rgba(23,111,104,.17);}
 .yek-tech-primary:hover{transform:translateY(-1px);filter:brightness(.98);}
-.yek-tech-secondary{padding:10px 15px;border-radius:12px;background:var(--yek-gold-soft);color:var(--yek-gold-deep);}
+.yek-tech-secondary{display:none!important;padding:10px 15px;border-radius:12px;background:var(--yek-gold-soft);color:var(--yek-gold-deep);}
 .yek-tech-entry-status{font-size:12px;color:var(--yek-muted);min-height:18px;margin-top:8px;}
 .yek-tech-assist-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:var(--yek-jade-soft);color:var(--yek-jade-deep);font-size:11px;font-weight:800;white-space:nowrap;}
+.tech-v7-main .yek-tech-entry{padding:16px 18px!important;}
+.tech-v7-main .yek-tech-entry-head{display:none!important;}
+.tech-v7-main .yek-tech-entry textarea{min-height:72px!important;max-height:160px!important;border-radius:18px!important;background:#fff!important;}
+.tech-v7-main .yek-tech-entry-actions{justify-content:flex-end!important;margin-top:9px!important;}
 .tech-v7-conclusion{border-left-color:var(--yek-gold)!important;background:linear-gradient(135deg,#f7f0e4,#eef6f3)!important;}
 .tech-v7-action-num{background:var(--yek-gold-soft)!important;color:var(--yek-gold-deep)!important;}
 .tech-v7-struct-tag{background:var(--yek-jade-soft)!important;color:var(--yek-jade-deep)!important;border:1px solid rgba(23,111,104,.11);}
+.tech-v7-wrap{max-width:1440px!important;height:100vh!important;padding:12px 14px!important;}
+.tech-v7-grid{grid-template-columns:280px minmax(0,1fr)!important;gap:12px!important;width:100%!important;height:100%!important;align-items:stretch!important;}
+.tech-v7-sidebar{
+  background:rgba(255,253,249,.94)!important;border:1px solid rgba(154,123,80,.16)!important;border-radius:20px!important;
+  box-shadow:0 14px 44px rgba(67,54,36,.06)!important;padding:12px!important;overflow:hidden!important;color:var(--yek-ink)!important;
+  position:sticky!important;top:12px!important;height:calc(100vh - 24px)!important;min-width:0!important;
+}
+.yek-ai-sidebar-brand{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 12px;border-bottom:1px solid rgba(154,123,80,.12);}
+.yek-ai-sidebar-brand strong{display:block;font-size:17px;color:var(--yek-ink);letter-spacing:0;}
+.yek-ai-sidebar-brand span{display:block;margin-top:3px;font-size:12px;color:var(--yek-muted);}
+.yek-sidebar-section-title{display:flex;align-items:center;justify-content:space-between;padding:12px 6px 6px;color:var(--yek-muted);font-size:12px;font-weight:850;}
+.yek-sidebar-section-title span{color:var(--yek-ink);font-size:13px;}
+.tech-v7-sidebar .yek-tech-history-hint{display:none!important;}
+.tech-v7-sidebar .yek-sidebar-section-title,.tech-v7-sidebar .yek-tech-customer-list{display:none!important;}
+.tech-v7-sidebar .yek-tech-session-list{flex:1;max-height:none!important;overflow:auto!important;padding-right:2px;}
+.tech-v7-sidebar .yek-tech-session-list::-webkit-scrollbar{width:5px}
+.tech-v7-sidebar .yek-tech-session-list::-webkit-scrollbar-thumb{background:rgba(154,123,80,.24);border-radius:99px}
+.tech-v7-sidebar .yek-tech-empty-list{color:var(--yek-muted)!important;}
+.tech-v7-sidebar .yek-tech-session-item{
+  background:transparent!important;border-color:transparent!important;border-radius:12px!important;color:var(--yek-ink)!important;
+  padding:10px 9px!important;
+}
+.tech-v7-sidebar .yek-tech-session-item:hover,.tech-v7-sidebar .yek-tech-session-item.active{
+  background:var(--yek-gold-soft)!important;border-color:transparent!important;
+}
+.tech-v7-sidebar .yek-tech-session-item span{color:var(--yek-muted)!important;}
+.tech-v7-sidebar .yek-tech-session-item em{background:#fff!important;color:var(--yek-jade-deep)!important;border-color:rgba(23,111,104,.16)!important;}
+.tech-v7-sidebar .yek-tech-customer-item{background:transparent!important;border-color:transparent!important;border-radius:12px!important;color:var(--yek-ink)!important;padding:10px 9px!important;}
+.tech-v7-sidebar .yek-tech-customer-item:hover,.tech-v7-sidebar .yek-tech-customer-item.active{background:var(--yek-jade-soft)!important;border-color:transparent!important;}
+.tech-v7-sidebar .yek-tech-customer-item>span:first-child{min-width:0;}
+.tech-v7-sidebar .yek-tech-customer-item>span:last-child{flex:0 0 auto;border-radius:999px;background:#fff;border:1px solid rgba(23,111,104,.14);padding:1px 7px;color:var(--yek-jade-deep);font-size:11px;font-weight:850;}
+.yek-tech-body-picker{
+  max-width:920px;margin:0 auto 10px;padding:10px;border:1px solid rgba(154,123,80,.14);
+  border-radius:18px;background:linear-gradient(180deg,#fffdf9,#f8f2e8);
+}
+.yek-tech-body-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding:0 2px;}
+.yek-tech-body-picker-head strong{font-size:13px;color:var(--yek-ink);}
+.yek-tech-body-picker-head span{font-size:12px;color:var(--yek-muted);}
+#tech-body-svg-wrap{
+  position:relative;width:100%;height:360px;overflow:hidden;border:1px solid rgba(154,123,80,.13);
+  border-radius:16px;background:#fffdf9;
+}
+#tech-body-svg-wrap .body-svg-wrap{position:absolute;inset:0;width:100%!important;height:100%!important;}
+#tech-body-svg-wrap .yek-dual-body-map{
+  position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,178px));
+  justify-content:center;align-items:center;gap:16px;padding:8px;
+}
+#tech-body-svg-wrap .yek-real-body-figure{
+  position:relative!important;width:auto!important;height:100%!important;aspect-ratio:1/2;justify-self:center;
+}
+.yek-tech-body-map{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,178px));justify-content:center;align-items:center;gap:16px;padding:8px;}
+.yek-tech-body-figure{position:relative;height:100%;aspect-ratio:1/2;justify-self:center;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.45);}
+.yek-tech-body-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;}
+.yek-tech-zone-svg{position:absolute;inset:0;width:100%;height:100%;z-index:4;}
+.yek-tech-zone-group{cursor:pointer;outline:none;}
+.yek-tech-zone{fill:rgba(255,255,255,.01);stroke:rgba(135,101,60,.10);stroke-width:2;transition:.18s;}
+.yek-tech-zone:hover,.yek-tech-zone:focus,.yek-tech-zone-group:hover .yek-tech-zone,.yek-tech-zone-group:focus .yek-tech-zone{fill:rgba(169,133,82,.16);stroke:rgba(122,90,52,.58);}
+.yek-tech-zone.selected,.yek-tech-zone-group.selected .yek-tech-zone{fill:rgba(119,130,103,.20);stroke:#87653c;stroke-width:3;}
+.yek-tech-zone-label{font-size:30px;font-weight:850;fill:#5d4425;paint-order:stroke;stroke:rgba(255,253,249,.9);stroke-width:6;opacity:0;pointer-events:none;}
+.yek-tech-zone.selected+.yek-tech-zone-label,.yek-tech-zone:hover+.yek-tech-zone-label,.yek-tech-zone-group:hover .yek-tech-zone-label,.yek-tech-zone-group:focus .yek-tech-zone-label,.yek-tech-zone-group.selected .yek-tech-zone-label{opacity:1;}
+.yek-tech-body-current{font-size:12px;font-weight:850;color:var(--yek-jade-deep);background:var(--yek-jade-soft);border-radius:999px;padding:4px 8px;white-space:nowrap;}
+.yek-tech-symptom-panel{
+  max-width:920px;margin:0 auto 10px;padding:10px 12px;border-radius:16px;
+  background:#fffdf9;border:1px solid rgba(154,123,80,.14);
+}
+.yek-tech-symptom-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.yek-tech-symptom-head strong{font-size:13px;color:var(--yek-ink);}
+.yek-tech-symptom-head span{font-size:12px;color:var(--yek-muted);}
+.yek-tech-symptom-list{display:flex;flex-wrap:wrap;gap:7px;}
+.yek-tech-symptom-chip{
+  border:1px solid rgba(154,123,80,.18);background:#f8f2e8;color:var(--yek-ink);
+  border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.yek-tech-symptom-chip:hover,.yek-tech-symptom-chip.active{background:var(--yek-jade-soft);border-color:rgba(23,111,104,.28);color:var(--yek-jade-deep);}
+.yek-tech-symptom-empty{font-size:12px;color:var(--yek-muted);line-height:1.65;}
+.tech-v7-main{
+  display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:0!important;
+  background:rgba(255,253,249,.96)!important;border-radius:20px!important;overflow:hidden!important;border-color:rgba(154,123,80,.16)!important;
+}
+.yek-ai-chat-header{display:none!important;}
+.yek-ai-chat-header strong{display:block;font-size:17px;color:var(--yek-ink);}
+.yek-ai-chat-header span{display:block;margin-top:3px;font-size:12px;color:var(--yek-muted);}
+.yek-ai-chat-scroll{min-height:0;overflow:auto;padding:28px 36px 28px;background:linear-gradient(180deg,#fffdf9,#f8f4ec);color:var(--yek-ink);display:flex;flex-direction:column;}
+.yek-ai-chat-scroll>.tech-v7-card,.yek-ai-chat-scroll>.tech-ai-message,.yek-ai-chat-scroll>#tech-conclusion-section,.yek-ai-chat-scroll>#tech-suggestion,.yek-ai-chat-scroll>#tech-extra{
+  position:relative;width:100%;max-width:920px;box-sizing:border-box;margin:0 auto 16px!important;border:1px solid rgba(154,123,80,.12)!important;border-radius:18px!important;
+  background:rgba(255,255,255,.84)!important;box-shadow:0 8px 24px rgba(67,54,36,.045)!important;padding:16px 18px!important;color:var(--yek-ink)!important;
+}
+.yek-ai-chat-scroll>.tech-ai-message{padding-left:58px!important;}
+.yek-ai-chat-scroll>.tech-ai-message::before{
+  content:"AI";position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--yek-jade),var(--yek-gold));
+  color:#fff;font-size:10px;font-weight:900;
+}
+.yek-ai-chat-scroll>.yek-ai-summary-message::before{content:"CTX";}
+.yek-ai-chat-scroll>#tech-current-user-message{order:1;}
+.yek-ai-chat-scroll>#tech-summary-card{order:2;}
+.yek-ai-chat-scroll>#tech-conclusion-section{order:3;}
+.yek-ai-chat-scroll>#tech-cautions-card{order:4;}
+.yek-ai-chat-scroll>#tech-dialog-tools-card{order:5;}
+.yek-ai-chat-scroll>.tech-ai-image{order:6;}
+.yek-ai-chat-scroll>#tech-op-card{order:7;}
+.yek-ai-chat-scroll>#tech-stop-card,.yek-ai-chat-scroll>#tech-pathology,.yek-ai-chat-scroll>#tech-evidence-card{display:none!important;}
+.yek-user-message{display:flex;justify-content:flex-end;margin:0 0 14px;}
+.yek-user-bubble{max-width:760px;background:var(--yek-jade);color:#fff;border-radius:18px 18px 4px 18px;padding:13px 15px;box-shadow:0 8px 24px rgba(23,111,104,.12);}
+.yek-user-bubble strong{display:block;font-size:12px;opacity:.78;margin-bottom:5px;}
+.yek-user-bubble span{display:block;white-space:pre-wrap;font-size:14px;line-height:1.65;}
+.yek-tech-session-item.active{border-color:rgba(23,111,104,.42)!important;background:var(--yek-jade-soft)!important;}
+.yek-tech-session-item strong{display:flex!important;align-items:center;justify-content:space-between;gap:8px;}
+.yek-tech-session-item em{font-style:normal;font-size:11px;color:var(--yek-jade-deep);background:#fff;border:1px solid rgba(23,111,104,.15);border-radius:999px;padding:1px 7px;}
+.yek-ai-meta-block{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(154,123,80,.10);}
+.yek-ai-meta-block strong{display:block;font-size:12px;color:var(--yek-muted);margin-bottom:8px;}
+.tech-v7-main>.yek-tech-entry{
+  order:3!important;margin:0!important;border:0!important;border-top:1px solid rgba(154,123,80,.13)!important;
+  border-radius:0!important;box-shadow:none!important;background:rgba(255,253,249,.96)!important;padding:12px 14px!important;
+}
+.yek-tech-composer-box{position:relative;max-width:920px;margin:0 auto;}
+.tech-v7-main>.yek-tech-entry textarea{
+  min-height:52px!important;max-height:120px!important;resize:none!important;border-radius:18px!important;
+  padding:13px 96px 13px 15px!important;font-size:14px!important;line-height:1.55!important;background:#fff!important;color:var(--yek-ink)!important;border-color:rgba(154,123,80,.18)!important;
+}
+.tech-v7-main>.yek-tech-entry .yek-tech-entry-actions{position:absolute!important;right:9px!important;bottom:9px!important;display:flex!important;align-items:center!important;gap:6px!important;margin:0!important;}
+.tech-v7-main>.yek-tech-entry .yek-tech-mic,.tech-v7-main>.yek-tech-entry .yek-tech-primary{
+  width:34px!important;height:34px!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  font-size:16px!important;line-height:1!important;box-shadow:none!important;
+}
+.tech-v7-main>.yek-tech-entry .yek-tech-mic{background:#fff!important;border:1px solid rgba(154,123,80,.24)!important;color:var(--yek-gold-deep)!important;}
+.tech-v7-main>.yek-tech-entry .yek-tech-mic.active{background:var(--yek-gold-soft)!important;border-color:rgba(154,123,80,.46)!important;color:var(--yek-gold-deep)!important;}
+.tech-v7-main>.yek-tech-entry .yek-tech-primary{background:linear-gradient(135deg,var(--yek-jade),var(--yek-jade-deep))!important;color:#fff!important;font-size:18px!important;font-weight:900!important;}
+.tech-v7-main>.yek-tech-entry button:disabled{opacity:.58!important;cursor:not-allowed!important;transform:none!important;filter:saturate(.6)!important;}
+.tech-v7-img-card #tech-img{min-height:220px!important;background:#faf7ef!important;color:var(--yek-muted)!important;}
+.tech-v7-conclusion,.tech-v7-info-box{background:#f8f2e8!important;color:var(--yek-ink)!important;border-color:rgba(154,123,80,.18)!important;}
+.tech-v7-action-num{background:var(--yek-gold-soft)!important;color:var(--yek-gold-deep)!important;}
+.tech-v7-action-body,.tech-v7-card h2,.tech-v7-card h3{color:var(--yek-ink)!important;}
+.tech-v7-struct-tag{background:var(--yek-jade-soft)!important;color:var(--yek-jade-deep)!important;border-color:rgba(23,111,104,.12)!important;}
+.yek-tech-option-prompts{margin:12px 0 0!important;display:flex;flex-wrap:wrap;gap:8px;padding:0;}
+.yek-tech-option-prompts button{border:1px solid rgba(154,123,80,.18);background:#fffdf9;color:var(--yek-gold-deep);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.18s;font-family:inherit;}
+.yek-tech-option-prompts button:hover,.yek-tech-option-prompts button.active{background:var(--yek-gold-soft);border-color:rgba(154,123,80,.38);transform:translateY(-1px);}
+.yek-tech-option-output{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fffdf9;border:1px solid rgba(154,123,80,.14);font-size:14px;line-height:1.75;color:var(--yek-ink);}
+.yek-tech-option-output h3{margin:0 0 8px 0!important;font-size:14px!important;color:var(--yek-ink)!important;}
+.yek-tech-option-output .tech-v7-info-box{margin:0!important;}
+.yek-service-card{
+  background:linear-gradient(180deg,#fffdf9,#f8f2e8)!important;
+  border-color:rgba(154,123,80,.24)!important;
+  box-shadow:0 14px 36px rgba(67,54,36,.075)!important;
+}
+.yek-service-card h2{display:flex;align-items:center;gap:8px;}
+.yek-service-card h2::before{content:"服务卡片";display:inline-flex;border-radius:999px;background:var(--yek-jade-soft);color:var(--yek-jade-deep);font-size:11px;font-weight:900;padding:4px 8px;}
+.yek-service-note{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fffdf9;border:1px solid rgba(154,123,80,.14);font-size:13px;line-height:1.7;color:var(--yek-ink);}
+.yek-dialog-tools-title{font-size:13px;color:var(--yek-muted);font-weight:800;margin-bottom:9px;}
 @media(max-width:900px){
+  #page-tech>.flex-1.overflow-y-auto{height:auto!important;overflow:auto!important;}
+  .tech-v7-wrap{padding:10px 12px 18px!important;height:auto!important;min-height:100vh!important;}
+  .tech-v7-grid{grid-template-columns:1fr!important;}
+  .tech-v7-sidebar{position:static!important;height:auto!important;max-height:260px;overflow:auto!important;padding:10px!important;}
   .yek-tech-profile-grid{grid-template-columns:1fr;}.yek-tech-profile-grid .wide{grid-column:auto;}
   .yek-tech-entry{padding:18px!important;}.yek-tech-entry-head{flex-direction:column;}
   .yek-tech-entry-actions{align-items:stretch}.yek-tech-primary{width:100%;}
+  .yek-ai-meta-block{grid-template-columns:1fr;}
+  .yek-ai-chat-scroll{padding:14px 12px 18px;}
+  .yek-ai-chat-header{padding:13px 14px;}
 }
 </style>
 
@@ -1125,10 +1351,10 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
   .text-base{font-size:14px!important}.text-sm{font-size:12px!important}.text-lg{font-size:16px!important}
   .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   /* 技师端页面优化 */
-  .tech-v7-grid{grid-template-columns:minmax(320px,360px) minmax(0,1fr)!important;gap:18px!important}
-  .tech-v7-sidebar{gap:14px!important;top:68px!important}
+  .tech-v7-grid{grid-template-columns:280px minmax(0,1fr)!important;gap:12px!important;height:100%!important;align-items:stretch!important}
+  .tech-v7-sidebar{gap:10px!important;top:12px!important;height:calc(100vh - 24px)!important;max-height:none!important;overflow:hidden!important}
   .tech-v7-card{padding:16px!important}
-  .tech-v7-wrap{padding:12px 16px 24px!important}
+  .tech-v7-wrap{padding:12px 14px!important;height:100vh!important}
   #tech-img{min-height:320px!important}
   .yek-tech-entry textarea{min-height:130px!important;font-size:14px!important}
   .yek-tech-entry-head h2{font-size:17px!important}
@@ -1193,7 +1419,6 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
   <div class="yek-header-actions">
     <button id="btn-cust" class="mode-btn active" onclick="switchMode('cust')">服务采集</button>
     <button id="btn-tech" class="mode-btn" onclick="switchMode('tech')">技师方案</button>
-    <a href="/customer-management" class="yek-crm-link" title="进入技师顾客管理">顾客管理</a>
   </div>
   <div id="dev-info" class="hidden text-xs gap-3"></div>
 </header>
@@ -1233,10 +1458,6 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
           <div>
             <div class="yek-body-map-kicker">经络八区 · 立体选区</div>
             <div class="yek-body-map-title">轻触不舒服的位置</div>
-          </div>
-          <div class="yek-body-map-switch" role="tablist" aria-label="人体正背面切换">
-            <button id="body-view-front-btn" class="view-toggle-btn active" data-view="front" onclick="toggleBodyView(true)" role="tab" aria-selected="true">正面</button>
-            <button id="body-view-back-btn" class="view-toggle-btn" data-view="back" onclick="toggleBodyView(false)" role="tab" aria-selected="false">背面</button>
           </div>
         </div>
         <div id="body-svg-wrap" class="yek-body-map-stage" aria-label="人体部位选择图">
@@ -1304,7 +1525,6 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
         <div id="summary-region" style="font-size:17px;font-weight:800;color:var(--yek-coffee)">腰臀区</div>
         <div id="yek-body-map-current-tag" style="font-size:12px;color:var(--yek-muted);margin-top:4px">当前：腰臀区</div>
       </div>
-      <a href="/customer-management" style="text-align:center;font-size:12px;color:var(--yek-muted);text-decoration:none;padding:6px">进入顾客管理 →</a>
     </div>
 
   </div>
@@ -1356,111 +1576,133 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
     <div class="tech-v7-grid">
       <!-- ===== LEFT SIDEBAR ===== -->
       <div class="tech-v7-sidebar">
-
-        <!-- Active customer profile - 极简版：只需称呼+性别 -->
-        <div class="tech-v7-card yek-tech-customer-card">
-          <div class="yek-tech-card-kicker">顾客记忆</div>
-          <div class="yek-tech-card-title">
-            <strong>本次顾客</strong>
-            <a class="yek-tech-open-crm" href="/customer-management">进入顾客管理</a>
+        <div class="yek-ai-sidebar-brand">
+          <div>
+            <strong>颐而康助手</strong>
+            <span>既往对话</span>
           </div>
-          <div class="yek-tech-profile-grid">
-            <div class="yek-tech-field"><label>称呼</label><input id="tech-customer-name" placeholder="如：王姐" onchange="onCustomerInfoChange()"></div>
-            <div class="yek-tech-field"><label>性别</label><select id="tech-customer-gender" onchange="onCustomerInfoChange()">
-              <option value="">不填</option>
-              <option value="男">男</option>
-              <option value="女">女</option>
-            </select></div>
-          </div>
-          <div id="tech-history-hint" class="yek-tech-history-hint">尚未绑定既往顾客。本次分析完成后仍会自动保存为临时记录。</div>
         </div>
-
-        <!-- Status + Summary -->
-        <div class="tech-v7-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <h3 style="margin:0">顾客摘要</h3>
-            <div id="tech-status" class="tech-v7-status pending">等待分析</div>
-          </div>
-          <div id="tech-sum" class="tech-v7-summary-grid" style="font-size:15px;color:var(--text-secondary)">等待分析…</div>
-        </div>
-
-        <!-- Anatomy image -->
-        <div class="tech-v7-card tech-v7-img-card">
-          <div class="img-header">
-            <h3 style="margin:0">解剖参考图</h3>
-            <span style="font-size:12px;color:var(--text-secondary)">点击放大</span>
-          </div>
-          <div id="tech-img" style="min-height:420px;display:flex;align-items:center;justify-content:center;">
-            <div style="color:var(--text-secondary);font-size:14px">加载中…</div>
-          </div>
-          <div id="tech-img-label" class="img-footer"></div>
-        </div>
-
-        <!-- Structures -->
-        <div class="tech-v7-card">
-          <h3 style="margin:0 0 8px 0">可能相关结构</h3>
-          <div style="margin-bottom:6px;font-size:14px;color:var(--text-secondary)">主要关注</div>
-          <div id="tech-struct" style="min-height:28px"><span style="color:var(--text-secondary);font-size:14px">分析中…</span></div>
-        </div>
-
-        <!-- Confirmed / Excluded -->
-        <div class="tech-v7-card">
-          <h3 style="margin:0 0 8px 0">已确认 / 已排除</h3>
-          <div id="tech-yes" style="margin-bottom:6px"></div>
-          <div id="tech-no" style="margin-bottom:6px"></div>
-          <div id="tech-need"></div>
+        <input id="tech-customer-name" type="hidden" onchange="onCustomerInfoChange()">
+        <select id="tech-customer-gender" style="display:none" onchange="onCustomerInfoChange()">
+          <option value="">不填</option>
+          <option value="男">男</option>
+          <option value="女">女</option>
+        </select>
+        <div id="tech-history-hint" class="yek-tech-history-hint">输入顾客称呼或选择左侧记录后，会自动接续既往对话。</div>
+        <div id="tech-customer-list" class="yek-tech-customer-list" aria-hidden="true"></div>
+        <div id="tech-session-list" class="yek-tech-session-list">
+          <div class="yek-tech-empty-list">暂无既往对话。生成方案后会自动出现在这里。</div>
         </div>
 
       </div>
 
       <!-- ===== RIGHT MAIN ===== -->
       <div class="tech-v7-main">
+        <div id="tech-status" class="tech-v7-status pending" style="display:none">等待分析</div>
 
         <!-- Technician voice intake -->
         <div class="tech-v7-card yek-tech-entry" id="tech-entry-card">
           <div class="yek-tech-entry-head">
             <div>
-              <h2>技师语音录入</h2>
-              <div class="yek-tech-entry-sub">把顾客主诉、现场观察、已做手法和即时反应一次说清楚。系统会结合既往记录，自动保存并重新形成操作参考。</div>
+              <h2>即时录入</h2>
+              <div class="yek-tech-entry-sub">把顾客主诉、现场观察、已做手法和即时反应直接补进来。系统会结合左侧既往记录，自动保存并更新操作参考。</div>
             </div>
             <span class="yek-tech-assist-badge">图谱优先 · 记录迭代</span>
           </div>
-          <textarea id="tech-customer-entry" placeholder="例如：王女士今天右侧颈肩酸胀，转头受限，右侧肩井附近压痛明显；上次做了斜方肌和肩胛提肌放松，当天轻松，第二天又有些紧……"></textarea>
-          <div class="yek-tech-entry-actions">
-            <div style="display:flex;gap:9px;flex-wrap:wrap">
-              <button type="button" id="tech-entry-mic" class="yek-tech-mic" onclick="toggleTechEntryMic()">语音录入</button>
-              <button type="button" class="yek-tech-secondary" onclick="saveTechEntryOnly()">仅保存记录</button>
+          <div class="yek-tech-body-picker" aria-label="选择疼痛部位">
+            <div class="yek-tech-body-picker-head">
+              <strong>选择疼痛部位</strong>
+              <span id="tech-body-map-current" class="yek-tech-body-current">当前：腰臀</span>
             </div>
-            <button type="button" class="yek-tech-primary" onclick="analyzeTechEntry()">保存并生成操作参考</button>
+            <div id="tech-body-svg-wrap">
+              <div id="tech-body-svg-front" class="body-svg-wrap"></div>
+              <div id="tech-body-svg-back" class="body-svg-wrap" style="display:none"></div>
+            </div>
+          </div>
+          <div id="tech-symptom-panel" class="yek-tech-symptom-panel" style="display:none">
+            <div class="yek-tech-symptom-head">
+              <strong id="tech-symptom-round-title">可选症状</strong>
+              <span id="tech-symptom-round-hint">第 1 / 3 轮</span>
+            </div>
+            <div id="tech-symptom-list" class="yek-tech-symptom-list"></div>
+          </div>
+          <div class="yek-tech-composer-box">
+            <textarea id="tech-customer-entry" placeholder="直接输入顾客和本次情况，例如：王女士右侧颈肩酸胀，转头受限，上次放松后第二天又紧"></textarea>
+            <div class="yek-tech-entry-actions">
+              <button type="button" id="tech-entry-mic" class="yek-tech-mic" onclick="toggleTechEntryMic()" aria-label="语音输入" title="语音输入"><span aria-hidden="true">🎙</span></button>
+              <button type="button" id="tech-entry-send" class="yek-tech-primary" onclick="analyzeTechEntry()" aria-label="发送" title="发送">↑</button>
+            </div>
           </div>
           <div id="tech-entry-status" class="yek-tech-entry-status"></div>
         </div>
 
-        <!-- Core conclusion -->
-        <div id="tech-conclusion-section" style="display:none">
-          <h2 style="font-size:20px;font-weight:700;color:var(--text-main);margin:0 0 12px 0">本次服务判断</h2>
-          <div id="tech-conclusion" class="tech-v7-conclusion">正在分析…</div>
+        <div class="yek-ai-chat-scroll" id="tech-chat-scroll">
+        <div id="tech-current-user-message" class="yek-user-message" style="display:none"></div>
+        <div class="tech-v7-card tech-ai-message yek-ai-summary-message" id="tech-summary-card" style="display:none">
+          <h2 style="margin:0 0 12px 0">本次上下文</h2>
+          <div id="tech-sum" class="tech-v7-summary-grid" style="font-size:15px;color:var(--text-secondary)">等待分析…</div>
+          <div class="yek-ai-meta-block">
+            <div>
+              <strong>相关结构</strong>
+              <div id="tech-struct" style="min-height:28px"><span style="color:var(--text-secondary);font-size:14px">分析中…</span></div>
+            </div>
+            <div>
+              <strong>已确认 / 已排除</strong>
+              <div id="tech-yes" style="margin-top:6px"></div>
+              <div id="tech-no" style="margin-top:6px"></div>
+              <div id="tech-need" style="margin-top:6px"></div>
+            </div>
+          </div>
         </div>
 
-        <!-- Operation focus -->
-        <div class="tech-v7-card" id="tech-op-card">
-          <h2 style="margin:0 0 14px 0">操作重点</h2>
+        <div class="tech-v7-card tech-ai-message" id="tech-dialog-tools-card" style="display:none">
+          <div class="yek-dialog-tools-title">继续在对话中生成</div>
+          <div id="tech-option-prompts" class="yek-tech-option-prompts">
+            <button type="button" data-target="tech-stop-card" onclick="toggleTechOptional('tech-stop-card',this)">邀约话术</button>
+            <button type="button" data-target="tech-pathology" onclick="toggleTechOptional('tech-pathology',this)">机制解释</button>
+            <button type="button" data-target="tech-evidence-card" onclick="toggleTechOptional('tech-evidence-card',this)">依据关联路径</button>
+          </div>
+          <div id="tech-option-output" class="yek-tech-option-output" style="display:none"></div>
+        </div>
+
+        <!-- One-time service card -->
+        <div class="tech-v7-card tech-ai-message yek-service-card" id="tech-op-card" style="display:none">
+          <h2 style="margin:0 0 14px 0">本次推拿要点</h2>
           <div id="tech-op">
             <div id="tech-focus"></div>
           </div>
           <div id="tech-op-more" style="display:none;margin-top:8px">
             <details class="tech-v7-collapsible"><summary>查看补充结构</summary><div class="collapsed-content" id="tech-op-extra"></div></details>
           </div>
+          <div id="tech-service-note" class="yek-service-note"></div>
+        </div>
+
+        <!-- Core conclusion -->
+        <div id="tech-conclusion-section" class="tech-ai-message" style="display:none">
+          <h2 style="font-size:20px;font-weight:700;color:var(--text-main);margin:0 0 12px 0">本次服务判断</h2>
+          <div id="tech-conclusion" class="tech-v7-conclusion">正在分析…</div>
         </div>
 
         <!-- 顾客预后 -->
-        <div class="tech-v7-card">
+        <div class="tech-v7-card tech-ai-message" id="tech-cautions-card" style="display:none">
           <h2 style="margin:0 0 12px 0">顾客预后</h2>
           <div id="tech-cautions"></div>
         </div>
 
+        <!-- Anatomy image -->
+        <div class="tech-v7-card tech-v7-img-card tech-ai-message tech-ai-image" style="display:none">
+          <div class="img-header">
+            <h3 style="margin:0">解剖参考图</h3>
+            <span style="font-size:12px;color:var(--text-secondary)">点击放大</span>
+          </div>
+          <div id="tech-img" style="min-height:260px;display:flex;align-items:center;justify-content:center;">
+            <div style="color:var(--text-secondary);font-size:14px">生成后将在这里显示图片参考</div>
+          </div>
+          <div id="tech-img-label" class="img-footer"></div>
+        </div>
+
         <!-- 技师邀约话术 -->
-        <div id="tech-stop-card" class="tech-v7-card" style="display:none">
+        <div id="tech-stop-card" class="tech-v7-card tech-ai-message" style="display:none">
           <h2 style="margin:0 0 12px 0">技师邀约话术</h2>
           <div id="tech-stop"></div>
         </div>
@@ -1477,7 +1719,7 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
         </div>
 
         <!-- Mechanism explanation (collapsed) -->
-        <div id="tech-pathology" class="tech-v7-card" style="display:none">
+        <div id="tech-pathology" class="tech-v7-card tech-ai-message" style="display:none">
           <details class="tech-v7-collapsible" id="tech-pathology-details">
             <summary>机制解释</summary>
             <div class="collapsed-content">
@@ -1487,7 +1729,7 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
         </div>
 
         <!-- Evidence path (collapsed) -->
-        <div class="tech-v7-card">
+        <div class="tech-v7-card tech-ai-message" id="tech-evidence-card" style="display:none">
           <details class="tech-v7-collapsible">
             <summary>依据与关联路径</summary>
             <div class="collapsed-content">
@@ -1497,7 +1739,7 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
         </div>
 
         <!-- Acupoints (collapsed) -->
-        <div id="tech-acupoints" class="tech-v7-card" style="display:none">
+        <div id="tech-acupoints" class="tech-v7-card tech-ai-message" style="display:none">
           <details class="tech-v7-collapsible" open>
             <summary>推荐穴位</summary>
             <div class="collapsed-content" id="tech-acupoints-content"></div>
@@ -1508,6 +1750,7 @@ body{background-image:radial-gradient(circle at 8% -8%,rgba(155,122,78,.12),tran
         <div id="tech-suggestion" style="display:none;font-size:16px;line-height:1.75;color:var(--text-secondary);padding:8px 0"></div>
         <div id="tech-extra" style="display:none"></div>
         <div id="tech-safety-screen" style="display:none"></div>
+        </div>
 
       </div>
     </div>
@@ -1605,9 +1848,21 @@ function switchMode(m){
     if (btn) btn.classList.toggle('active', k===m);
     if (page) page.classList.toggle('page-active', k===m);
   });
+  document.body.classList.toggle('yek-tech-active', m==='tech');
   const devInfo = document.getElementById('dev-info');
   if (devInfo) devInfo.style.display = m==='dev' ? 'flex' : 'none';
   if(m==='tech' && !curData) initTechnicianPrefill();
+}
+
+function applyInitialRouteMode(){
+  if(location.pathname === '/demo' || location.pathname === '/customer-management' || location.hash === '#tech'){
+    switchMode('tech');
+  }
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', applyInitialRouteMode, {once:true});
+}else{
+  applyInitialRouteMode();
 }
 
 // ── 点击 Logo 回到首页 ──
@@ -1621,7 +1876,7 @@ function resetToHome(){
   if(custResultHeader) custResultHeader.innerHTML='';
   // 清空技师端
   const techStatus = document.getElementById('tech-status');
-  if(techStatus){ techStatus.className='tech-v7-status pending'; techStatus.textContent='待顾客确认'; }
+  if(techStatus){ techStatus.className='tech-v7-status pending'; techStatus.style.display='none'; techStatus.textContent='信息待补充'; }
   const techBody = document.getElementById('tech-body');
   if(techBody) techBody.innerHTML='';
   // 清空输入框
@@ -1644,11 +1899,24 @@ function setTechStep(stepNum){
 // ── 技师端通用知识预填（顾客未完成分析时显示部位通用参考） ──
 async function initTechnicianPrefill(){
   setTechStep(1);  // 尚未分析：顾客摘要阶段
+  ['tech-summary-card','tech-op-card','tech-conclusion-section','tech-cautions-card','tech-dialog-tools-card','tech-stop-card','tech-pathology','tech-evidence-card'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.display='none';
+  });
+  document.querySelectorAll('.tech-ai-image').forEach(el=>{el.style.display='none';});
+  const userMsg=document.getElementById('tech-current-user-message');if(userMsg)userMsg.style.display='none';
+  const entry=document.getElementById('tech-customer-entry');
+  if(entry)entry.placeholder='直接输入顾客和本次情况，例如：王女士右侧颈肩酸胀，转头受限，上次放松后第二天又紧';
+  if(typeof renderTechSymptomSuggestions==='function')renderTechSymptomSuggestions(1);
+  const prompts=document.getElementById('tech-option-prompts');if(prompts)prompts.style.display='none';
+  const out=document.getElementById('tech-option-output');if(out){out.style.display='none';out.innerHTML='';}
+  const statusEl0=document.getElementById('tech-status');
+  if(statusEl0){ statusEl0.className='tech-v7-status pending'; statusEl0.style.display='none'; statusEl0.textContent='等待录入'; }
+  return;
   const rk = selectedRegion;
   const regionName = regionDisplayName(rk);
   // Status badge
   const statusEl = document.getElementById('tech-status');
-  if(statusEl){ statusEl.className='tech-v7-status pending'; statusEl.textContent='待顾客确认'; }
+  if(statusEl){ statusEl.className='tech-v7-status pending'; statusEl.style.display='none'; statusEl.textContent='信息待补充'; }
   // Summary - BMJ grid format
   const sumEl = document.getElementById('tech-sum');
   if(sumEl) sumEl.innerHTML = `
@@ -1699,6 +1967,7 @@ let safetyConfig=null;
 let safetyAnswers={};
 let safetyQuestionMap={};
 let selectedRegion='lumbar_gluteal';
+let selectedRegions=[];
 let pendingConfirmQid=null;
 
 // ── 部位关键词自动识别 ──────────────────────────────────────────────────────
@@ -2023,17 +2292,26 @@ function clickBodyHotspot(hid){
   selectRegion(rk);
 }
 function selectRegion(rk){
+  if(!selectedRegions) selectedRegions=[];
+  if(selectedRegions.length===0){
+    selectedRegions=[rk];
+  }else if(selectedRegions.includes(rk)){
+    if(selectedRegions.length>1) selectedRegions=selectedRegions.filter(x=>x!==rk);
+  }else{
+    selectedRegions.push(rk);
+  }
   selectedRegion = rk;
   updateBodySVGs();
-  document.querySelectorAll('.quick-region-card,.region-card-sm').forEach(c=>c.classList.toggle('selected',c.dataset.region===rk));
+  document.querySelectorAll('.quick-region-card,.region-card-sm').forEach(c=>c.classList.toggle('selected',selectedRegions.includes(c.dataset.region)));
   // Update profile sidebar
   const srEl = document.getElementById('summary-region');
-  if(srEl) srEl.textContent = regionDisplayName(rk);
+  if(srEl) srEl.textContent = selectedRegions.map(regionDisplayName).join('、') || regionDisplayName(rk);
   const tagEl = document.getElementById('yek-body-map-current-tag');
-  if(tagEl) tagEl.textContent = '当前：' + regionDisplayName(rk);
+  if(tagEl) tagEl.textContent = '当前：' + (selectedRegions.map(regionDisplayName).join('、') || regionDisplayName(rk));
   updateSymptomCheckboxes(rk);
   updateStructurePreview(rk);
   updateInlineSafetyChecks(rk);
+  if(typeof renderTechSymptomSuggestions==='function')renderTechSymptomSuggestions(1);
 }
 function regionDisplayName(rk){
   return REGION_DISPLAY[rk] || '未选择';
@@ -2085,6 +2363,58 @@ const _SYMPTOM_FALLBACK = {
   "lumbar_gluteal":  [{label:"臀痛",keywords:["臀痛","臀部"]},{label:"坐骨神经痛",keywords:["坐骨","神经痛"]},{label:"腿麻",keywords:["腿麻","麻木"]},{label:"髋部痛",keywords:["髋","胯"]}],
   "lateral_thigh":   [{label:"大腿外侧痛",keywords:["大腿外","外侧痛"]},{label:"膝关节痛",keywords:["膝盖","膝痛","膝酸"]},{label:"脚踝不适",keywords:["脚踝","崴脚","踝"]},{label:"小腿抽筋",keywords:["小腿","抽筋","腿抽"]},{label:"足底痛",keywords:["足底","脚底"]}],
 };
+const _SYMPTOM_DETAIL_FALLBACK = {
+  "occiput_neck": {
+    "头痛":["后枕胀痛","太阳穴牵扯","低头加重","晨起明显","伴眼胀"],
+    "头晕":["转头诱发","久坐诱发","起身发晕","伴恶心","伴耳鸣"],
+    "失眠":["入睡困难","易醒","多梦","颈枕不适","晨起疲惫"],
+    "颈部酸痛":["后颈发紧","转头受限","低头牵拉","按压酸胀","落枕感"]
+  },
+  "neck_shoulder": {
+    "肩膀酸痛":["肩井酸胀","颈根发紧","单侧明显","久坐加重","热敷缓解"],
+    "手臂发麻":["上臂麻","前臂麻","手指麻","夜间加重","低头诱发"],
+    "颈部僵硬":["转头困难","低头困难","抬头不适","晨起明显","伴头胀"],
+    "上肢无力":["抬手没劲","握力下降","拿物酸软","活动后明显","伴麻胀"]
+  },
+  "scapular_back": {
+    "背痛":["上背酸痛","肩胛内侧痛","久坐加重","深呼吸牵拉","按压酸胀"],
+    "肩胛酸痛":["内上角","内侧缘","肩胛下角","夹背发紧","伏案加重"],
+    "手臂酸痛":["上臂外侧","前臂牵拉","抬手牵扯","伴手麻","用力后酸"],
+    "胸闷":["前胸发紧","背部牵扯","情绪紧张相关","深呼吸不畅","需先安全确认"],
+    "呼吸不畅":["吸气牵拉","背部束紧","活动后明显","胸背联动痛","需先安全确认"]
+  },
+  "shoulder_joint": {
+    "肩痛":["肩前侧","肩外侧","肩后侧","夜间痛","按压痛"],
+    "抬手困难":["前举受限","外展受限","后伸受限","穿衣困难","梳头困难"],
+    "肩部弹响":["抬手弹响","旋转弹响","伴疼痛","无痛弹响","活动后明显"],
+    "肩部肿胀":["局部热胀","外伤后","活动后肿","压痛明显","需先安全确认"]
+  },
+  "lumbar_back": {
+    "背痛":["胸腰交界","腰背酸胀","久站加重","久坐加重","翻身不适"],
+    "疲劳":["站久腰累","坐久背沉","晨起僵硬","下午明显","劳累后明显"],
+    "腰酸":["单侧腰酸","双侧腰酸","弯腰牵拉","后仰不适","热敷缓解"],
+    "背部僵硬":["竖脊肌紧","转身受限","晨起明显","活动后缓解","按压发硬"]
+  },
+  "lumbosacral": {
+    "腰痛":["腰中线","腰两侧","弯腰痛","后仰痛","翻身痛"],
+    "骶部痛":["尾骶酸胀","久坐明显","起身痛","八髎区酸","按压痛"],
+    "下肢放射痛":["臀部串痛","大腿后侧","小腿外侧","脚麻","咳嗽加重"],
+    "腰部疲劳":["站久累","走久累","晨起酸","劳累后明显","反复发作"]
+  },
+  "lumbar_gluteal": {
+    "臀痛":["臀外侧","臀深处","坐久痛","走路牵拉","按压酸胀"],
+    "坐骨神经痛":["臀后侧串痛","大腿后侧","小腿麻胀","脚底麻","久坐加重"],
+    "腿麻":["大腿麻","小腿麻","脚趾麻","单侧明显","夜间明显"],
+    "髋部痛":["腹股沟牵拉","髋外侧痛","迈步不适","上下楼痛","盘腿受限"]
+  },
+  "lateral_thigh": {
+    "大腿外侧痛":["髂胫束紧","大腿外侧麻","走路加重","跑跳后明显","按压酸痛"],
+    "膝关节痛":["膝内侧","膝外侧","髌周痛","上下楼痛","蹲起痛"],
+    "脚踝不适":["外踝痛","内踝痛","崴脚后","走路不稳","肿胀明显"],
+    "小腿抽筋":["夜间抽筋","运动后","腓肠肌紧","足底牵拉","反复发作"],
+    "足底痛":["足跟痛","前脚掌痛","晨起落地痛","走久痛","足弓酸"]
+  }
+};
 // 运行时从 JSON 配置加载（异步）
 let _symptomChipsCache = null;
 async function _loadSymptomChips(){
@@ -2103,11 +2433,35 @@ async function _loadSymptomChips(){
 }
 
 let selectedSymptoms = {};
+let selectedSymptomDetails = {};
+
+function _regionDetailBank(rk){
+  return _SYMPTOM_DETAIL_FALLBACK[rk] || {};
+}
+
+function _mergeSymptomOptions(rk, options){
+  const seen = new Set();
+  const merged = [];
+  (options || []).forEach(c => {
+    const chip = typeof c === 'string' ? {label:c,keywords:[]} : c;
+    if(chip?.label && !seen.has(chip.label)){
+      seen.add(chip.label);
+      merged.push(chip);
+    }
+  });
+  Object.keys(_regionDetailBank(rk)).forEach(label => {
+    if(!seen.has(label)){
+      seen.add(label);
+      merged.push({label,keywords:[label]});
+    }
+  });
+  return merged;
+}
 
 // 根据输入文字自动高亮匹配的症状芯片
 function _autoMatchChipsFromText(rk, text){
   if(!text || !_symptomChipsCache) return;
-  const chips = _symptomChipsCache[rk] || [];
+  const chips = _mergeSymptomOptions(rk, _symptomChipsCache[rk] || []);
   let changed = false;
   chips.forEach(chip => {
     const alreadySelected = (selectedSymptoms[rk]||[]).includes(chip.label);
@@ -2127,25 +2481,43 @@ async function updateSymptomCheckboxes(rk){
   const container = document.getElementById('symptom-chip-inline');
   if(!container) return;
   const chips = await _loadSymptomChips();
-  const options = (chips[rk] || _SYMPTOM_FALLBACK[rk] || []).map(c => typeof c === 'string' ? {label:c,keywords:[]} : c);
+  const options = _mergeSymptomOptions(rk, chips[rk] || _SYMPTOM_FALLBACK[rk] || []);
   const rkSymptoms = selectedSymptoms[rk] || [];
+  const rkDetails = selectedSymptomDetails[rk] || {};
   const hasNone = rkSymptoms.length === 0;
   if(!options.length){container.style.display='none';return;}
   container.style.display='flex';
-  let html = '<span style="font-size:11px;color:#9ca3af;line-height:28px;margin-right:4px">不适症状：</span>';
+  let html = '<div class="symptom-question-wrap"><div class="symptom-question-row"><span class="symptom-question-label">常见追问：</span>';
   options.forEach(chip => {
     const opt = chip.label; const checked = rkSymptoms.includes(opt);
-    html += `<span class="symptom-chip${checked?' chip-selected':''}" onclick="toggleChip('${rk}','${esc(opt)}',this)" data-symptom="${esc(opt)}">${esc(opt)}</span>`;
+    html += `<span class="symptom-chip${checked?' chip-selected':''}" onclick="toggleChipFromEl(this)" data-rk="${esc(rk)}" data-symptom="${esc(opt)}">${esc(opt)}</span>`;
   });
-  html += `<span class="symptom-chip none-chip${hasNone?' chip-selected':''}" onclick="clearChipNone('${rk}')">${hasNone?'✓ ':''}无其他不适</span>`;
+  html += `<span class="symptom-chip none-chip${hasNone?' chip-selected':''}" onclick="clearChipNone('${rk}')">${hasNone?'✓ ':''}无其他不适</span></div>`;
+  rkSymptoms.forEach(symptom => {
+    const details = _regionDetailBank(rk)[symptom] || [];
+    if(!details.length) return;
+    html += `<div class="symptom-detail-row"><span class="symptom-detail-title">${esc(symptom)}：</span>`;
+    details.forEach(detail => {
+      const checked = (rkDetails[symptom] || []).includes(detail);
+      html += `<span class="symptom-chip symptom-chip-secondary${checked?' chip-selected':''}" onclick="toggleSymptomDetailFromEl(this)" data-rk="${esc(rk)}" data-symptom="${esc(symptom)}" data-detail="${esc(detail)}">${esc(detail)}</span>`;
+    });
+    html += '</div>';
+  });
+  html += '</div>';
   container.innerHTML = html;
 }
 
+function toggleChipFromEl(el){
+  toggleChip(el?.dataset?.rk || selectedRegion, el?.dataset?.symptom || '', el);
+}
+
 function toggleChip(rk, symptom, el){
+  if(!symptom) return;
   if(!selectedSymptoms[rk]) selectedSymptoms[rk] = [];
   const idx = selectedSymptoms[rk].indexOf(symptom);
   if(idx >= 0){
     selectedSymptoms[rk].splice(idx, 1);
+    if(selectedSymptomDetails[rk]) delete selectedSymptomDetails[rk][symptom];
   } else {
     selectedSymptoms[rk].push(symptom);
   }
@@ -2153,14 +2525,33 @@ function toggleChip(rk, symptom, el){
   updateSymptomSummary();
 }
 
+function toggleSymptomDetailFromEl(el){
+  const rk = el?.dataset?.rk || selectedRegion;
+  const symptom = el?.dataset?.symptom || '';
+  const detail = el?.dataset?.detail || '';
+  if(!symptom || !detail) return;
+  if(!selectedSymptoms[rk]) selectedSymptoms[rk] = [];
+  if(!selectedSymptoms[rk].includes(symptom)) selectedSymptoms[rk].push(symptom);
+  if(!selectedSymptomDetails[rk]) selectedSymptomDetails[rk] = {};
+  if(!selectedSymptomDetails[rk][symptom]) selectedSymptomDetails[rk][symptom] = [];
+  const arr = selectedSymptomDetails[rk][symptom];
+  const idx = arr.indexOf(detail);
+  if(idx >= 0) arr.splice(idx, 1);
+  else arr.push(detail);
+  updateSymptomCheckboxes(rk);
+  updateSymptomSummary();
+}
+
 function clearChipNone(rk){
   selectedSymptoms[rk] = [];
+  selectedSymptomDetails[rk] = {};
   updateSymptomCheckboxes(rk);
   updateSymptomSummary();
 }
 
 function clearSymptoms(){
   selectedSymptoms = {};
+  selectedSymptomDetails = {};
   updateSymptomCheckboxes(selectedRegion);
   const sst=document.getElementById('symptom-summary-text');if(sst)sst.textContent='无其他不适';
 }
@@ -2170,8 +2561,119 @@ function updateSymptomSummary(){
 }
 
 function getSelectedSymptomsText(){
-  const rk = selectedRegion;
-  return (selectedSymptoms[rk]||[]).join('，');
+  const regions=(selectedRegions&&selectedRegions.length?selectedRegions:[selectedRegion]).filter(Boolean);
+  return regions.flatMap(rk => (selectedSymptoms[rk]||[]).map(symptom=>{
+    const details = selectedSymptomDetails[rk]?.[symptom] || [];
+    const body=details.length ? `${symptom}（${details.join('、')}）` : symptom;
+    return `${regionDisplayName(rk)}：${body}`;
+  })).join('，');
+}
+
+let techSymptomRound=1;
+
+function _selectedRegionKeys(){
+  return (selectedRegions&&selectedRegions.length?selectedRegions:[selectedRegion]).filter(Boolean);
+}
+
+function _selectedSymptomSet(){
+  const set=new Set();
+  Object.values(selectedSymptoms||{}).forEach(arr=>(arr||[]).forEach(x=>set.add(x)));
+  Object.values(selectedSymptomDetails||{}).forEach(group=>{
+    Object.values(group||{}).forEach(arr=>(arr||[]).forEach(x=>set.add(x)));
+  });
+  return set;
+}
+
+async function renderTechSymptomSuggestions(round){
+  const panel=document.getElementById('tech-symptom-panel');
+  const listEl=document.getElementById('tech-symptom-list');
+  const titleEl=document.getElementById('tech-symptom-round-title');
+  const hintEl=document.getElementById('tech-symptom-round-hint');
+  if(!panel||!listEl)return;
+  techSymptomRound=Math.max(1,Math.min(3,round||techSymptomRound||1));
+  const regions=_selectedRegionKeys();
+  if(!regions.length){panel.style.display='none';return;}
+  const chips=await _loadSymptomChips();
+  const selectedSet=_selectedSymptomSet();
+  const candidates=[];
+  const push=(item)=>{
+    if(!item||!item.label)return;
+    const key=item.rk+'::'+item.kind+'::'+item.label+'::'+(item.symptom||'');
+    if(candidates.some(x=>x.key===key))return;
+    candidates.push({...item,key});
+  };
+
+  if(techSymptomRound===1){
+    regions.forEach((rk,ri)=>{
+      _mergeSymptomOptions(rk,chips[rk]||_SYMPTOM_FALLBACK[rk]||[]).forEach((chip,ci)=>{
+        push({rk,kind:'symptom',label:chip.label,score:100-ri*6-ci});
+      });
+    });
+  }else if(techSymptomRound===2){
+    regions.forEach(rk=>{
+      (selectedSymptoms[rk]||[]).forEach(symptom=>{
+        (_regionDetailBank(rk)[symptom]||[]).forEach((detail,di)=>{
+          push({rk,kind:'detail',symptom,label:detail,score:120-di});
+        });
+      });
+    });
+    if(!candidates.length){
+      regions.forEach(rk=>{
+        _mergeSymptomOptions(rk,chips[rk]||_SYMPTOM_FALLBACK[rk]||[]).slice(0,5).forEach((chip,ci)=>{
+          push({rk,kind:'symptom',label:chip.label,score:80-ci});
+        });
+      });
+    }
+  }else{
+    regions.forEach((rk,ri)=>{
+      _mergeSymptomOptions(rk,chips[rk]||_SYMPTOM_FALLBACK[rk]||[]).forEach((chip,ci)=>{
+        if(!selectedSet.has(chip.label))push({rk,kind:'symptom',label:chip.label,score:70-ri*4-ci});
+      });
+    });
+    ['夜间加重','活动受限','按压痛','麻木放射','久坐加重','走路加重'].forEach((label,i)=>{
+      push({rk:regions[0],kind:'detail',symptom:(selectedSymptoms[regions[0]]||[])[0]||'补充表现',label,score:60-i});
+    });
+  }
+
+  const top=candidates.sort((a,b)=>b.score-a.score).slice(0,10);
+  panel.style.display='block';
+  if(titleEl)titleEl.textContent=techSymptomRound===1?'常见症状':'继续细化';
+  if(hintEl)hintEl.textContent=`第 ${techSymptomRound} / 3 轮，也可直接语音输入`;
+  if(!top.length){
+    listEl.innerHTML='<div class="yek-tech-symptom-empty">可以直接语音或文字描述顾客情况。</div>';
+    return;
+  }
+  listEl.innerHTML=top.map(item=>{
+    const active=selectedSet.has(item.label);
+    return `<button type="button" class="yek-tech-symptom-chip${active?' active':''}" data-rk="${esc(item.rk)}" data-kind="${esc(item.kind)}" data-symptom="${esc(item.symptom||'')}" data-label="${esc(item.label)}" onclick="selectTechSymptomSuggestion(this)">${esc(item.label)}</button>`;
+  }).join('');
+}
+
+function selectTechSymptomSuggestion(btn){
+  const rk=btn?.dataset?.rk||selectedRegion;
+  const kind=btn?.dataset?.kind||'symptom';
+  const label=btn?.dataset?.label||'';
+  const symptom=btn?.dataset?.symptom||'';
+  if(!label)return;
+  if(kind==='detail'){
+    const base=symptom||((selectedSymptoms[rk]||[])[0])||'补充表现';
+    if(!selectedSymptoms[rk])selectedSymptoms[rk]=[];
+    if(!selectedSymptoms[rk].includes(base))selectedSymptoms[rk].push(base);
+    if(!selectedSymptomDetails[rk])selectedSymptomDetails[rk]={};
+    if(!selectedSymptomDetails[rk][base])selectedSymptomDetails[rk][base]=[];
+    const arr=selectedSymptomDetails[rk][base];
+    const idx=arr.indexOf(label);
+    if(idx>=0)arr.splice(idx,1);else arr.push(label);
+  }else{
+    if(!selectedSymptoms[rk])selectedSymptoms[rk]=[];
+    const idx=selectedSymptoms[rk].indexOf(label);
+    if(idx>=0){
+      selectedSymptoms[rk].splice(idx,1);
+      if(selectedSymptomDetails[rk])delete selectedSymptomDetails[rk][label];
+    }else selectedSymptoms[rk].push(label);
+  }
+  updateSymptomSummary();
+  renderTechSymptomSuggestions(Math.min(3,(techSymptomRound||1)+1));
 }
 
 // ── 内联安全勾选 ──
@@ -2778,14 +3280,65 @@ function buildInvitationText(d){
 
 // 顾客预后卡 + 技师邀约话术卡（复用原"操作注意"/"立即停止"两张卡，统一在此渲染）
 async function renderTechCautions(d){
+  const opCard=document.getElementById('tech-op-card');
+  const opFocus=document.getElementById('tech-focus');
+  if(opCard&&opFocus&&(opFocus.textContent||'').trim()&&!(d.service_permission==='blocked'||d.stop_current_service)){
+    opCard.style.display='block';
+  }
+  const cautionsCard=document.getElementById('tech-cautions-card');
+  if(cautionsCard)cautionsCard.style.display='block';
   const prog=document.getElementById('tech-cautions');
   if(prog)prog.innerHTML='<div class="tech-v7-info-box"><div>'+esc(buildPrognosisText(d))+'</div></div>';
   const inviteCard=document.getElementById('tech-stop-card');
   const inviteEl=document.getElementById('tech-stop');
   if(inviteCard&&inviteEl){
-    inviteCard.style.display='block';
+    inviteCard.style.display='none';
     inviteEl.innerHTML='<div class="tech-v7-info-box"><div>'+esc(buildInvitationText(d))+'</div></div>';
   }
+  const prompts=document.getElementById('tech-option-prompts');
+  if(prompts)prompts.style.display='flex';
+  const toolsCard=document.getElementById('tech-dialog-tools-card');
+  if(toolsCard)toolsCard.style.display='block';
+}
+
+async function toggleTechOptional(id,btn){
+  const out=document.getElementById('tech-option-output');
+  if(!out)return;
+  const alreadyActive=btn?.classList.contains('active');
+  document.querySelectorAll('#tech-option-prompts button').forEach(b=>b.classList.remove('active'));
+  if(alreadyActive){
+    out.style.display='none';
+    out.innerHTML='';
+    return;
+  }
+  if(btn)btn.classList.add('active');
+  out.style.display='block';
+  out.innerHTML='<div style="color:var(--yek-muted)">正在整理内容…</div>';
+  let title='补充内容',html='';
+  if(id==='tech-stop-card'){
+    title='邀约话术';
+    html=document.getElementById('tech-stop')?.innerHTML||'<div class="tech-v7-info-box"><div>暂无邀约话术，可先补充顾客反应后重新生成。</div></div>';
+  }else if(id==='tech-pathology'){
+    title='机制解释';
+    const text=(document.getElementById('tech-pathology-text')?.textContent||'').trim();
+    html=text?`<div class="tech-v7-info-box"><div>${esc(text)}</div></div>`:'';
+    if(!html){
+      try{
+        const q=`请用门店技师能理解的话，解释${regionDisplayName(selectedRegion)}相关不适的可能软组织机制，强调安全边界。`;
+        const resp=await fetch('/agent/knowledge-ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:curSid||'',question:q,current_case_context:{text:document.getElementById('tech-customer-entry')?.value||document.getElementById('main-input')?.value||'',facts:{region:selectedRegion}},role:'technician'})});
+        const d=await resp.json();
+        const answer=d.knowledge_card?.answer_text||d.answer_text||'暂未检索到明确解释，可继续补充症状后重新生成。';
+        html=`<div class="tech-v7-info-box"><div>${esc(answer)}</div></div>`;
+      }catch(e){
+        html='<div class="tech-v7-info-box"><div>机制解释暂时不可用。可稍后重试，或补充压痛点、活动受限方向后重新生成。</div></div>';
+      }
+    }
+  }else if(id==='tech-evidence-card'){
+    title='依据关联路径';
+    html=document.getElementById('tech-hops')?.innerHTML||'<span style="color:var(--yek-muted)">暂无关联路径</span>';
+  }
+  out.innerHTML=`<h3>${title}</h3>${html}`;
+  requestAnimationFrame(()=>{out.scrollIntoView({block:'nearest',behavior:'smooth'});});
 }
 
 function renderSafetyResult(r){
@@ -2955,6 +3508,7 @@ async function autoSaveCustomerLog(d){
 
     logs.unshift(log);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    if(typeof refreshTechDirectories==='function')refreshTechDirectories();
   } catch(e) { /* 静默降级 */ }
 }
 
@@ -3027,6 +3581,10 @@ async function renderTech(d){
   const tc=d.technician_card||{},cc=d.customer_card||{},ni=d.normalized_input||{},perm=d.service_permission,_stop=d.stop_current_service||false;
   const pos=(ni.positive_terms||[]).filter(t=>t.length>=2);
   const neg=(ni.negative_terms||[]).filter(t=>t.length>=2).slice(0,6);
+  const summaryCard=document.getElementById('tech-summary-card');
+  if(summaryCard)summaryCard.style.display='block';
+  const imageCard=document.querySelector('.tech-ai-image');
+  if(imageCard)imageCard.style.display='block';
 
   // ── LEFT: Customer summary ──
   const symText = (pos.length ? pos.join('、') : '') + ' ' + (document.getElementById('main-input')?.value||'');
@@ -3050,9 +3608,9 @@ async function renderTech(d){
   // ── LEFT: Status badge ──
   const stat=document.getElementById('tech-status');
   if(perm==='blocked'&&_stop){stat.className='tech-v7-status blocked';stat.textContent='⛔ 已阻断';}
-  else if(perm==='blocked'){stat.className='tech-v7-status blocked';stat.textContent='⛔ 需先确认';}
+  else if(perm==='blocked'){stat.className='tech-v7-status blocked';stat.textContent='需补充信息';}
   else if(perm==='limited'){stat.className='tech-v7-status limited';stat.textContent='⚠ 受限服务';}
-  else if(perm==null){stat.className='tech-v7-status pending';stat.textContent='待顾客确认';}
+  else if(perm==null){stat.className='tech-v7-status pending';stat.textContent='信息待补充';}
   else{stat.className='tech-v7-status allowed';stat.textContent='✓ 可服务';}
 
   // ── LEFT: Supplement bar ──
@@ -3113,7 +3671,7 @@ async function renderTech(d){
     conclEl.style.borderLeftColor='var(--brand)';conclEl.style.background='var(--brand-soft)';
   }else if(perm===null){
     conclSection.style.display='block';
-    conclEl.textContent='等待顾客完成安全确认，当前为通用参考方案。';
+    conclEl.textContent='当前信息还不完整，先按通用参考方案处理；可继续补充现场观察后更新。';
     conclEl.style.borderLeftColor='var(--text-secondary)';conclEl.style.background='#f8fafc';
   }else{
     conclSection.style.display='block';
@@ -3123,7 +3681,7 @@ async function renderTech(d){
   }
 
   // ── RIGHT: Operation focus ──
-  const opCard=document.getElementById('tech-op-card'),focus=document.getElementById('tech-focus'),focusExtra=document.getElementById('tech-op-extra'),focusMore=document.getElementById('tech-op-more');
+  const opCard=document.getElementById('tech-op-card'),focus=document.getElementById('tech-focus'),focusExtra=document.getElementById('tech-op-extra'),focusMore=document.getElementById('tech-op-more'),serviceNote=document.getElementById('tech-service-note');
   const stopCard=document.getElementById('tech-stop-card'),stopEl=document.getElementById('tech-stop');
 
   if(perm==='blocked'){
@@ -3137,7 +3695,7 @@ async function renderTech(d){
     const ops=guidePlanFocus?guidePlanFocus.focus.slice(0,5):[];
     const structNames=displayStructs.slice(0,5).map(s=>typeof s==='string'?s:(s.display_name||'未知结构'));
 
-    if(ops.length && perm!==null){
+    if(ops.length){
       opCard.style.display='block';
       const top3=ops.slice(0,3),extraOps=ops.slice(3);
       focus.innerHTML=top3.map((o,i)=>{
@@ -3153,15 +3711,26 @@ async function renderTech(d){
         }).join('');
         focusMore.style.display='block';
       }else{focusMore.style.display='none';}
-    }else if(structNames.length && perm!==null){
+    }else if(structNames.length){
       opCard.style.display='block';
       const top3=structNames.slice(0,3);
-      focus.innerHTML=top3.map((n,i)=>`<div class="tech-v7-action-item"><div class="tech-v7-action-num">${i+1}</div><div class="tech-v7-action-body"><strong>${esc(n)}</strong>根据顾客反应进行轻柔处理</div></div>`).join('');
+      const actionText=perm===null?'先确认必要安全信息，采用轻柔评估性放松，避免强刺激与深压':'根据顾客反应进行轻柔处理';
+      focus.innerHTML=top3.map((n,i)=>`<div class="tech-v7-action-item"><div class="tech-v7-action-num">${i+1}</div><div class="tech-v7-action-body"><strong>${esc(n)}</strong>${esc(actionText)}</div></div>`).join('');
       focusMore.style.display='none';
-    }else if(perm!==null){
+    }else{
       opCard.style.display='block';
-      focus.innerHTML=`<div class="tech-v7-action-item"><div class="tech-v7-action-num">1</div><div class="tech-v7-action-body"><strong>${perm==='limited'?'轻柔舒缓操作':'常规操作'}</strong>${perm==='limited'?'注意观察顾客反应与耐受度':'根据部位进行放松调理'}</div></div>`;
+      const fallbackTitle=perm===null?'轻柔评估性操作':(perm==='limited'?'轻柔舒缓操作':'常规操作');
+      const fallbackDesc=perm===null?'先补齐安全确认；现场仅做轻柔触诊、活动度观察和浅层放松，避免诱发或加重症状':(perm==='limited'?'注意观察顾客反应与耐受度':'根据部位进行放松调理');
+      focus.innerHTML=`<div class="tech-v7-action-item"><div class="tech-v7-action-num">1</div><div class="tech-v7-action-body"><strong>${fallbackTitle}</strong>${fallbackDesc}</div></div>`;
       focusMore.style.display='none';
+    }
+    if(serviceNote){
+      const note=perm===null
+        ? '注意要点：安全信息未完全确认前，仅做轻柔评估、浅层放松和活动度观察；避免深压、扳动和诱发症状的动作。'
+        : perm==='limited'
+          ? '注意要点：本次按受限服务处理，力度从轻到中，持续观察顾客表情、放射痛、麻木和头晕等反应；不追求一次做透。'
+          : '注意要点：以顾客即时反馈为准，先浅后深、先松解再评估活动度；若出现麻木、放射痛、头晕或症状加重，应立即停止并重新评估。';
+      serviceNote.textContent=note;
     }
 
     // 「立即停止」卡已复用为「技师邀约话术」卡，统一由 renderTechCautions 渲染，此处不再写入。
@@ -3175,12 +3744,12 @@ async function renderTech(d){
   if(pathEl&&pathTextEl){
     const backendReason=tc.pathology_reason||'';
     if(backendReason){
-      pathEl.style.display='block';pathTextEl.textContent=backendReason;
+      pathEl.style.display='none';pathTextEl.textContent=backendReason;
     }else{
       const symTx=(d.normalized_input?.positive_terms||[]).join(' ')+' '+(getSelectedSymptomsText?getSelectedSymptomsText():'');
       let guideReason='';
       try{guideReason=await buildPathologyFromGuide(selectedRegion,symTx);}catch(e){}
-      if(guideReason){pathEl.style.display='block';pathTextEl.textContent=guideReason;}
+      if(guideReason){pathEl.style.display='none';pathTextEl.textContent=guideReason;}
       else{pathEl.style.display='none';}
     }
   }
@@ -3202,6 +3771,8 @@ async function renderTech(d){
     hopHtml+='</div>';
     hopEl.innerHTML=hopHtml;
   }else if(hopEl){hopEl.innerHTML='<span style="font-size:14px;color:var(--text-secondary)">暂无关联路径</span>';}
+  const evidenceCard=document.getElementById('tech-evidence-card');
+  if(evidenceCard)evidenceCard.style.display='none';
 
   // ── RIGHT: Acupoints ──
   const acupoints=tc.recommended_acupoints||[];const acuEl=document.getElementById('tech-acupoints'),acuContent=document.getElementById('tech-acupoints-content');
@@ -3571,11 +4142,14 @@ async function _renderTechDefaultPlan(d){
   } : (_REGION_DEFAULT_PLAN[selectedRegion] || _DEFAULT_PLAN_FALLBACK);
 
   const opEl = document.getElementById('tech-op');
+  const opCard = document.getElementById('tech-op-card');
   const focEl = document.getElementById('tech-focus');
+  const serviceNote = document.getElementById('tech-service-note');
   const sugEl = document.getElementById('tech-suggestion');
   const stopEl = document.getElementById('tech-stop');
 
   if(opEl && focEl){
+    if(opCard)opCard.style.display = 'block';
     opEl.style.display = 'block';
     focEl.innerHTML = plan.focus.slice(0,3).map((f,i)=>{
       const parts = f.split(/[：:]/);
@@ -3587,6 +4161,10 @@ async function _renderTechDefaultPlan(d){
     sugEl.style.display = 'block';
     sugEl.textContent = plan.suggestion;
   }
+  if(serviceNote){
+    const cautions=(plan.cautions||['未完成安全确认前避免深压、强刺激和快速扳动。']).join('；');
+    serviceNote.textContent='注意要点：'+cautions;
+  }
   if(stopEl){ stopEl.style.display = 'none'; }
   const pathEl = document.getElementById('tech-pathology');
   const pathTextEl = document.getElementById('tech-pathology-text');
@@ -3594,14 +4172,14 @@ async function _renderTechDefaultPlan(d){
                   (getSelectedSymptomsText ? getSelectedSymptomsText() : '');
   const pathText = await buildPathologyFromGuide(selectedRegion, symText);
   if(pathEl && pathTextEl && pathText){
-    pathEl.style.display = 'block';
+    pathEl.style.display = 'none';
     pathTextEl.textContent = pathText;
   }
 
   // extras moved to tech-extra (below) as reference note
   const extraEl = document.getElementById('tech-extra');
   if(extraEl){
-    extraEl.style.display = 'block';
+    extraEl.style.display = 'none';
     extraEl.innerHTML = `
       <div style="font-size:14px;color:var(--text-secondary);margin-bottom:8px">✏️ 技师补充（核实后更新方案）</div>
       <textarea id="tech-notes-input" rows="3" placeholder="补充顾客实际情况，如：局部有明显压痛点、活动度受限…" style="width:100%;font-size:15px;border:1px solid var(--border);border-radius:10px;padding:10px;resize:vertical;box-sizing:border-box;background:#fff;color:var(--text-main)"></textarea>
@@ -3676,23 +4254,33 @@ function initCy(rg){
 (function _bindInputAutoMatch(){
   // 延迟绑定，确保 DOM 已就绪
   const bind = () => {
-    const inp = document.getElementById('main-input');
-    if(!inp) return;
+    const inputs = [document.getElementById('main-input'),document.getElementById('tech-customer-entry')].filter(Boolean);
+    if(!inputs.length) return;
     let _timer = null;
-    inp.addEventListener('input', () => {
+    inputs.forEach(inp=>{
+      inp.addEventListener('focus',()=>{
+        if(typeof renderTechSymptomSuggestions==='function')renderTechSymptomSuggestions(techSymptomRound||1);
+      });
+      inp.addEventListener('input', () => {
       clearTimeout(_timer);
       _timer = setTimeout(() => {
         const text = inp.value.trim();
         if(text.length >= 2){
           // 根据输入文字自动推理并切换部位分区
           const inferred = inferRegionFromText(text);
-          if(inferred && inferred !== selectedRegion){
+          if(inferred && !(selectedRegions||[]).includes(inferred)){
             selectRegion(inferred);
           }
           _autoMatchChipsFromText(selectedRegion, text);
+          if(typeof renderTechSymptomSuggestions==='function')renderTechSymptomSuggestions(techSymptomRound||1);
           updateSymptomSummary();
+          if(inp.id==='tech-customer-entry'){
+            const status=document.getElementById('tech-entry-status');
+            if(status){status.textContent='已根据输入更新候选词。';status.style.color='var(--yek-muted)';}
+          }
         }
       }, 400);  // 输入停顿 400ms 后触发，避免每个字都匹配
+      });
     });
   };
   if(document.readyState === 'loading'){
@@ -3714,9 +4302,7 @@ async function knowledgeAsk(){
 }
 </script>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     颐而康 UI V4：现代人体部位选择器
-     使用方法：把本段完整追加到真实项目 app/static/index.html 的 
+<!-- 颐而康 UI V4：现代人体部位选择器 -->
 <script id="yek-body-map-runtime-v2">
 (function(){
   const FRONT_IMG='/static/assets/yek-body-front-tcm.png';
@@ -3808,6 +4394,12 @@ async function knowledgeAsk(){
   function logs(){return read(LOG_KEY,[])}
   function active(){const id=localStorage.getItem(ACTIVE_KEY)||'';return customers().find(c=>c.id===id)||null}
   function regionName(k){try{return window.regionDisplayName?window.regionDisplayName(k):k}catch(e){return k||'未记录'}}
+  function currentName(){
+    return (typeof yekCustomerValue==='function'?yekCustomerValue('tech-customer-name'):(document.getElementById('tech-customer-name')?.value||'').trim());
+  }
+  function currentGender(){
+    return (typeof yekCustomerField==='function'?(yekCustomerField('tech-customer-gender')?.value||''):(document.getElementById('tech-customer-gender')?.value||''));
+  }
 
   function ensureCustomer(name,gender){
     name=(name||'').trim();gender=gender||'';
@@ -3826,6 +4418,54 @@ async function knowledgeAsk(){
     return c;
   }
 
+  function matchCustomerFromText(text){
+    const source=String(text||'').replace(/\s+/g,'');
+    if(!source)return null;
+    const list=customers().slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+    return list.find(c=>{
+      const name=String(c.name||'').replace(/\s+/g,'');
+      if(name && name.length>=2 && source.includes(name)) return true;
+      const shortName=name.replace(/(女士|先生|老师|师傅|姐|哥|阿姨|叔叔)$/,'');
+      return shortName && shortName.length>=2 && source.includes(shortName);
+    }) || null;
+  }
+
+  function inferCustomerFromText(text){
+    const source=String(text||'').replace(/\s+/g,'');
+    const suffixMatch=source.match(/([\u4e00-\u9fa5]{1,4}(?:女士|先生|老师|师傅|姐|哥|阿姨|叔叔))/);
+    const contextMatch=source.match(/([\u4e00-\u9fa5]{2,4})(?:今天|本次|主诉|反馈|说|表示|右侧|左侧|颈|肩|腰|臀|腿)/);
+    const raw=(suffixMatch?.[1]||contextMatch?.[1]||'').replace(/^(顾客|客户|患者)/,'');
+    if(!raw)return null;
+    const gender=/先生|哥|叔叔/.test(raw)?'男':/女士|姐|阿姨/.test(raw)?'女':'';
+    return {name:raw,gender};
+  }
+
+  function resolveCustomerForText(text, allowCreate=true){
+    const matched=matchCustomerFromText(text);
+    if(matched){
+      localStorage.setItem(ACTIVE_KEY,matched.id);
+      if(typeof yekSyncCustomerFields==='function')yekSyncCustomerFields(matched.name||'',matched.gender||'');
+      fillActive();
+      return matched;
+    }
+    const inferred=inferCustomerFromText(text);
+    if(inferred?.name){
+      const list=customers();
+      const existing=list.find(c=>c.name===inferred.name);
+      if(existing){
+        localStorage.setItem(ACTIVE_KEY,existing.id);
+        if(typeof yekSyncCustomerFields==='function')yekSyncCustomerFields(existing.name||'',existing.gender||'');
+        fillActive();
+        return existing;
+      }
+      if(allowCreate)return ensureCustomer(inferred.name,inferred.gender);
+    }
+    const c=active();
+    if(c)return c;
+    const name=currentName();
+    return (allowCreate && name) ? ensureCustomer(name,currentGender()) : null;
+  }
+
   function historyFor(c){
     if(!c)return [];
     return logs().filter(l=>l.customerId===c.id || (c.name&&l.name===c.name)).sort((a,b)=>(b.id||0)-(a.id||0));
@@ -3841,45 +4481,160 @@ async function knowledgeAsk(){
     if(last.status==='需转诊'||last.service_permission==='blocked')parts.push('上次存在暂停服务/转介记录，本次必须先复核。');
     return parts.join('<br>');
   }
+  function renderCustomerDirectory(){
+    const box=document.getElementById('tech-customer-list');if(!box)return;
+    const list=customers().slice().sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+    const currentId=localStorage.getItem(ACTIVE_KEY)||'';
+    if(!list.length){
+      box.innerHTML='<div class="yek-tech-empty-list">暂无顾客记录。完成一次分析后会自动出现在这里。</div>';
+      return;
+    }
+    box.innerHTML=list.slice(0,12).map(c=>{
+      const hs=historyFor(c);
+      const last=hs[0];
+      const meta=[c.gender,last?regionName(last.region):'',last?.dateShort||''].filter(Boolean).join(' · ')||'暂无服务记录';
+      return `<button type="button" class="yek-tech-customer-item ${c.id===currentId?'active':''}" onclick="selectTechCustomer('${escHtml(c.id)}')"><span><strong>${escHtml(c.name||'未命名顾客')}</strong><span>${escHtml(meta)}</span></span><span>${hs.length||0}次</span></button>`;
+    }).join('');
+  }
+  function renderSessionDirectory(){
+    const box=document.getElementById('tech-session-list');if(!box)return;
+    const recentLogs=logs().slice().sort((a,b)=>(b.id||0)-(a.id||0));
+    const customerRows=customers().map(c=>{
+      const hs=historyFor(c);
+      const last=hs[0];
+      return {
+        id:c.id,
+        logId:last?.id||'',
+        name:c.name||'未命名顾客',
+        region:last?regionName(last.region):'未记录部位',
+        sub:[last?.dateShort||'',String(last?.symptoms||c.notes||'').slice(0,34)].filter(Boolean).join('｜')||'等待第一次方案',
+        count:hs.length,
+        active:c.id===(localStorage.getItem(ACTIVE_KEY)||'')
+      };
+    });
+    const orphanRows=recentLogs.filter(l=>!l.customerId).slice(0,8).map(l=>({
+      id:'',
+      logId:l.id||'',
+      name:l.name||'未命名顾客',
+      region:regionName(l.region),
+      sub:[l.dateShort||'',String(l.symptoms||'').slice(0,34)].filter(Boolean).join('｜'),
+      count:1,
+      active:false
+    }));
+    const list=[...customerRows,...orphanRows].slice(0,18);
+    if(!list.length){
+      box.innerHTML='<div class="yek-tech-empty-list">暂无对话记录。生成方案后会自动出现在这里。</div>';
+      return;
+    }
+    box.innerHTML=list.map(row=>{
+      const target=row.logId?`selectTechSession('${escHtml(String(row.logId))}')`:`selectTechCustomer('${escHtml(row.id)}')`;
+      return `<button type="button" class="yek-tech-session-item ${row.active?'active':''}" onclick="${target}"><strong>${escHtml(row.name)}<em>${row.count||0}</em></strong><span>${escHtml(row.region)} · ${escHtml(row.sub||'点击继续')}</span></button>`;
+    }).join('');
+  }
+  window.refreshTechDirectories=function(){renderCustomerDirectory();renderSessionDirectory();};
   function fillActive(){
     const c=active();
     if(typeof yekSyncCustomerFields==='function')yekSyncCustomerFields(c?.name||'',c?.gender||'');
     if(typeof yekSetHistoryHint==='function')yekSetHistoryHint(c?historySummary(c):'尚未绑定既往顾客。填写称呼后，本次分析将自动归档。');
+    renderCustomerDirectory();
+    renderSessionDirectory();
   }
+  window.selectTechCustomer=function(id){
+    if(id)localStorage.setItem(ACTIVE_KEY,id);
+    fillActive();
+    setStatus('已切换顾客，可在右侧继续录入本次变化。','ok');
+  };
+  window.selectTechSession=function(id){
+    const record=logs().find(x=>String(x.id||'')===String(id||''));if(!record)return;
+    if(record.customerId)localStorage.setItem(ACTIVE_KEY,record.customerId);
+    if(record.region&&typeof selectRegion==='function')selectRegion(record.region);
+    const entry=document.getElementById('tech-customer-entry');
+    if(entry)entry.value=record.symptoms||'';
+    const main=document.getElementById('main-input');
+    if(main)main.value=record.symptoms||'';
+    fillActive();
+    setStatus('已载入这条既往对话，可继续补充后更新方案。','ok');
+  };
+  window.startNewTechConversation=function(){
+    const entry=document.getElementById('tech-customer-entry');if(entry)entry.value='';
+    const main=document.getElementById('main-input');if(main)main.value='';
+    setStatus('右侧已清空。输入顾客称呼时会自动接到对应既往记录。');
+  };
   window.onCustomerInfoChange=function(){
-    const name=(typeof yekCustomerValue==='function'?yekCustomerValue('tech-customer-name'):(document.getElementById('tech-customer-name')?.value||'').trim());
-    const gender=(typeof yekCustomerField==='function'?(yekCustomerField('tech-customer-gender')?.value||''):(document.getElementById('tech-customer-gender')?.value||''));
+    const name=currentName();
+    const gender=currentGender();
     if(name) ensureCustomer(name,gender);
     fillActive();
   };
 
   function currentText(){return (document.getElementById('tech-customer-entry')?.value||'').trim()}
+  function currentRegionKeys(){
+    try{if(typeof _selectedRegionKeys==='function')return _selectedRegionKeys();}catch(e){}
+    try{if(Array.isArray(selectedRegions)&&selectedRegions.length)return selectedRegions.filter(Boolean);}catch(e){}
+    try{return [selectedRegion].filter(Boolean);}catch(e){return ['lumbar_gluteal'];}
+  }
   function setStatus(msg,type=''){
     const el=document.getElementById('tech-entry-status');if(!el)return;
     el.textContent=msg;el.style.color=type==='error'?'#b33f3f':type==='ok'?'#176f68':'var(--yek-muted)';
   }
+  let techEntryBusy=false;
+  function setEntryBusy(busy){
+    techEntryBusy=!!busy;
+    const send=document.getElementById('tech-entry-send');
+    const mic=document.getElementById('tech-entry-mic');
+    if(send){send.disabled=techEntryBusy;send.textContent=techEntryBusy?'…':'↑';}
+    if(mic)mic.disabled=techEntryBusy;
+  }
+  function renderUserBubble(text,c){
+    const box=document.getElementById('tech-current-user-message');
+    if(!box)return;
+    box.style.display='block';
+    box.innerHTML=`<div class="yek-user-bubble"><strong>${escHtml(c?.name||'本次录入')}</strong><span>${escHtml(text)}</span></div>`;
+    const scroller=document.getElementById('tech-chat-scroll');
+    if(scroller)requestAnimationFrame(()=>{scroller.scrollTop=scroller.scrollHeight;});
+  }
+  function resetTechOptionalPrompts(){
+    ['tech-stop-card','tech-pathology','tech-evidence-card'].forEach(id=>{
+      const el=document.getElementById(id);if(el)el.style.display='none';
+    });
+    document.querySelectorAll('#tech-option-prompts button').forEach(btn=>btn.classList.remove('active'));
+    const prompts=document.getElementById('tech-option-prompts');if(prompts)prompts.style.display='none';
+    const out=document.getElementById('tech-option-output');if(out){out.style.display='none';out.innerHTML='';}
+  }
   function saveRaw(status='已记录'){
-    const text=currentText();if(!text){setStatus('请先输入或语音录入本次信息。','error');return null;}
-    const name=(typeof yekCustomerValue==='function'?yekCustomerValue('tech-customer-name'):(document.getElementById('tech-customer-name')?.value||'').trim());
-    const gender=(typeof yekCustomerField==='function'?(yekCustomerField('tech-customer-gender')?.value||''):(document.getElementById('tech-customer-gender')?.value||''));
-    const c=name?ensureCustomer(name,gender):null;
+    const rawText=currentText();
+    const symptomsText=typeof getSelectedSymptomsText==='function'?getSelectedSymptomsText():'';
+    const regionText=currentRegionKeys().map(regionDisplayName).join('、');
+    const text=[rawText,symptomsText].filter(Boolean).join('，') || (regionText?`主要不适部位：${regionText}`:'');
+    if(!text){setStatus('请先选择疼痛部位，或输入/语音录入本次信息。','error');return null;}
+    const name=currentName();
+    const gender=currentGender();
+    const c=resolveCustomerForText(text,true);
     const now=new Date(),list=logs();
     const record={id:Date.now(),date:now.toISOString(),dateShort:now.toLocaleDateString('zh-CN'),customerId:c?.id||'',name:c?.name||name||'',gender:c?.gender||gender||'',symptoms:text,region:(typeof selectedRegion!=='undefined'?selectedRegion:''),structures:[],treatment:'',feedback:'',source:'technician_voice',status};
-    list.unshift(record);write(LOG_KEY,list);return record;
+    list.unshift(record);write(LOG_KEY,list);renderCustomerDirectory();renderSessionDirectory();return record;
   }
   window.saveTechEntryOnly=function(){const r=saveRaw();if(r)setStatus('本次信息已保存，可稍后在顾客管理中补充效果和复盘。','ok');};
 
   window.analyzeTechEntry=async function(){
-    const text=currentText();if(!text){setStatus('请先输入或语音录入本次信息。','error');return;}
-    const name=(typeof yekCustomerValue==='function'?yekCustomerValue('tech-customer-name'):(document.getElementById('tech-customer-name')?.value||'').trim());
-    const gender=(typeof yekCustomerField==='function'?(yekCustomerField('tech-customer-gender')?.value||''):(document.getElementById('tech-customer-gender')?.value||''));
-    const c=name?ensureCustomer(name,gender):null;
-    const hs=historyFor(c).slice(0,3);
-    const history=hs.map((x,i)=>`第${i+1}条：${x.dateShort||''}，${regionName(x.region)}，主诉${x.symptoms||''}，操作${x.treatment||'未记录'}，反馈${x.feedback||'未记录'}`).join('\n');
-    const composed=`【当前顾客】${c?.name||'未绑定'}${c?.gender?' · '+c.gender:''}\n【既往记录】${history||'无'}\n【本次技师录入】${text}`;
-    const main=document.getElementById('main-input');if(main){main.value=text;main.dispatchEvent(new Event('input',{bubbles:true}));}
-    setStatus('正在结合既往记录和图谱生成操作参考…');
+    if(techEntryBusy)return;
+    setStatus('正在整理本次信息…');
+    let text='',c=null;
     try{
+      setEntryBusy(true);
+      const rawText=currentText();
+      const symptomsText=typeof getSelectedSymptomsText==='function'?getSelectedSymptomsText():'';
+      const regionText=currentRegionKeys().map(regionDisplayName).join('、');
+      text=[rawText, symptomsText].filter(Boolean).join('，') || (regionText?`主要不适部位：${regionText}`:'');
+      if(!text){setStatus('请先选择疼痛部位，或输入/语音录入本次信息。','error');return;}
+      c=resolveCustomerForText(text,true);
+      resetTechOptionalPrompts();
+      renderUserBubble(text,c);
+      const hs=historyFor(c).slice(0,3);
+      const history=hs.map((x,i)=>`第${i+1}条：${x.dateShort||''}，${regionName(x.region)}，主诉${x.symptoms||''}，操作${x.treatment||'未记录'}，反馈${x.feedback||'未记录'}`).join('\n');
+      const composed=`【当前顾客】${c?.name||'未绑定'}${c?.gender?' · '+c.gender:''}\n【既往记录】${history||'无'}\n【本次技师录入】${text}`;
+      const main=document.getElementById('main-input');if(main){main.value=text;main.dispatchEvent(new Event('input',{bubbles:true}));}
+      setStatus('正在结合既往记录和图谱生成操作参考…');
       if(typeof setLoading==='function')setLoading(true);
       const resp=await fetch('/agent/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:composed,facts:{},role:'technician',show_trace:true})});
       if(!resp.ok)throw new Error('HTTP '+resp.status);
@@ -3891,33 +4646,32 @@ async function knowledgeAsk(){
       if(typeof autoSaveCustomerLog==='function')await autoSaveCustomerLog(d);
       if(typeof switchMode==='function')switchMode('tech');
       if(typeof setTechStep==='function')setTechStep((d.service_permission==='blocked'||d.stop_current_service)?3:2);
+      renderCustomerDirectory();renderSessionDirectory();
       setStatus('已保存并生成本次操作参考。','ok');
     }catch(e){
+      console.warn('analyzeTechEntry failed:',e);
       const r=saveRaw('待人工复核');
       setStatus('接口暂时不可用，本次信息已先保存。请检查后端服务后重试。','error');
-    }finally{if(typeof setLoading==='function')setLoading(false);}
+    }finally{setEntryBusy(false);if(typeof setLoading==='function')setLoading(false);}
   };
 
   let rec=null;
   window.toggleTechEntryMic=function(){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=document.getElementById('tech-entry-mic'),box=document.getElementById('tech-customer-entry');
     if(!SR){setStatus('当前浏览器不支持语音识别，请使用支持语音识别的最新浏览器。','error');return;}
-    if(rec){try{rec.stop()}catch(e){}rec=null;if(btn)btn.textContent='语音录入';return;}
+    if(rec){try{rec.stop()}catch(e){}rec=null;if(btn){btn.classList.remove('active');btn.title='语音输入';}return;}
     const r=new SR();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=true;let base=box.value.trim();
     r.onresult=e=>{let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;box.value=(base?base+'\n':'')+txt;};
-    r.onend=()=>{rec=null;if(btn)btn.textContent='语音录入';setStatus('语音录入已结束，请检查文字后保存。');};
-    r.onerror=()=>{rec=null;if(btn)btn.textContent='语音录入';setStatus('语音识别中断，请重试。','error');};
-    r.start();if(btn)btn.textContent='录音中 · 点击停止';setStatus('正在语音录入…');
+    r.onend=()=>{rec=null;if(btn){btn.classList.remove('active');btn.title='语音输入';}setStatus('语音录入已结束，请检查文字后发送。');};
+    r.onerror=()=>{rec=null;if(btn){btn.classList.remove('active');btn.title='语音输入';}setStatus('语音识别中断，请重试。','error');};
+    r.start();if(btn){btn.classList.add('active');btn.title='停止录音';}setStatus('正在语音录入…');
   };
 
-  function boot(){fillActive();}
+  function boot(){fillActive();renderCustomerDirectory();renderSessionDirectory();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 
-</body> 前。
-     不修改后端、API、selectedRegion、selectRegion() 和业务状态机。
-════════════════════════════════════════════════════════════════ -->
 <style id="yek-body-picker-v4">
   :root{
     --body-accent:#159889;
@@ -4297,17 +5051,18 @@ async function knowledgeAsk(){
   #body-svg-wrap{
     position:relative;
     width:100%;
-    max-width:330px;
+    max-width:520px;
     max-height:560px;
-    aspect-ratio:1/2!important;
+    aspect-ratio:1.05/1!important;
     overflow:hidden!important;
     border:1px solid rgba(214,199,178,.9)!important;
     border-radius:24px!important;
     background:linear-gradient(180deg,#fffdf8,#f5efe6)!important;
     box-shadow:0 14px 38px rgba(74,58,37,.08),inset 0 0 0 1px rgba(255,255,255,.82);
   }
-  .body-svg-wrap{width:100%!important;height:100%!important;aspect-ratio:1/2!important;}
-  .yek-real-body-figure{position:absolute;inset:0;width:100%;height:100%;}
+  .body-svg-wrap{width:100%!important;height:100%!important;aspect-ratio:1.05/1!important;}
+  .yek-dual-body-map{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;}
+  .yek-real-body-figure{position:relative;width:100%;height:100%;overflow:hidden;border-radius:16px;background:rgba(255,255,255,.28);}
   .yek-real-body-figure .yek-body-map-image{filter:saturate(.98) contrast(1.02);}
   .yek-real-body-figure .yek-body-zone{border-radius:999px;border:1px solid rgba(135,101,60,.12);background:rgba(255,255,255,.02);}
   .yek-real-body-figure .yek-body-zone-neck{border-radius:40% 40% 55% 55%;}
@@ -4327,6 +5082,42 @@ async function knowledgeAsk(){
     border-color:#87653c;
     box-shadow:0 0 0 3px rgba(255,255,255,.68),0 0 0 5px rgba(135,101,60,.16),0 10px 24px rgba(72,58,39,.11);
   }
+  .yek-body-map-head{flex-wrap:wrap!important;}
+  .yek-body-person-switch{
+    width:100%;display:flex;gap:4px;margin-top:8px;padding:3px;
+    border:1px solid rgba(154,123,80,.18);border-radius:999px;background:#f4ecdf;
+  }
+  .yek-body-person-switch .view-toggle-btn{flex:1!important;}
+  .yek-body-guide-btn{
+    width:100%;margin-top:8px;border:1px solid rgba(23,111,104,.18);border-radius:999px;
+    background:#fffdf9;color:#62736f;font-size:12px;font-weight:800;padding:8px 10px;cursor:pointer;
+    transition:.18s;font-family:inherit;
+  }
+  .yek-body-guide-btn.active{background:var(--yek-jade-soft,#e8f2ef);color:var(--yek-jade-deep,#0f5651);border-color:rgba(23,111,104,.34);}
+  .yek-body-anatomy-guide{
+    position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%;
+    opacity:.62;transition:opacity .18s ease;
+  }
+  .yek-real-body-figure[data-guide="off"] .yek-body-anatomy-guide{opacity:0;}
+  .yek-body-anatomy-guide .guide-line{
+    fill:none;stroke:rgba(23,111,104,.44);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:3.6 4.2;vector-effect:non-scaling-stroke;
+  }
+  .yek-body-anatomy-guide .guide-muscle{
+    fill:none;stroke:rgba(154,123,80,.38);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;
+    vector-effect:non-scaling-stroke;
+  }
+  .yek-body-anatomy-guide .guide-joint{
+    fill:rgba(255,253,249,.72);stroke:rgba(23,111,104,.58);stroke-width:1.15;vector-effect:non-scaling-stroke;
+  }
+  .yek-body-anatomy-guide .guide-pelvis{
+    fill:rgba(154,123,80,.07);stroke:rgba(154,123,80,.42);stroke-width:1.1;vector-effect:non-scaling-stroke;
+  }
+  .yek-body-view-label{
+    position:absolute;left:10px;top:9px;z-index:5;padding:4px 8px;border-radius:999px;
+    background:rgba(255,253,249,.84);border:1px solid rgba(154,123,80,.18);
+    color:#7a6240;font-size:11px;font-weight:850;pointer-events:none;
+  }
   #body-hotspot-tooltip{
     position:fixed!important;
     z-index:9999!important;
@@ -4341,10 +5132,11 @@ async function knowledgeAsk(){
     box-shadow:0 8px 24px rgba(15,48,42,.18);
     transform:translate(12px,12px);
   }
-  #body-view-front-btn,#body-view-back-btn{flex:1!important;}
-  #cust-step1-content>div:first-child{width:320px!important;}
+  #cust-step1-content>div:first-child{width:520px!important;}
   @media(max-width:900px){
-    #body-svg-wrap{max-width:290px;margin:0 auto;}
+    #body-svg-wrap{max-width:100%;margin:0 auto;aspect-ratio:1/1.18!important;max-height:none;}
+    .body-svg-wrap{aspect-ratio:1/1.18!important;}
+    .yek-dual-body-map{gap:6px;padding:6px;}
     #cust-step1-content>div:first-child{width:100%!important;}
   }
 </style>
@@ -4352,8 +5144,8 @@ async function knowledgeAsk(){
 <script id="yek-tcm-body-picker-v6-script">
 (function(){
   const BODY_IMAGES={
-    front:'/static/assets/yek-body-front-tcm.png',
-    back:'/static/assets/yek-body-back-tcm.png'
+    front:'/static/assets/yek-body-neutral-front-tcm.png',
+    back:'/static/assets/yek-body-neutral-back-tcm.png'
   };
   const REGION_META={
     occiput_neck:{label:'后枕/颈部'},
@@ -4367,28 +5159,28 @@ async function knowledgeAsk(){
   };
   const ZONES={
     front:[
-      {region:'occiput_neck',label:'后枕/颈部',x:42,y:6,w:16,h:18,shape:'oval'},
-      {region:'neck_shoulder',label:'颈肩',x:34,y:21,w:32,h:11,shape:'neck'},
-      {region:'shoulder_joint',label:'肩关节/肩周',x:16,y:25,w:18,h:18,shape:'oval'},
-      {region:'shoulder_joint',label:'肩关节/肩周',x:66,y:25,w:18,h:18,shape:'oval'},
-      {region:'scapular_back',label:'肩胛/肩背',x:31,y:32,w:38,h:18,shape:'torso'},
-      {region:'lumbar_back',label:'腰背',x:34,y:48,w:32,h:14,shape:'torso'},
-      {region:'lumbosacral',label:'腰骶',x:35,y:60,w:30,h:10,shape:'belt'},
-      {region:'lumbar_gluteal',label:'腰臀',x:31,y:67,w:38,h:14,shape:'pelvis'},
-      {region:'lateral_thigh',label:'臀腿膝踝',x:28,y:77,w:18,h:20,shape:'leg'},
-      {region:'lateral_thigh',label:'臀腿膝踝',x:54,y:77,w:18,h:20,shape:'leg'}
+      {region:'occiput_neck',label:'后枕/颈部',x:40,y:7,w:20,h:16,shape:'oval'},
+      {region:'neck_shoulder',label:'颈肩',x:31,y:22,w:38,h:10,shape:'neck'},
+      {region:'shoulder_joint',label:'肩关节/肩周',x:17,y:25,w:18,h:17,shape:'oval'},
+      {region:'shoulder_joint',label:'肩关节/肩周',x:65,y:25,w:18,h:17,shape:'oval'},
+      {region:'scapular_back',label:'肩胛/肩背',x:30,y:32,w:40,h:17,shape:'torso'},
+      {region:'lumbar_back',label:'腰背',x:36,y:45,w:28,h:12,shape:'torso'},
+      {region:'lumbosacral',label:'腰骶',x:38,y:55,w:24,h:9,shape:'belt'},
+      {region:'lumbar_gluteal',label:'腰臀',x:32,y:60,w:36,h:15,shape:'pelvis'},
+      {region:'lateral_thigh',label:'臀腿膝踝',x:27,y:75,w:19,h:20,shape:'leg'},
+      {region:'lateral_thigh',label:'臀腿膝踝',x:54,y:75,w:19,h:20,shape:'leg'}
     ],
     back:[
-      {region:'occiput_neck',label:'后枕/颈部',x:41,y:5,w:18,h:18,shape:'oval'},
-      {region:'neck_shoulder',label:'颈肩',x:32,y:20,w:36,h:12,shape:'neck'},
-      {region:'shoulder_joint',label:'肩关节/肩周',x:15,y:25,w:18,h:18,shape:'oval'},
-      {region:'shoulder_joint',label:'肩关节/肩周',x:67,y:25,w:18,h:18,shape:'oval'},
-      {region:'scapular_back',label:'肩胛/肩背',x:29,y:31,w:42,h:20,shape:'scapula'},
-      {region:'lumbar_back',label:'腰背',x:33,y:49,w:34,h:14,shape:'torso'},
-      {region:'lumbosacral',label:'腰骶',x:36,y:61,w:28,h:10,shape:'belt'},
-      {region:'lumbar_gluteal',label:'腰臀',x:30,y:68,w:40,h:14,shape:'pelvis'},
-      {region:'lateral_thigh',label:'臀腿膝踝',x:27,y:78,w:18,h:19,shape:'leg'},
-      {region:'lateral_thigh',label:'臀腿膝踝',x:55,y:78,w:18,h:19,shape:'leg'}
+      {region:'occiput_neck',label:'后枕/颈部',x:40,y:6,w:20,h:16,shape:'oval'},
+      {region:'neck_shoulder',label:'颈肩',x:31,y:21,w:38,h:10,shape:'neck'},
+      {region:'shoulder_joint',label:'肩关节/肩周',x:16,y:25,w:18,h:17,shape:'oval'},
+      {region:'shoulder_joint',label:'肩关节/肩周',x:66,y:25,w:18,h:17,shape:'oval'},
+      {region:'scapular_back',label:'肩胛/肩背',x:28,y:30,w:44,h:20,shape:'scapula'},
+      {region:'lumbar_back',label:'腰背',x:35,y:44,w:30,h:13,shape:'torso'},
+      {region:'lumbosacral',label:'腰骶',x:38,y:55,w:24,h:10,shape:'belt'},
+      {region:'lumbar_gluteal',label:'腰臀',x:31,y:59,w:38,h:16,shape:'pelvis'},
+      {region:'lateral_thigh',label:'臀腿膝踝',x:27,y:75,w:19,h:20,shape:'leg'},
+      {region:'lateral_thigh',label:'臀腿膝踝',x:54,y:75,w:19,h:20,shape:'leg'}
     ]
   };
 
@@ -4396,24 +5188,88 @@ async function knowledgeAsk(){
     try{return typeof selectedRegion!=='undefined'?selectedRegion:'lumbar_gluteal';}
     catch(e){return 'lumbar_gluteal';}
   }
+  function currentRegions(){
+    try{return Array.isArray(selectedRegions)&&selectedRegions.length?selectedRegions:[currentRegion()];}
+    catch(e){return [currentRegion()];}
+  }
   function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
   function zoneStyle(z){return `left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%;`;}
   function zoneButton(z){
-    const selected=currentRegion()===z.region?' selected':'';
+    const selected=currentRegions().includes(z.region)?' selected':'';
     return `<button type="button" class="yek-body-zone yek-body-zone-${z.shape}${selected}" style="${zoneStyle(z)}" aria-label="选择${esc(z.label)}" onclick="window.selectTCMRegionV6('${z.region}')" onmouseenter="window.showTCMHintV6(event,'${esc(z.label)}')" onmousemove="window.showTCMHintV6(event,'${esc(z.label)}')" onmouseleave="window.hideTCMHintV6()"><span class="yek-body-zone-label">${esc(z.label)}</span></button>`;
   }
-  function render(view){
-    const src=BODY_IMAGES[view]||BODY_IMAGES.front;
-    const alt=view==='back'?'颐而康经络人体背面图':'颐而康经络人体正面图';
+  function anatomyGuide(view){
+    const isBack=view==='back';
+    const spine=isBack
+      ? '<path class="guide-line" d="M50 22 C50 36 50 50 50 68"/>'
+      : '<path class="guide-line" d="M50 24 C50 36 50 50 50 66"/>';
+    const scapula=isBack
+      ? '<path class="guide-muscle" d="M35 31 C39 38 42 41 45 48"/><path class="guide-muscle" d="M65 31 C61 38 58 41 55 48"/><path class="guide-muscle" d="M36 30 C44 27 56 27 64 30"/>'
+      : '<path class="guide-muscle" d="M34 31 C41 34 45 40 47 47"/><path class="guide-muscle" d="M66 31 C59 34 55 40 53 47"/>';
+    const pelvis='<path class="guide-pelvis" d="M34 63 C39 70 44 73 50 73 C56 73 61 70 66 63 C61 67 55 68 50 68 C45 68 39 67 34 63Z"/>';
+    const legs='<path class="guide-muscle" d="M40 72 C39 78 39 86 38 96"/><path class="guide-muscle" d="M60 72 C61 78 61 86 62 96"/>';
+    const joints=[[31,29,2.1],[69,29,2.1],[34,66,2],[66,66,2],[38,84,2],[62,84,2],[37,95,1.7],[63,95,1.7]]
+      .map(([cx,cy,r])=>`<circle class="guide-joint" cx="${cx}" cy="${cy}" r="${r}"/>`).join('');
+    return `<svg class="yek-body-anatomy-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${spine}${scapula}${pelvis}${legs}${joints}</svg>`;
+  }
+  function renderSingle(view){
+    const src=BODY_IMAGES[view];
+    const alt=view==='back'?'中性人体背面图':'中性人体正面图';
     return `<div class="yek-body-map-figure yek-real-body-figure" data-view="${view}">
       <img class="yek-body-map-image" src="${src}" alt="${alt}" draggable="false">
-      <div class="yek-body-zone-layer" aria-label="人体八大区域选择">${ZONES[view].map(zoneButton).join('')}</div>
+      ${anatomyGuide(view)}
+      <div class="yek-body-view-label">${view==='front'?'正面':'背面'}</div>
+      <div class="yek-body-zone-layer" aria-label="${view==='front'?'正面':'背面'}人体八大区域选择">${ZONES[view].map(zoneButton).join('')}</div>
     </div>`;
+  }
+  function render(){
+    return `<div class="yek-dual-body-map">${renderSingle('front')}${renderSingle('back')}</div>`;
+  }
+  function techSelected(region){
+    return currentRegions().includes(region)?' selected':'';
+  }
+  function techZone(region,label,shape,labelX,labelY){
+    const painted=shape.replace(/<(path|ellipse|circle|rect)\b/g,'<$1 class="yek-tech-zone"');
+    return `<g class="yek-tech-zone-group${techSelected(region)}" tabindex="0" role="button" aria-label="选择${esc(label)}" onclick="window.selectTechBodyRegion('${region}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.selectTechBodyRegion('${region}')}"><title>${esc(label)}</title>${painted}<text class="yek-tech-zone-label" x="${labelX}" y="${labelY}" text-anchor="middle">${esc(label)}</text></g>`;
+  }
+  function renderTechSingle(view){
+    const src=BODY_IMAGES[view],alt=view==='back'?'背面疼痛部位选择':'正面疼痛部位选择';
+    const zones=view==='back'
+      ? [
+        techZone('occiput_neck','后枕/颈部','<ellipse cx="362" cy="185" rx="88" ry="120"/>',362,190),
+        techZone('neck_shoulder','颈肩','<path d="M220 310 C280 265 444 265 504 310 L470 405 C420 365 304 365 254 405 Z"/>',362,350),
+        techZone('scapular_back','肩胛','<path d="M220 370 C270 335 318 370 335 520 C285 520 235 500 205 445 Z"/><path d="M504 370 C454 335 406 370 389 520 C439 520 489 500 519 445 Z"/>',362,470),
+        techZone('shoulder_joint','肩周','<ellipse cx="190" cy="370" rx="62" ry="82"/><ellipse cx="534" cy="370" rx="62" ry="82"/>',362,410),
+        techZone('lumbar_back','腰背','<path d="M282 565 C325 545 399 545 442 565 L430 735 C392 760 332 760 294 735 Z"/>',362,660),
+        techZone('lumbosacral','腰骶','<path d="M300 730 C338 760 386 760 424 730 L430 830 C398 862 326 862 294 830 Z"/>',362,805),
+        techZone('lumbar_gluteal','腰臀','<path d="M245 790 C302 748 422 748 479 790 C492 858 463 925 362 945 C261 925 232 858 245 790 Z"/>',362,875),
+        techZone('lateral_thigh','臀腿膝踝','<path d="M225 955 C285 990 318 1085 310 1290 L235 1290 C215 1135 198 1025 225 955 Z"/><path d="M499 955 C439 990 406 1085 414 1290 L489 1290 C509 1135 526 1025 499 955 Z"/>',362,1120)
+      ]
+      : [
+        techZone('occiput_neck','后枕/颈部','<ellipse cx="362" cy="175" rx="88" ry="112"/>',362,180),
+        techZone('neck_shoulder','颈肩','<path d="M225 315 C285 280 439 280 499 315 L468 400 C416 365 308 365 256 400 Z"/>',362,350),
+        techZone('scapular_back','肩背','<path d="M260 400 C315 380 409 380 464 400 L445 565 C395 545 329 545 279 565 Z"/>',362,500),
+        techZone('shoulder_joint','肩周','<ellipse cx="190" cy="365" rx="62" ry="82"/><ellipse cx="534" cy="365" rx="62" ry="82"/>',362,405),
+        techZone('lumbar_back','腰背','<path d="M288 565 C328 548 396 548 436 565 L424 720 C388 742 336 742 300 720 Z"/>',362,650),
+        techZone('lumbosacral','腰骶','<path d="M304 710 C340 735 384 735 420 710 L426 805 C394 832 330 832 298 805 Z"/>',362,780),
+        techZone('lumbar_gluteal','腰臀','<path d="M252 750 C304 720 420 720 472 750 C486 820 454 892 362 912 C270 892 238 820 252 750 Z"/>',362,830),
+        techZone('lateral_thigh','臀腿膝踝','<path d="M234 918 C292 950 318 1050 305 1285 L238 1285 C216 1115 207 998 234 918 Z"/><path d="M490 918 C432 950 406 1050 419 1285 L486 1285 C508 1115 517 998 490 918 Z"/>',362,1110)
+      ];
+    return `<div class="yek-tech-body-figure"><img class="yek-tech-body-img" src="${src}" alt="${alt}" draggable="false"><svg class="yek-tech-zone-svg" viewBox="0 0 724 1448" preserveAspectRatio="xMidYMid meet">${zones.join('')}</svg><div class="yek-body-view-label">${view==='front'?'正面':'背面'}</div></div>`;
+  }
+  function renderTechBody(){
+    return `<div class="yek-tech-body-map">${renderTechSingle('front')}${renderTechSingle('back')}</div>`;
   }
 
   window.selectTCMRegionV6=function(key){
     if(typeof selectRegion==='function')selectRegion(key);
     else{try{selectedRegion=key;}catch(e){} window.updateBodySVGs();}
+  };
+  window.selectTechBodyRegion=function(key){
+    if(typeof selectRegion==='function')selectRegion(key);
+    else{try{selectedRegion=key;}catch(e){} window.updateBodySVGs();}
+    const el=document.getElementById('tech-customer-entry');
+    if(el)el.dispatchEvent(new Event('input',{bubbles:true}));
   };
   window.showTCMHintV6=function(evt,label){
     const tip=document.getElementById('body-hotspot-tooltip');
@@ -4429,24 +5285,23 @@ async function knowledgeAsk(){
   };
   window.showHotspotLabel=window.showTCMHintV6;
   window.hideHotspotLabel=window.hideTCMHintV6;
-
-  window._bodyViewFront=window._bodyViewFront!==false;
-  window.buildBodySVG=function(){return render('front');};
-  window.buildBackSVG=function(){return render('back');};
+  window.buildBodySVG=render;
+  window.buildBackSVG=render;
   window.updateBodySVGs=function(){
-    const isFront=window._bodyViewFront!==false;
     const frontEl=document.getElementById('body-svg-front');
     const backEl=document.getElementById('body-svg-back');
-    if(frontEl){frontEl.innerHTML=isFront?render('front'):'';frontEl.style.display=isFront?'block':'none';}
-    if(backEl){backEl.innerHTML=isFront?'':render('back');backEl.style.display=isFront?'none':'block';}
-    const region=REGION_META[currentRegion()]||REGION_META.lumbar_gluteal;
-    ['yek-body-map-current','yek-body-map-current-tag'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='当前：'+region.label;});
-    const frontBtn=document.getElementById('body-view-front-btn');
-    const backBtn=document.getElementById('body-view-back-btn');
-    if(frontBtn){frontBtn.classList.toggle('active',isFront);frontBtn.setAttribute('aria-selected',isFront?'true':'false');frontBtn.textContent='正面';}
-    if(backBtn){backBtn.classList.toggle('active',!isFront);backBtn.setAttribute('aria-selected',!isFront?'true':'false');backBtn.textContent='背面';}
+    const techFrontEl=document.getElementById('tech-body-svg-front');
+    const techBackEl=document.getElementById('tech-body-svg-back');
+    if(frontEl){frontEl.innerHTML=render();frontEl.style.display='block';}
+    if(backEl){backEl.innerHTML='';backEl.style.display='none';}
+    if(techFrontEl){techFrontEl.innerHTML=renderTechBody();techFrontEl.style.display='block';}
+    if(techBackEl){techBackEl.innerHTML='';techBackEl.style.display='none';}
+    const labels=currentRegions().map(rk=>(REGION_META[rk]||REGION_META.lumbar_gluteal).label).join('、');
+    ['yek-body-map-current','yek-body-map-current-tag','tech-body-map-current'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='当前：'+labels;});
   };
-  window.toggleBodyView=function(front){window._bodyViewFront=front!==false;window.updateBodySVGs();};
+  window.toggleBodyView=function(){window.updateBodySVGs();};
+  window.setBodyModel=function(){window.updateBodySVGs();};
+  window.toggleBodyAnatomyGuide=function(){window.updateBodySVGs();};
 
   [BODY_IMAGES.front,BODY_IMAGES.back].forEach(src=>{const img=new Image();img.src=src;});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.updateBodySVGs,{once:true});
