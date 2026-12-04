@@ -1,0 +1,613 @@
+{
+ "receipt": "GRAPH_GAP_SCAN",
+ "generated_at": "2026-12-04T22:49:15+08:00",
+ "graph": {
+  "path": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "bytes": 53940224,
+  "sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
+ },
+ "scope_note": "只统计结构与状态字段；disease 的文书字段（诊断条件/红旗/病理）未计入缺口。",
+ "deidentified": true,
+ "findings": {
+  "disease_total": 576,
+  "path_total": 3081,
+  "ingredient_total": 29529,
+  "diseases_without_path": [
+   {
+    "id": "D0661",
+    "name": "成人斯蒂尔病"
+   }
+  ],
+  "paths_empty_composition": 8,
+  "paths_without_ingredient": [
+   {
+    "path_id": "F01721",
+    "disease_id": "D0537",
+    "formula": "大活络丹加减"
+   },
+   {
+    "path_id": "F01799",
+    "disease_id": "D0560",
+    "formula": "石斛夜光丸"
+   },
+   {
+    "path_id": "F02098",
+    "disease_id": "D0660",
+    "formula": "西黄胶囊（丸）相关方案【剂型/组成待核】"
+   },
+   {
+    "path_id": "F_AGA24_QUSHI",
+    "disease_id": "D_AGA2024",
+    "formula": "祛湿健发汤加减"
+   },
+   {
+    "path_id": "F_AGA24_BIXIE",
+    "disease_id": "D_AGA2024",
+    "formula": "萆薢渗湿汤加减"
+   },
+   {
+    "path_id": "F_AGA24_LIANGXUE",
+    "disease_id": "D_AGA2024",
+    "formula": "凉血消风散加减"
+   },
+   {
+    "path_id": "F_AGA24_CHAIHU",
+    "disease_id": "D_AGA2024",
+    "formula": "柴胡疏肝散加减"
+   },
+   {
+    "path_id": "F_AGA24_SHENLING",
+    "disease_id": "D_AGA2024",
+    "formula": "参苓白术散加减"
+   },
+   {
+    "path_id": "F_AGA24_QIBAO",
+    "disease_id": "D_AGA2024",
+    "formula": "七宝美髯丹加减"
+   },
+   {
+    "path_id": "F_AGA24_LIUWEI",
+    "disease_id": "D_AGA2024",
+    "formula": "六味地黄汤加减"
+   },
+   {
+    "path_id": "F_AGA24_GUIFU",
+    "disease_id": "D_AGA2024",
+    "formula": "桂附地黄丸加减"
+   }
+  ],
+  "ingredient_dose_unverified": 28970,
+  "ingredient_no_dose_value": 8384,
+  "dose_status_distribution": [
+   {
+    "status": "DOSE_SOURCE_NOT_AUTOMATICALLY_VERIFIED",
+    "rows": 21040
+   },
+   {
+    "status": "FULL_EXACT",
+    "rows": 2151
+   },
+   {
+    "status": "REFERENCE_BASE",
+    "rows": 2050
+   },
+   {
+    "status": "SOURCE_HERB_REFERENCE_NO_PATIENT_DOSE",
+    "rows": 880
+   },
+   {
+    "status": "COMBINED_FULL",
+    "rows": 662
+   },
+   {
+    "status": "CORE_FORMULA_VERIFIED",
+    "rows": 399
+   },
+   {
+    "status": "SOURCE_RECORDED_DOSE_NOT_PATIENT_VERIFIED",
+    "rows": 289
+   },
+   {
+    "status": "HISTORIC_REFERENCE",
+    "rows": 231
+   },
+   {
+    "status": "textbook_base_reference",
+    "rows": 184
+   },
+   {
+    "status": "R115_REFERENCED_FORMULA",
+    "rows": 169
+   },
+   {
+    "status": "textbook_core_list",
+    "rows": 158
+   },
+   {
+    "status": "BASE_ONLY_UNSPECIFIED",
+    "rows": 158
+   },
+   {
+    "status": "SOURCE_HERB_LIST_IDENTITY_NO_CASE_DOSE",
+    "rows": 141
+   },
+   {
+    "status": "R119_BASE_OR_REFERENCE_ONLY",
+    "rows": 137
+   },
+   {
+    "status": "FULL_EXPLICIT_EDIT",
+    "rows": 107
+   },
+   {
+    "status": "REFERENCE_SCOPE_ONLY",
+    "rows": 105
+   },
+   {
+    "status": "TEXT_LIST_NEEDS_PROVENANCE_REVIEW",
+    "rows": 98
+   },
+   {
+    "status": "textbook_explicit_complete",
+    "rows": 88
+   },
+   {
+    "status": "SAME_BOOK_COMPLETE_EXPLICIT_EDIT",
+    "rows": 73
+   },
+   {
+    "status": "ORIGINAL_LITERAL_DOSE_SOURCE_PENDING",
+    "rows": 46
+   },
+   {
+    "status": "R119_COMPLETE_VERIFIED",
+    "rows": 37
+   },
+   {
+    "status": "COMBINED_BASE_UNSPECIFIED",
+    "rows": 33
+   },
+   {
+    "status": "SOURCE_HERB_IDENTITY_REFERENCE",
+    "rows": 32
+   },
+   {
+    "status": "BASE_WITH_NONSTANDARD_SUFFIX",
+    "rows": 30
+   },
+   {
+    "status": "GUIDELINE_ADULT_REFERENCE_NOT_PERSONAL_DOSE",
+    "rows": 29
+   },
+   {
+    "status": "TEXTBOOK_COMMON_HERB_NO_PATIENT_DOSE",
+    "rows": 28
+   },
+   {
+    "status": "SOURCE_BASE_TEXT_DOSE_NOT_PATIENT_VERIFIED",
+    "rows": 24
+   },
+   {
+    "status": "MODERN_SUBSTITUTED_BASE_REFERENCE_VARIANT_PENDING",
+    "rows": 19
+   },
+   {
+    "status": "MOTHER_LITERAL_DOSE_NOT_TEXTBOOK_VERIFIED",
+    "rows": 14
+   },
+   {
+    "status": "SOURCE_LITERAL_12_HERBS_NOT_PATIENT_APPROVED",
+    "rows": 12
+   },
+   {
+    "status": "PARTIAL_REFERENCE_NUMERIC",
+    "rows": 12
+   },
+   {
+    "status": "NO_PATIENT_DOSE",
+    "rows": 12
+   },
+   {
+    "status": "BOOK_REFERENCE_ONLY",
+    "rows": 12
+   },
+   {
+    "status": "ADULT_GUIDELINE_REFERENCE_NOT_PATIENT_DOSE",
+    "rows": 10
+   },
+   {
+    "status": "COMPLETE_REFERENCE_NUMERIC",
+    "rows": 9
+   },
+   {
+    "status": "SOME_BASE_SOURCES_MISSING",
+    "rows": 8
+   },
+   {
+    "status": "HISTORICAL_POWDER_BATCH_RATIO_NOT_SINGLE_DOSE",
+    "rows": 8
+   },
+   {
+    "status": "CLASSICAL_BASE_ONLY_NO_CASE_DOSE",
+    "rows": 8
+   },
+   {
+    "status": "SOURCE_LITERAL_NO_PATIENT_DOSE",
+    "rows": 5
+   },
+   {
+    "status": "SOURCE_ORIGINAL_MAIN_BASE_NO_CASE_DOSE",
+    "rows": 4
+   },
+   {
+    "status": "SOURCE_LITERAL_NOT_PATIENT_SPECIFIC",
+    "rows": 4
+   },
+   {
+    "status": "SOURCE_LITERAL_NOT_PATIENT_DOSE_VERIFIED",
+    "rows": 3
+   },
+   {
+    "status": "SOURCE_ANIMAL_HISTORICAL_LITERAL_NOT_PATIENT_DOSE",
+    "rows": 3
+   },
+   {
+    "status": "SOURCE_NON_DRUG_VEHICLE_NOT_PATIENT_DOSE",
+    "rows": 1
+   },
+   {
+    "status": "SOURCE_LITERAL_TRUNCATED_PREPARATION_REVIEW",
+    "rows": 1
+   },
+   {
+    "status": "SOURCE_LITERAL_PREPARATION_IDENTITY_CONFLICT",
+    "rows": 1
+   },
+   {
+    "status": "SOURCE_HERB_PRESENT_DOSE_NOT_RECORDED",
+    "rows": 1
+   },
+   {
+    "status": "NON_HERBAL_MEDIUM_REFERENCE_ONLY",
+    "rows": 1
+   },
+   {
+    "status": "HISTORIC_SOURCE_LITERAL_ONLY_NOT_PATIENT_APPROVED",
+    "rows": 1
+   },
+   {
+    "status": "AMOUNT_WITHDRAWN_SOURCE_PENDING",
+    "rows": 1
+   }
+  ],
+  "composition_status_distribution": [
+   {
+    "status": "BASE_VERIFIED_VARIANT_OR_PROVENANCE_PENDING",
+    "rows": 1917
+   },
+   {
+    "status": "SOURCE_REVIEW_PENDING",
+    "rows": 633
+   },
+   {
+    "status": "SAME_DISEASE_CITATION_PLUS_COMPLETE_MAIN_BASE_VARIANT_PENDING",
+    "rows": 352
+   },
+   {
+    "status": "SAME_DISEASE_CITATION_PLUS_COMPLETE_BASE",
+    "rows": 41
+   },
+   {
+    "status": "SAME_DISEASE_TEXTBOOK_COMMON_HERBS_DOSE_UNVERIFIED",
+    "rows": 24
+   },
+   {
+    "status": "textbook_base_reference",
+    "rows": 20
+   },
+   {
+    "status": "textbook_core_list",
+    "rows": 18
+   },
+   {
+    "status": "SOURCE_LISTED_HERBS_NOT_CASE_SPECIFIC_FINAL",
+    "rows": 17
+   },
+   {
+    "status": "GC40_DIRECT_TEXTBOOK_COMMON_HERB_LIST",
+    "rows": 10
+   },
+   {
+    "status": "SOURCE_FORMULA_NAME_ONLY_COMPOSITION_NOT_STATED",
+    "rows": 8
+   },
+   {
+    "status": "textbook_explicit_complete",
+    "rows": 7
+   },
+   {
+    "status": "SAME_BOOK_COMPLETE_EXPLICIT_EDIT",
+    "rows": 7
+   },
+   {
+    "status": "R119_VERIFIED_REFERENCE_SCOPE",
+    "rows": 5
+   },
+   {
+    "status": "R119_VERIFIED_ACTUAL",
+    "rows": 5
+   },
+   {
+    "status": "DIRECT_SAME_DISEASE_SOURCE_HERB_GROUP_REFERENCE",
+    "rows": 4
+   },
+   {
+    "status": "R119_HISTORICAL_OR_PARTIAL_SOURCE",
+    "rows": 3
+   },
+   {
+    "status": "BOOK_BASE_HERB_IDENTITY_ONLY",
+    "rows": 2
+   },
+   {
+    "status": "MODERN_SUBSTITUTED_BASE_REFERENCE_VARIANT_PENDING",
+    "rows": 1
+   },
+   {
+    "status": "GC40_NAMED_CLASSICAL_COMPONENT_UNION_REFERENCE",
+    "rows": 1
+   },
+   {
+    "status": "GC40_HISTORICAL_TEXTBOOK_SNAPSHOT_LITERAL_RESTORE",
+    "rows": 1
+   },
+   {
+    "status": "GC40_EXPLICIT_FORMULA_REMOVE_OPERATOR",
+    "rows": 1
+   },
+   {
+    "status": "GC40_DIRECT_SAME_DISEASE_EDUCATIONAL_REFERENCE",
+    "rows": 1
+   },
+   {
+    "status": "GC40_DIRECT_DISEASE_TEXTBOOK_COMPOSITION_REFERENCE",
+    "rows": 1
+   },
+   {
+    "status": "DIRECT_BOOK_MAIN_BASE_WITH_CONDITIONAL_ADDONS",
+    "rows": 1
+   },
+   {
+    "status": "CLASSICAL_BASE_VERIFIED_CASE_VARIANT_NOT_VERIFIED",
+    "rows": 1
+   }
+  ],
+  "top_diseases_by_unverified_dose": [
+   {
+    "disease_id": "D0274",
+    "name": "慢性肾脏病",
+    "paths": 24,
+    "ingredients": 220,
+    "unverified": 220
+   },
+   {
+    "disease_id": "D0421",
+    "name": "类风湿关节炎",
+    "paths": 23,
+    "ingredients": 255,
+    "unverified": 187
+   },
+   {
+    "disease_id": "D0294",
+    "name": "抑郁障碍",
+    "paths": 16,
+    "ingredients": 178,
+    "unverified": 178
+   },
+   {
+    "disease_id": "D0628",
+    "name": "骨髓炎",
+    "paths": 11,
+    "ingredients": 153,
+    "unverified": 153
+   },
+   {
+    "disease_id": "D0419",
+    "name": "突发性耳聋",
+    "paths": 15,
+    "ingredients": 157,
+    "unverified": 148
+   },
+   {
+    "disease_id": "D0623",
+    "name": "食管癌",
+    "paths": 14,
+    "ingredients": 147,
+    "unverified": 147
+   },
+   {
+    "disease_id": "D0120",
+    "name": "喉癌",
+    "paths": 11,
+    "ingredients": 147,
+    "unverified": 147
+   },
+   {
+    "disease_id": "D0392",
+    "name": "癫痫",
+    "paths": 19,
+    "ingredients": 218,
+    "unverified": 145
+   },
+   {
+    "disease_id": "D0596",
+    "name": "遗尿症",
+    "paths": 16,
+    "ingredients": 136,
+    "unverified": 136
+   },
+   {
+    "disease_id": "D0431",
+    "name": "紧张型头痛",
+    "paths": 16,
+    "ingredients": 136,
+    "unverified": 135
+   },
+   {
+    "disease_id": "D0089",
+    "name": "双相障碍",
+    "paths": 10,
+    "ingredients": 132,
+    "unverified": 132
+   },
+   {
+    "disease_id": "D0002",
+    "name": "2型糖尿病",
+    "paths": 17,
+    "ingredients": 132,
+    "unverified": 132
+   },
+   {
+    "disease_id": "D0054",
+    "name": "儿童肺炎",
+    "paths": 18,
+    "ingredients": 179,
+    "unverified": 130
+   },
+   {
+    "disease_id": "D0404",
+    "name": "眩晕",
+    "paths": 14,
+    "ingredients": 170,
+    "unverified": 126
+   },
+   {
+    "disease_id": "D0071",
+    "name": "前庭神经炎",
+    "paths": 13,
+    "ingredients": 126,
+    "unverified": 126
+   }
+  ],
+  "duplicate_formula_pairs": [
+   {
+    "disease_id": "D0197",
+    "formula": "宫外孕Ⅱ号方",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0236",
+    "formula": "保和丸",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0239",
+    "formula": "大承气汤加减",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0243",
+    "formula": "大黄牡丹汤",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0552",
+    "formula": "当归饮子",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0628",
+    "formula": "仙方活命饮合五神汤",
+    "copies": 3
+   },
+   {
+    "disease_id": "D0008",
+    "formula": "川芎茶调散",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0009",
+    "formula": "三仁汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0036",
+    "formula": "桑菊饮",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0047",
+    "formula": "天麻钩藤饮",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0062",
+    "formula": "桃红四物汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0062",
+    "formula": "犀角地黄汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0065",
+    "formula": "人参养荣汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0065",
+    "formula": "四妙勇安汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0066",
+    "formula": "参苓白术散",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0066",
+    "formula": "龙胆泻肝汤",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0071",
+    "formula": "半夏白术天麻汤加减",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0072",
+    "formula": "知柏地黄丸",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0089",
+    "formula": "生铁落饮",
+    "copies": 2
+   },
+   {
+    "disease_id": "D0094",
+    "formula": "回春凉膈散",
+    "copies": 2
+   }
+  ],
+  "duplicate_formula_pair_total": 106
+ },
+ "requested_from_data_owner": [
+  "无剂量值的 8384 行：是原文缺失，还是解析失败？需要按 source_row 追溯分类。",
+  "21040 行 DOSE_SOURCE_NOT_AUTOMATICALLY_VERIFIED：给出可核的剂量来源字段（页码/条目）。",
+  "106 组同病种重复方：区分是不同证型，还是重复录入。",
+  "composition_status 各枚举的语义定义（PENDING 是「没审」还是「审了有问题」）。",
+  "8 条空组成、11 条无药材行的路径：补原文或标注不可用。"
+ ],
+ "library": {
+  "file_id": "libfile_ce31042e43bc8191abb15b51ee307046",
+  "file_url": "https://chatgpt.com/space/file/libfile_ce31042e43bc8191abb15b51ee307046",
+  "space": "三九学术体系总接续包 / 经验方培训基础班_协作交接",
+  "uploaded_at": "2026-12-04T22:50:22+08:00"
+ },
+ "ledger": {
+  "title": "守一 Graph 回执台账",
+  "url": "https://chatgpt.com/space/page_9603235af0e481919a9430f6ef7563d4"
+ }
+}
