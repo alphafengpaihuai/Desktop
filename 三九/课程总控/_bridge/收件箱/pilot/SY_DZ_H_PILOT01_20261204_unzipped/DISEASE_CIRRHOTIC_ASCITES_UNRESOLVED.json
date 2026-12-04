@@ -1,0 +1,611 @@
+{
+  "workorder": "SY-DZ-H-DISEASE-BOUNDARY-01",
+  "disease_ref": {
+    "canonical_id": null,
+    "canonical_key": null,
+    "canonical_name": null,
+    "source_names": [
+      "肝硬化腹水",
+      "Ascites due to hepatic cirrhosis"
+    ],
+    "scope": {
+      "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+      "dimensions": [
+        "腹水量分级",
+        "普通/顽固/复发",
+        "腹水发作和消退恢复",
+        "基础病因",
+        "感染、肾损伤等并发症独立保留"
+      ]
+    },
+    "identity_status": "SOURCE_IDENTITY_VERIFIED_GRAPH_MAPPING_UNKNOWN"
+  },
+  "sources": [
+    {
+      "id": "ASC_CON",
+      "title": "肝硬化腹水中西医结合诊疗专家共识（2025年）",
+      "url": "https://cjournal.hep.com.cn/1001-5256/CN/10.12449/JCH250506",
+      "access": "PUBLISHER_FULL_TEXT",
+      "locator": "§3.1–3.2、§4.1–4.2、§5.3.1、推荐5",
+      "notes": "中国中西医结合学会消化系统疾病专业委员会；doi:10.12449/JCH250506；另一期刊正式版本不当成独立验证来源。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "ASC_WEST",
+      "title": "AASLD Practice Guidance: Ascites, SBP and HRS 2021",
+      "url": "https://www.aasld.org/practice-guidelines/diagnosis-evaluation-and-management-ascites-spontaneous-bacterial-peritonitis",
+      "access": "OFFICIAL_GUIDANCE_PAGE_AND_PUBLISHER_TEXT_EXCERPTS",
+      "locator": "定义与并发症",
+      "notes": "只用于现代疾病范围与并发症锚定；不采用旧算法作为本轮判定。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "ASC_PENG",
+      "title": "彭小艳、陆定波，中满分消丸加减治疗肝硬化腹水的临床研究，湖北中医杂志2012;34(2):12–13",
+      "url": "https://hbzz.cbpt.cnki.net/portal/journal/portal/client/paper/11f4717aff826fa721e28436053ffdc6",
+      "access": "PRIMARY_ABSTRACT_ONLY",
+      "locator": "摘要方法及结果",
+      "notes": "同数据/干预可与共识§5.3.1.2［20］对照；正式原文/证候纳入条件未读。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "ASC_EXT",
+      "title": "陈新征等，逐水消胀方脐敷治疗肝硬化腹水的疗效观察，北京中医药2025;44(3):296–300",
+      "url": "https://www.bjtcm.net/en/article/doi/10.16025/j.1674-1307.2025.03.007/",
+      "access": "PRIMARY_PUBLISHER_ABSTRACT",
+      "locator": "摘要方法、结果",
+      "notes": "脐敷途径，不能作为口服或其他方支持。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    }
+  ],
+  "dz_prior_dimensions": [
+    {
+      "research_ref": "DZ1",
+      "axis": "病位与功能",
+      "dimension_raw": "肝、脾、肾；疏泄、健运、水液气化",
+      "dimension_normalized": "肝、脾、肾；疏泄、健运、水液气化",
+      "range_label": "CORE",
+      "source_statement_strength": "专病共识明确病位与功能，非现代器官衰竭等同",
+      "clinical_anchors": [],
+      "source_ref": "ASC_CON",
+      "source_locator": "§3.2",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "专病共识明确病位与功能，非现代器官衰竭等同"
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ2",
+      "axis": "本标与病性",
+      "dimension_raw": "本虚标实；正虚、气滞、血瘀、水停，兼毒等",
+      "dimension_normalized": "本虚标实；正虚、气滞、血瘀、水停，兼毒等",
+      "range_label": "CORE",
+      "source_statement_strength": "共性病机，不据此一律合方",
+      "clinical_anchors": [],
+      "source_ref": "ASC_CON",
+      "source_locator": "§3.2、§4.2",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "共性病机，不据此一律合方"
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ3",
+      "axis": "病机演变",
+      "dimension_raw": "肝脾先伤气滞湿阻，湿可偏热或随素体阳虚偏寒；久病可能及肾",
+      "dimension_normalized": "肝脾先伤气滞湿阻，湿可偏热或随素体阳虚偏寒；久病可能及肾",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "理论演变，非强制时序；早/晚不等于Child-Pugh或腹水等级",
+      "clinical_anchors": [],
+      "source_ref": "ASC_CON",
+      "source_locator": "§3.2",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "理论演变，非强制时序；早/晚不等于Child-Pugh或腹水等级"
+      },
+      "relation_type": "STAGE_OR_EVOLUTION_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ4",
+      "axis": "证候",
+      "dimension_raw": "气滞湿阻证",
+      "dimension_normalized": "气滞湿阻证",
+      "range_label": "CORE",
+      "source_statement_strength": "常见普通型；少见顽固及复发",
+      "clinical_anchors": [
+        "腹胀按之不坚",
+        "胁腹走窜胀痛",
+        "食后加重而嗳气或排气稍缓"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.1",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "常见普通型；少见顽固及复发"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ5",
+      "axis": "证候",
+      "dimension_raw": "湿热蕴结证",
+      "dimension_normalized": "湿热蕴结证",
+      "range_label": "CORE",
+      "source_statement_strength": "多见普通型；特定重症所见时可见顽固或复发",
+      "clinical_anchors": [
+        "腹满胀急",
+        "口苦、尿赤涩",
+        "舌红苔黄腻等"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.2",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "多见普通型；特定重症所见时可见顽固或复发"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ6",
+      "axis": "证候",
+      "dimension_raw": "寒湿困脾证",
+      "dimension_normalized": "寒湿困脾证",
+      "range_label": "CORE",
+      "source_statement_strength": "多见普通型；少见顽固及复发",
+      "clinical_anchors": [
+        "腹满有水感、短尿",
+        "便溏、畏寒或白滑腻苔"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.3",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "多见普通型；少见顽固及复发"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ7",
+      "axis": "证候",
+      "dimension_raw": "肝脾血瘀证",
+      "dimension_normalized": "肝脾血瘀证",
+      "range_label": "CORE",
+      "source_statement_strength": "多见病久、顽固或复发",
+      "clinical_anchors": [
+        "腹壁络脉显露",
+        "固定刺痛",
+        "紫暗舌脉线索"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.4",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "多见病久、顽固或复发"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ8",
+      "axis": "证候",
+      "dimension_raw": "脾肾阳虚证",
+      "dimension_normalized": "脾肾阳虚证",
+      "range_label": "CORE",
+      "source_statement_strength": "多见久病、重病或顽固",
+      "clinical_anchors": [
+        "腹胀、尿少",
+        "畏寒肢冷、水肿等"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.5",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "多见久病、重病或顽固"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ9",
+      "axis": "证候",
+      "dimension_raw": "肝肾阴虚证",
+      "dimension_normalized": "肝肾阴虚证",
+      "range_label": "CORE",
+      "source_statement_strength": "多见久病、重病或顽固",
+      "clinical_anchors": [
+        "口干唇焦",
+        "舌红绛少津",
+        "腹胀及尿少"
+      ],
+      "source_ref": "ASC_CON",
+      "source_locator": "§4.2.6",
+      "scope": {
+        "anchor": "确证肝硬化并腹水；不混同所有腹水或所有肝硬化",
+        "dimensions": [
+          "腹水量分级",
+          "普通/顽固/复发",
+          "腹水发作和消退恢复",
+          "基础病因",
+          "感染、肾损伤等并发症独立保留"
+        ],
+        "source_context": "多见久病、重病或顽固"
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实，按原文§4.2辨证说明审查主、次症和舌脉；列表仅示例"
+      ],
+      "counter_or_exclusion": [
+        "不以腹胀或水停单项推出所有证候"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    }
+  ],
+  "zh_formula_module_refs": [
+    {
+      "research_ref": "ZH1",
+      "pattern_refs": [
+        "DZ4"
+      ],
+      "intervention_name": "柴胡疏肝散合胃苓汤",
+      "clinical_goal": "疏肝理气与行湿散满",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.1",
+      "identity": "COMBINATION_COMPONENTS_NOT_VERIFIED",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH2",
+      "pattern_refs": [
+        "DZ5"
+      ],
+      "intervention_name": "中满分消丸合茵陈蒿汤",
+      "clinical_goal": "清热利湿与逐水",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.2",
+      "identity": "COMBINATION_PRINTED_PARTIAL_NOT_BASE",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH3",
+      "pattern_refs": [
+        "DZ6"
+      ],
+      "intervention_name": "实脾饮加减",
+      "clinical_goal": "温中健脾与行气利水",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.3",
+      "identity": "SOURCE_VARIANT_PARTIAL_LIST",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH4",
+      "pattern_refs": [
+        "DZ7"
+      ],
+      "intervention_name": "调营饮或膈下逐瘀汤加减",
+      "clinical_goal": "活血化瘀与行气利水",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.4",
+      "identity": "ALTERNATIVES_NOT_FIXED_COMBINATION",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH5",
+      "pattern_refs": [
+        "DZ8"
+      ],
+      "intervention_name": "附子理中丸合五苓散",
+      "clinical_goal": "温补脾肾与行气利水",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.5",
+      "identity": "COMBINATION_STUDY_DOSE_FORM_DIFFERS",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH6",
+      "pattern_refs": [
+        "DZ9"
+      ],
+      "intervention_name": "一贯煎合猪苓汤",
+      "clinical_goal": "滋养肝肾与清热利水",
+      "source_ref": "ASC_CON",
+      "source_locator": "§5.3.1.6",
+      "identity": "COMBINATION_PARTIAL_LIST",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    }
+  ],
+  "h_outcome_evidence": [
+    {
+      "status": "PRIMARY_ABSTRACT_REGIMEN_ONLY",
+      "source_ref": "ASC_PENG",
+      "cross_reference": "ASC_CON §5.3.1.2［20］数据对照；未确认正式书目项文字",
+      "design": "原摘要称随机，隐藏分配/盲法未知",
+      "n_randomized": 61,
+      "arm_sizes": [
+        31,
+        30
+      ],
+      "intervention": "中满分消丸汤剂加护肝、白蛋白、利尿等",
+      "comparator": "同样基础治疗",
+      "outcomes": [
+        {
+          "name": "作者定义总有效率",
+          "risk_pct": [
+            77.42,
+            46.66
+          ],
+          "p_upper_bound": 0.05,
+          "definition_verified": false
+        },
+        {
+          "name": "腹围",
+          "result": "有利于试验组；原摘要不报效应量"
+        }
+      ],
+      "followup": null,
+      "limitations": [
+        "证候入组及方剂完整组成、剂量和时点待全文",
+        "不是丸剂证据，也不是合茵陈蒿汤证据",
+        "不外推住院或生存"
+      ]
+    },
+    {
+      "status": "CONSENSUS_CITATION_NOT_PRIMARY_VERIFIED",
+      "source_ref": "ASC_CON",
+      "locator": "§5.3.1.2［19］",
+      "population": "湿热蕴结型肝硬化腹水",
+      "intervention": "口服合方＋外敷＋基础治疗",
+      "comparator": "基础治疗",
+      "therapy_weeks": 4,
+      "outcomes": [
+        {
+          "name": "作者定义总有效率",
+          "risk_pct": [
+            86.6,
+            70
+          ],
+          "definition_verified": false
+        }
+      ],
+      "limitations": [
+        "原试验未独立回读",
+        "不能认领为口服合方或任一组分的独立有效性"
+      ]
+    },
+    {
+      "status": "PRIMARY_ABSTRACT_REGIMEN_ONLY",
+      "source_ref": "ASC_EXT",
+      "design": "单中心随机，随机数字表；双盲/安慰剂未由摘要证实",
+      "n_randomized": 70,
+      "arm_sizes": [
+        35,
+        35
+      ],
+      "intervention": "逐水消胀方脐敷加基础治疗",
+      "comparator": "基础治疗",
+      "measurement_weeks": [
+        1,
+        2
+      ],
+      "outcomes": [
+        {
+          "name": "腹水深度、腹围",
+          "result": "脐敷组在1及2周低于对照；摘要不报效应量"
+        },
+        {
+          "name": "不良反应",
+          "result": "观察组1例脐周潮红"
+        }
+      ],
+      "limitations": [
+        "短期指标，不是减少复发或延长生存",
+        "不能迁移为口服或单味疗效"
+      ]
+    }
+  ],
+  "graph_audit": [
+    {
+      "status": "GRAPH_NOT_READ",
+      "canonical_ids_verified": false,
+      "source": "https://chatgpt.com/space/file/libfile_ce31042e43bc8191abb15b51ee307046",
+      "audit_reported_graph_sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+      "actual_graph_sha256": null,
+      "scope": "只读全库导出为结构及状态抽样，不足以核这三病逐关系；非当前执行图验收。",
+      "current_binding_sha256": null
+    },
+    {
+      "status": "RUNTIME_NOT_TESTED",
+      "notes": "未取得实际检索或模型轨迹；不判召回漏失或模型未消费。"
+    }
+  ],
+  "candidate_diff": [],
+  "disputes": [
+    "共识并列/开放药池不是完整固定处方。湿热合方列举药味不能为经典组件补齐提供直接证据。",
+    "基础腹水、SBP、AKI/HRS 分开；不要用本试点候选替代现代专病处置。",
+    "指南引的复合干预结果与口服单方/单味必须拆边；疗效不能自动分配到相同病名的其他方。"
+  ],
+  "search_log": [
+    "肝硬化腹水 + 中西医结合专家共识2025 + 病机/证候",
+    "肝硬化腹水 + 中满分消丸 + 原始随机研究",
+    "逐水消胀方 脐敷 DOI + 腹水深度",
+    "AASLD ascites SBP HRS"
+  ],
+  "unresolved": [
+    "九条先验与六条方关系逐条与冻结运行图去重",
+    "共识［19］、［20］等原始全文、剂型及方法核验",
+    "各分型对应模块是否存在同人群/同阶段的直接临床证据"
+  ]
+}

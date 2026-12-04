@@ -1,0 +1,139 @@
+{
+ "zip": "/Users/fangxuan/Desktop/三九/课程总控/_bridge/收件箱/pilot/SY_DZ_H_PILOT01_20261204.zip",
+ "zip_sha256": "9fcb5176a58bb63119c8978ca1fca30d2212b1489ac13eecf549ae104b7a3bbd",
+ "manifest": {
+  "ok": true,
+  "checked": 6,
+  "bad": []
+ },
+ "counts": {
+  "diseases": 3,
+  "ok": 0,
+  "need_fix": 0,
+  "fatal": 3,
+  "conflicts": 0,
+  "broken_json": 0
+ },
+ "ok": [],
+ "need_fix": [],
+ "fatal": [
+  {
+   "file": "DISEASE_CHRONIC_HEART_FAILURE_UNRESOLVED.json",
+   "issues": [
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_DISEASE_NAME",
+     "field": "western_name|canonical_name"
+    },
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_GRAPH_ID",
+     "field": "graph_disease_id|canonical_id"
+    },
+    {
+     "level": "FATAL",
+     "code": "NO_GRAPH_SELFCHECK"
+    },
+    {
+     "level": "MAJOR",
+     "code": "NON_FORMULA_IN_TABLE",
+     "items": [
+      "补阳还五汤加减",
+      "真武汤加减",
+      "痰浊、水饮、饮化热分列药物选项"
+     ]
+    }
+   ],
+   "disease": null,
+   "window_id": null,
+   "formulas": [
+    "补阳还五汤加减",
+    "生脉散合血府逐瘀汤加减",
+    "真武汤加减",
+    "痰浊、水饮、饮化热分列药物选项"
+   ]
+  },
+  {
+   "file": "DISEASE_CIRRHOTIC_ASCITES_UNRESOLVED.json",
+   "issues": [
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_DISEASE_NAME",
+     "field": "western_name|canonical_name"
+    },
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_GRAPH_ID",
+     "field": "graph_disease_id|canonical_id"
+    },
+    {
+     "level": "FATAL",
+     "code": "NO_GRAPH_SELFCHECK"
+    },
+    {
+     "level": "MAJOR",
+     "code": "NON_FORMULA_IN_TABLE",
+     "items": [
+      "实脾饮加减",
+      "调营饮或膈下逐瘀汤加减"
+     ]
+    }
+   ],
+   "disease": null,
+   "window_id": null,
+   "formulas": [
+    "柴胡疏肝散合胃苓汤",
+    "中满分消丸合茵陈蒿汤",
+    "实脾饮加减",
+    "调营饮或膈下逐瘀汤加减",
+    "附子理中丸合五苓散",
+    "一贯煎合猪苓汤"
+   ]
+  },
+  {
+   "file": "DISEASE_MENIERE_UNRESOLVED.json",
+   "issues": [
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_DISEASE_NAME",
+     "field": "western_name|canonical_name"
+    },
+    {
+     "level": "FATAL",
+     "code": "UNRESOLVED_GRAPH_ID",
+     "field": "graph_disease_id|canonical_id"
+    },
+    {
+     "level": "FATAL",
+     "code": "NO_GRAPH_SELFCHECK"
+    },
+    {
+     "level": "MAJOR",
+     "code": "NON_FORMULA_IN_TABLE",
+     "items": [
+      "桑菊饮加减",
+      "天麻钩藤饮加减",
+      "真武汤加减",
+      "杞菊地黄丸加减",
+      "归脾汤加减",
+      "桃仁、赤芍等为原文备选例"
+     ]
+    }
+   ],
+   "disease": null,
+   "window_id": null,
+   "formulas": [
+    "桑菊饮加减",
+    "天麻钩藤饮加减",
+    "半夏白术天麻汤合泽泻汤加减",
+    "真武汤加减",
+    "杞菊地黄丸加减",
+    "归脾汤加减",
+    "桃仁、赤芍等为原文备选例"
+   ]
+  }
+ ],
+ "conflicts": [],
+ "broken": [],
+ "sample_for_source_check": []
+}

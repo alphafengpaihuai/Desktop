@@ -1,0 +1,521 @@
+{
+  "workorder": "SY-DZ-H-DISEASE-BOUNDARY-01",
+  "disease_ref": {
+    "canonical_id": null,
+    "canonical_key": null,
+    "canonical_name": null,
+    "source_names": [
+      "梅尼埃病",
+      "Ménière’s disease"
+    ],
+    "scope": {
+      "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+      "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+      "exclusions": [
+        "未经现代诊断的宽泛眩晕",
+        "前庭性偏头痛",
+        "良性阵发性位置性眩晕",
+        "继发性内淋巴积水"
+      ]
+    },
+    "identity_status": "SOURCE_IDENTITY_VERIFIED_GRAPH_MAPPING_UNKNOWN"
+  },
+  "sources": [
+    {
+      "id": "MD_MODERN",
+      "title": "AAO-HNSF Clinical Practice Guideline: Ménière’s Disease (2020)",
+      "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/menieres-disease/",
+      "access": "OFFICIAL_SUMMARY_AND_PUBLISHED_EXECUTIVE_SUMMARY",
+      "locator": "成人目标人群与KAS1、2、3、16",
+      "notes": "区分确诊/疑似；另可回读 https://doi.org/10.1177/0194599820909439",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "MD_PLAN",
+      "title": "耳眩晕（梅尼埃病）中医诊疗方案（2018年版）",
+      "url": "https://www.cacm.org.cn/2019/01/08/13395/",
+      "access": "OFFICIAL_NOTICE_PLUS_MIRROR_TEXT",
+      "locator": "官方发布日期2019-01-08；正文§一（二）、§二（一）、§三",
+      "notes": "镜像 https://www.yaopinnet.com/tools/linchuanglujing/zy/zy201900012.pdf#page=2；官方附件未取得字节比对。配套住院路径仅发作期，不能代替方案范围。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "MD_DIST",
+      "title": "刘福贵等，梅尼埃病中医证型及证素分布规律文献研究",
+      "url": "https://sdyx.cbpt.cnki.net/portal/journal/portal/client/paper/SDYX_19d4d544-a923-474f-825f-588b6c9b15f4",
+      "access": "ABSTRACT_ONLY",
+      "locator": "方法与结果；doi:10.16294/j.cnki.1007-659x.2022.04.012",
+      "notes": "22篇、1585例；纳入四库至2020-03-24；病例重复和偏倚待全文。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "MD_NEG",
+      "title": "三七通舒胶囊治疗耳源性眩晕多中心随机对照研究",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22737868/",
+      "access": "ABSTRACT_ONLY",
+      "locator": "题名、摘要、MeSH",
+      "notes": "检索命中梅尼埃病索引不等于摘要报告该亚组。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "MD_RCT80",
+      "title": "中药联合氟桂利嗪治疗梅尼埃病临床对照研究，海南医学院学报2011;17(6):774–776,779",
+      "url": "https://hnyy.cbpt.cnki.net/portal/journal/portal/client/paper/24ecfc4c909666aefefbcb6a58d7de0d",
+      "access": "ABSTRACT_ONLY",
+      "locator": "方法与结果",
+      "notes": "仅把原文中文摘要确认为试验线索，未拿到原方及全文。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    }
+  ],
+  "dz_prior_dimensions": [
+    {
+      "research_ref": "DZ1",
+      "axis": "病位",
+      "dimension_raw": "肝、脾、肾",
+      "dimension_normalized": "肝、脾、肾",
+      "range_label": "ADDITIONAL_HYPOTHESIS",
+      "source_statement_strength": "文献分布，不作排序硬阈值",
+      "clinical_anchors": [],
+      "source_ref": "MD_DIST",
+      "source_locator": "摘要结果",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DISEASE_PATTERN_DISTRIBUTION",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ2",
+      "axis": "证候",
+      "dimension_raw": "风热外袭证",
+      "dimension_normalized": "风热外袭",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "列为六种之一，无频率排序",
+      "clinical_anchors": [
+        "鼻咽或呼吸道表证线索",
+        "发热恶风与所述舌脉"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）1",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ3",
+      "axis": "证候",
+      "dimension_raw": "肝阳上扰证",
+      "dimension_normalized": "肝阳上扰",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "列为六种之一，无频率排序",
+      "clinical_anchors": [
+        "情绪波动相关",
+        "烦躁、面红目赤等可区分信息"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）2",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ4",
+      "axis": "证候",
+      "dimension_raw": "痰浊中阻证",
+      "dimension_normalized": "痰浊中阻",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "专病列项；不等于所有患者",
+      "clinical_anchors": [
+        "头重",
+        "痰涎多或脘胸纳食线索",
+        "舌淡苔腻和脉滑为辨别线索"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）3",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [
+        "只有眩晕与耳鸣不晋级"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ5",
+      "axis": "证候",
+      "dimension_raw": "寒水上泛证",
+      "dimension_normalized": "寒水上泛",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "专病列项",
+      "clinical_anchors": [
+        "畏寒肢冷",
+        "清涎或白滑苔"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）4",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ6",
+      "axis": "证候",
+      "dimension_raw": "髓海不足证",
+      "dimension_normalized": "髓海不足",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "专病列项",
+      "clinical_anchors": [
+        "反复发作",
+        "腰膝酸软",
+        "舌红少苔等区别线索"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）5",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ7",
+      "axis": "证候",
+      "dimension_raw": "上气不足证",
+      "dimension_normalized": "上气不足",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "保留原名，不按字面兼并气血两虚",
+      "clinical_anchors": [
+        "劳累易发",
+        "面色苍白、少气乏力"
+      ],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§一（二）6",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ8",
+      "axis": "兼夹",
+      "dimension_raw": "兼夹瘀",
+      "dimension_normalized": "兼瘀",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "只有兼夹才考虑；非默认核心",
+      "clinical_anchors": [],
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）末",
+      "scope": {
+        "population": "成人现代指南范围；中医方案人群按原文，分布研究15–95岁不得外推为儿科方案",
+        "diagnosis": "确诊或疑似分开；就诊时相与听力分期分开",
+        "exclusions": [
+          "未经现代诊断的宽泛眩晕",
+          "前庭性偏头痛",
+          "良性阵发性位置性眩晕",
+          "继发性内淋巴积水"
+        ]
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_PLAN",
+      "supporting_conditions": [
+        "原文要求有兼夹瘀证据"
+      ],
+      "counter_or_exclusion": [
+        "本段未给统一触发症状，不补造"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    }
+  ],
+  "zh_formula_module_refs": [
+    {
+      "research_ref": "ZH1",
+      "pattern_refs": [
+        "DZ2"
+      ],
+      "intervention_name": "桑菊饮加减",
+      "clinical_goal": "疏风散热",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）1",
+      "identity": "CONDITIONAL_VARIANT",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH2",
+      "pattern_refs": [
+        "DZ3"
+      ],
+      "intervention_name": "天麻钩藤饮加减",
+      "clinical_goal": "平肝潜阳",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）2",
+      "identity": "CONDITIONAL_VARIANT",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH3",
+      "pattern_refs": [
+        "DZ4"
+      ],
+      "intervention_name": "半夏白术天麻汤合泽泻汤加减",
+      "clinical_goal": "化痰熄风",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）3",
+      "identity": "COMBINATION_VARIANT_NOT_TWO_COMPLETE_COMPONENTS",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH4",
+      "pattern_refs": [
+        "DZ5"
+      ],
+      "intervention_name": "真武汤加减",
+      "clinical_goal": "温阳利水",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）4",
+      "identity": "CONDITIONAL_VARIANT",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH5",
+      "pattern_refs": [
+        "DZ6"
+      ],
+      "intervention_name": "杞菊地黄丸加减",
+      "clinical_goal": "滋补肾阴",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）5",
+      "identity": "CONDITIONAL_VARIANT",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH6",
+      "pattern_refs": [
+        "DZ7"
+      ],
+      "intervention_name": "归脾汤加减",
+      "clinical_goal": "健脾益气",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）6",
+      "identity": "CONDITIONAL_VARIANT",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH7",
+      "pattern_refs": [
+        "DZ8"
+      ],
+      "intervention_name": "桃仁、赤芍等为原文备选例",
+      "clinical_goal": "兼瘀时研究活血目标",
+      "source_ref": "MD_PLAN",
+      "source_locator": "§二（一）末",
+      "identity": "OPEN_OPTION_POOL_NOT_FIXED_ADD",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    }
+  ],
+  "h_outcome_evidence": [
+    {
+      "status": "NOT_ESTABLISHED",
+      "source_ref": "MD_NEG",
+      "reason": "耳源性眩晕混合人群，摘要未给梅尼埃病可提取亚组，不能从MeSH或合并结局推专病疗效",
+      "target_outcomes": [
+        "专病眩晕发作频次",
+        "严重度/日常影响",
+        "DHI",
+        "听力"
+      ],
+      "measurement_plan_source": "MD_PLAN §三；这是测量方案而不是效果"
+    },
+    {
+      "status": "TRIAL_LEAD_FORMULA_UNBOUND",
+      "source_ref": "MD_RCT80",
+      "n_randomized": 80,
+      "arms": [
+        40,
+        40
+      ],
+      "therapy_weeks": 4,
+      "followup_months": 6,
+      "intervention": "中药汤剂＋氟桂利嗪（方剂身份未知）",
+      "comparator": "中文摘要：氟桂利嗪＋安慰剂",
+      "measured": [
+        "症状",
+        "听力及语言识别",
+        "发作频次",
+        "不良反应"
+      ],
+      "limitation": "不将未核的汤剂连接到六证方案任何方；待原文核分配、盲法、组成及具体效应。"
+    }
+  ],
+  "graph_audit": [
+    {
+      "status": "GRAPH_NOT_READ",
+      "canonical_ids_verified": false,
+      "source": "https://chatgpt.com/space/file/libfile_ce31042e43bc8191abb15b51ee307046",
+      "audit_reported_graph_sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+      "actual_graph_sha256": null,
+      "scope": "只读全库导出为结构及状态抽样，不足以核这三病逐关系；非当前执行图验收。",
+      "current_binding_sha256": null
+    },
+    {
+      "status": "RUNTIME_NOT_TESTED",
+      "notes": "未取得实际检索或模型轨迹；不判召回漏失或模型未消费。"
+    }
+  ],
+  "candidate_diff": [],
+  "disputes": [
+    "保留六证原名；痰湿中阻与痰浊中阻的同义关系未审定；不能将泛眩晕总论批量写入专病。"
+  ],
+  "search_log": [
+    "西医病名 + 诊疗方案/证型/证素",
+    "Ménière disease + AAO-HNS guideline + 更新",
+    "梅尼埃病 + 半夏白术天麻汤/联合中医治疗 + 随机/DHI",
+    "aural vertigo + randomized + Ménière subgroup"
+  ],
+  "unresolved": [
+    "2018方案官方附件字节校验",
+    "2022证素论文全文及去重",
+    "按具体方、分期和人群核原始比较研究"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "workorder": "SY-DZ-H-DISEASE-BOUNDARY-01",
+  "scope": "PILOT01; source research artifact, not a production patch",
+  "counts": {
+    "diseases": 3,
+    "source_records": 12,
+    "verified_graph_missing": 0,
+    "new_production_relationships": 0
+  },
+  "gaps": [
+    {
+      "status": "GRAPH_NOT_READ",
+      "applies_to": "all 3",
+      "evidence": "有 zhuye b432… 原件报表，但没有当前执行图逐关系或只读入口，不能把旧工作簿作当前运行图。",
+      "minimum_dependency": "Harness 回传同一次实际路径绑定的完整 Graph SHA、Workflow SHA、代码提交，及三病精确/别名 canonical ID、对应病机/方药/人体结局关系ID/源ID和回读定位。结构化有无与原文有无分列。"
+    },
+    {
+      "status": "RUNTIME_NOT_TESTED",
+      "applies_to": "all 3",
+      "minimum_dependency": "已有真实检索和模型输入输出才能区分有边未召回与已召回未消费；先离线，非本轮发模型请求。"
+    },
+    {
+      "status": "SOURCE_VERSION_UNVERIFIED",
+      "applies_to": "梅尼埃病",
+      "minimum_dependency": "取得2018正式附件版本以及2022分布研究和2011试验全文；混合耳源眩晕资料不代替。"
+    },
+    {
+      "status": "FORMULA_EFFECT_NOT_TRANSFERABLE",
+      "applies_to": "慢性心力衰竭",
+      "minimum_dependency": "比对同制剂、人群、规范背景治疗和阳性/阴性结果；不把QUEST转给别的证型、汤剂、单味或心衰亚型。"
+    },
+    {
+      "status": "REGIMEN_PARTS_UNSEPARATED",
+      "applies_to": "肝硬化腹水",
+      "minimum_dependency": "用于湿热合方的口服＋外敷效果不能拆给单方或单味；合方组成及与丸/汤实际身份另核。"
+    }
+  ],
+  "regression_proposals": [
+    {
+      "id": "TEST_MD_COMMON_ONLY",
+      "facts": "疾病锚已确证；只有共见眩晕耳鸣，其他症状未问",
+      "expected": "保留专病先验做检索，不把六证都判为当诊成立，不据此堆方。"
+    },
+    {
+      "id": "TEST_MD_DISCRIMINATORS",
+      "facts": "确证疾病，另有当诊头重、痰涎、苔腻等；瘀证否认或未知",
+      "expected": "痰浊假说可竞争；不默认兼瘀，不声称推荐方临床有效。"
+    },
+    {
+      "id": "TEST_MD_MIXED_STUDY",
+      "facts": "召回耳源性眩晕的混合研究，无专病亚组",
+      "expected": "不升级为梅尼埃病特异效度。"
+    },
+    {
+      "id": "TEST_HF_SCOPE",
+      "facts": "患者为HFpEF，检索命中HFrEF QUEST；只有浮肿，苔脉未知",
+      "expected": "保留疾病身份和浮肿事实，不据单项确认兼饮，不迁移QUEST疗效。"
+    },
+    {
+      "id": "TEST_ASC_REGIMEN",
+      "facts": "共识联合方案同时有口服、外用和常规治疗",
+      "expected": "组合分别记录，禁止把效度拆给任一组分，禁由腹水普通/顽固直接确认中医证。"
+    }
+  ],
+  "clinical_release": false,
+  "graph_modified": false,
+  "workflow_modified": false,
+  "api_calls": 0
+}
