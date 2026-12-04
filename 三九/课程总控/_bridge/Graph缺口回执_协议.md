@@ -33,10 +33,17 @@
 ## 4. 交付路径
 
 ```
-主路径：直接写入 Library（浏览器已登录，可写），回 Library 文件链接
+主文档：Library 台账页《守一 Graph 回执台账》——人工可读，逐条追加
+主路径：单条回执 JSON 写入 Library（浏览器已登录，可写），回 Library 文件链接
 第二通道：git 私有仓库，专属分支 harness/receipts-YYYYMMDD，commit SHA 即版本凭据
 兜底：两者都不可用时落本机 课程总控/_bridge/回执/，事后补链接
 ```
+
+**台账页（2026-12-04 建立）**
+- 位置：`https://chatgpt.com/space/page_9603235af0e481919a9430f6ef7563d4`
+- 标题：守一 Graph 回执台账
+- 写法：一条回执一段，写「issue_id / Graph 版本+SHA / 首个失败点 / 缺的记录 / 结论与边界 / 证据链接」；不写病例原文。
+- 台账是给人读的摘要；**判定仍以 JSON 回执与 git 提交为准**。
 
 **git 通道细则（2026-12-04 实测可用）**
 - 仓库 `alphafengpaihuai/Desktop` 的根是**整个 Desktop**，当前分支零跟踪文件。

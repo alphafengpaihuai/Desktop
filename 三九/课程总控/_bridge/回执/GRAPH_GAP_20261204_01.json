@@ -76,5 +76,11 @@
   "pr_url": "https://github.com/alphafengpaihuai/Desktop/pull/new/harness/receipts-20261204",
   "path": "三九/课程总控/_bridge/回执/GRAPH_GAP_20261204_01.json",
   "note": "分支内文件即本回执原文；commit SHA 见提交信息，避免回执自引用导致无限改哈希"
+ },
+ "ledger": {
+  "title": "守一 Graph 回执台账",
+  "url": "https://chatgpt.com/space/page_9603235af0e481919a9430f6ef7563d4",
+  "role": "人工可读主台账；单条回执 JSON 与 git 为机器核证据",
+  "space": "三九学术体系总接续包 / 经验方培训基础班_协作交接"
  }
 }
