@@ -132,7 +132,18 @@ def check_disease(doc: dict) -> list:
     if non_formula:
         issues.append({"level": "MAJOR", "code": "NON_FORMULA_IN_TABLE", "items": non_formula})
 
-    dupes = [n for n, c in defaultdict(int).items()]  # placeholder, filled below
+    # 7.3 验收：主方版本 / 差分记录 / 加味数量
+    version = (doc.get("formula_version") or
+               (doc.get("main_formula") or {}).get("version") if isinstance(doc.get("main_formula"), dict) else None)
+    if not version:
+        issues.append({"level": "MAJOR", "code": "NO_FORMULA_VERSION"})
+    if not (doc.get("modification_diff") or doc.get("modifications")):
+        issues.append({"level": "MINOR", "code": "NO_MODIFICATION_DIFF"})
+    added = doc.get("added_herbs") or []
+    if isinstance(added, list) and len(added) > 5:
+        issues.append({"level": "MAJOR", "code": "TOO_MANY_ADDITIONS", "count": len(added)})
+
+    dupes = []  # filled below
     counts = defaultdict(int)
     for n in names:
         counts[n] += 1
