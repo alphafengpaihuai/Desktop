@@ -1,0 +1,41 @@
+{
+ "receipt": "PILOT01_HARNESS_CROSSCHECK",
+ "generated_at": "2026-12-05T00:09:32+08:00",
+ "package": {
+  "path": "收件箱/pilot/SY_DZ_H_PILOT01_20261204.zip",
+  "bytes": 19467,
+  "sha256": "9fcb5176a58bb63119c8978ca1fca30d2212b1489ac13eecf549ae104b7a3bbd",
+  "manifest_verify": "6/6 OK"
+ },
+ "workorder": {
+  "bytes": 21500,
+  "sha256": "bd1d32420c62b094a8ec53724d6a4bca4450710d2b6c5263af2bb230e8cb30a4",
+  "note": "窗口自述无法回读核验；本机已核，字节数一致"
+ },
+ "crosscheck": {
+  "graph_sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+  "formula_candidates": 17,
+  "already_in_graph": 9,
+  "not_in_graph": 8,
+  "not_actually_formula": [
+   "桃仁、赤芍等为原文备选例",
+   "痰浊、水饮、饮化热分列药物选项"
+  ],
+  "genuine_new": 6
+ },
+ "issues": [
+  {
+   "id": "P1",
+   "issue": "2/17 条目不是方剂（药味备注/类别），模板需过滤"
+  },
+  {
+   "id": "P2",
+   "issue": "命名未归一（合方/或/加减），直接比对会产生假阴性"
+  },
+  {
+   "id": "P3",
+   "issue": "graph_existing_ids 全空，上游未自查是否已入库"
+  }
+ ],
+ "verdict": "PACKAGE_HONEST_AND_USABLE; 抽取模板需修三条再扩量"
+}
