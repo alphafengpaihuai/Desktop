@@ -1,0 +1,131 @@
+{
+  "workorder": "SY-DZ-H-DISEASE-BOUNDARY-01",
+  "batch": "PILOT01",
+  "created_at": "2026-12-04",
+  "phase": "SOURCE_RESEARCH_COMPLETE_FOR_SELECTED_CANDIDATES_GRAPH_COMPARISON_OPEN",
+  "input": {
+    "library": "https://chatgpt.com/space/file/libfile_c58ebdd390a48191b2d417e805944b0a",
+    "name": "SY_DISEASE_ANCHORED_PATHOGENESIS_WORKORDER_V1.0.md",
+    "library_reported_bytes": 21500,
+    "library_text_lines_read": [
+      1,
+      177
+    ],
+    "raw_sha256_verified": false,
+    "reference_handoff_read": [
+      {
+        "id": "libfile_e82f56f4dcd0819194f253c79f88d169",
+        "lines": 152
+      },
+      {
+        "id": "libfile_d1a7c562b8988191b7f858cf95d2cedd",
+        "lines": 77
+      }
+    ]
+  },
+  "diseases": [
+    {
+      "file": "DISEASE_MENIERE_UNRESOLVED.json",
+      "names": [
+        "梅尼埃病",
+        "Ménière’s disease"
+      ],
+      "dz": 8,
+      "zh": 7,
+      "h_outcome_records": 2,
+      "sources": [
+        {
+          "id": "MD_MODERN",
+          "url": "https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/menieres-disease/",
+          "access": "OFFICIAL_SUMMARY_AND_PUBLISHED_EXECUTIVE_SUMMARY"
+        },
+        {
+          "id": "MD_PLAN",
+          "url": "https://www.cacm.org.cn/2019/01/08/13395/",
+          "access": "OFFICIAL_NOTICE_PLUS_MIRROR_TEXT"
+        },
+        {
+          "id": "MD_DIST",
+          "url": "https://sdyx.cbpt.cnki.net/portal/journal/portal/client/paper/SDYX_19d4d544-a923-474f-825f-588b6c9b15f4",
+          "access": "ABSTRACT_ONLY"
+        },
+        {
+          "id": "MD_NEG",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22737868/",
+          "access": "ABSTRACT_ONLY"
+        },
+        {
+          "id": "MD_RCT80",
+          "url": "https://hnyy.cbpt.cnki.net/portal/journal/portal/client/paper/24ecfc4c909666aefefbcb6a58d7de0d",
+          "access": "ABSTRACT_ONLY"
+        }
+      ]
+    },
+    {
+      "file": "DISEASE_CHRONIC_HEART_FAILURE_UNRESOLVED.json",
+      "names": [
+        "慢性心力衰竭",
+        "Chronic heart failure"
+      ],
+      "dz": 6,
+      "zh": 4,
+      "h_outcome_records": 1,
+      "sources": [
+        {
+          "id": "HF_MODERN",
+          "url": "https://cs.medjournals.cn/article/doi/full/10.1097/CD9.0000000000000146",
+          "access": "PUBLISHER_FULL_TEXT"
+        },
+        {
+          "id": "HF_TCM",
+          "url": "https://doi.org/10.13288/j.11-2166/r.2023.07.016",
+          "access": "DOI_RECORD_PLUS_PUBLISHED_PDF_TEXT"
+        },
+        {
+          "id": "HF_QUEST",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39095596/",
+          "access": "PRIMARY_ABSTRACT_PLUS_CONFLICT_DISCLOSURE"
+        }
+      ]
+    },
+    {
+      "file": "DISEASE_CIRRHOTIC_ASCITES_UNRESOLVED.json",
+      "names": [
+        "肝硬化腹水",
+        "Ascites due to hepatic cirrhosis"
+      ],
+      "dz": 9,
+      "zh": 6,
+      "h_outcome_records": 3,
+      "sources": [
+        {
+          "id": "ASC_CON",
+          "url": "https://cjournal.hep.com.cn/1001-5256/CN/10.12449/JCH250506",
+          "access": "PUBLISHER_FULL_TEXT"
+        },
+        {
+          "id": "ASC_WEST",
+          "url": "https://www.aasld.org/practice-guidelines/diagnosis-evaluation-and-management-ascites-spontaneous-bacterial-peritonitis",
+          "access": "OFFICIAL_GUIDANCE_PAGE_AND_PUBLISHER_TEXT_EXCERPTS"
+        },
+        {
+          "id": "ASC_PENG",
+          "url": "https://hbzz.cbpt.cnki.net/portal/journal/portal/client/paper/11f4717aff826fa721e28436053ffdc6",
+          "access": "PRIMARY_ABSTRACT_ONLY"
+        },
+        {
+          "id": "ASC_EXT",
+          "url": "https://www.bjtcm.net/en/article/doi/10.16025/j.1674-1307.2025.03.007/",
+          "access": "PRIMARY_PUBLISHER_ABSTRACT"
+        }
+      ]
+    }
+  ],
+  "graph_note": "GRAPH_NOT_READ；未证实新增或复用关系数，不给覆盖率。",
+  "related_historical_clues": [
+    "Library v51 有梅尼埃病医案索引线索；本轮不作为原案或现行 Graph 证据。"
+  ],
+  "graph_modified": false,
+  "clinical_release": false,
+  "cap_exceeded": false
+}

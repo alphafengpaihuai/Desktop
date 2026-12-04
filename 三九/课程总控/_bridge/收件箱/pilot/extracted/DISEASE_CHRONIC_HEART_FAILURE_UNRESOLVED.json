@@ -1,0 +1,448 @@
+{
+  "workorder": "SY-DZ-H-DISEASE-BOUNDARY-01",
+  "disease_ref": {
+    "canonical_id": null,
+    "canonical_key": null,
+    "canonical_name": null,
+    "source_names": [
+      "慢性心力衰竭",
+      "Chronic heart failure"
+    ],
+    "scope": {
+      "branches": [
+        "HFrEF",
+        "HFmrEF",
+        "HFpEF"
+      ],
+      "stage": [
+        "慢性稳定与急性失代偿分开"
+      ],
+      "factors": [
+        "病因",
+        "容量状态",
+        "肾功能",
+        "当前治疗"
+      ]
+    },
+    "identity_status": "SOURCE_IDENTITY_VERIFIED_GRAPH_MAPPING_UNKNOWN"
+  },
+  "sources": [
+    {
+      "id": "HF_MODERN",
+      "title": "中国心力衰竭诊断和治疗指南2024",
+      "url": "https://cs.medjournals.cn/article/doi/full/10.1097/CD9.0000000000000146",
+      "access": "PUBLISHER_FULL_TEXT",
+      "locator": "定义、诊断与分类",
+      "notes": "现代疾病身份不从中医证候反推。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "HF_TCM",
+      "title": "慢性心力衰竭中医诊疗指南（2022年），中医杂志2023;64(7)",
+      "url": "https://doi.org/10.13288/j.11-2166/r.2023.07.016",
+      "access": "DOI_RECORD_PLUS_PUBLISHED_PDF_TEXT",
+      "locator": "§3、§4.2、§5及表1",
+      "notes": "期刊PDF镜像 https://bookcafe.yuntsg.com/ueditor/jsp/upload/file/20230408/1680934400937070195.pdf#page=2；提取文本有型号/药名识别异常，原图待核前按表头和分支语境并列。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    },
+    {
+      "id": "HF_QUEST",
+      "title": "Cheang et al. QUEST, Nat Med 2024;30:2295–2302",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39095596/",
+      "access": "PRIMARY_ABSTRACT_PLUS_CONFLICT_DISCLOSURE",
+      "locator": "Abstract、Conflict of interest；doi:10.1038/s41591-024-03169-2",
+      "notes": "全文入口受网页检查，未冒充全文偏倚评估。",
+      "source_sha256": null,
+      "checked_on": "2026-12-04"
+    }
+  ],
+  "dz_prior_dimensions": [
+    {
+      "research_ref": "DZ1",
+      "axis": "病性和本标",
+      "dimension_raw": "气虚为主、血瘀为主",
+      "dimension_normalized": "本虚标实：气虚与血瘀",
+      "range_label": "CORE",
+      "source_statement_strength": "指南基本证候特征",
+      "clinical_anchors": [
+        "气短或喘息、乏力、心悸属共见，不够分型"
+      ],
+      "source_ref": "HF_TCM",
+      "source_locator": "§3、§4.2",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ2",
+      "axis": "证候",
+      "dimension_raw": "气虚血瘀证",
+      "dimension_normalized": "气虚血瘀",
+      "range_label": "CORE",
+      "source_statement_strength": "三类基本证型之一",
+      "clinical_anchors": [
+        "劳倦、动后汗、低声及舌脉线索"
+      ],
+      "source_ref": "HF_TCM",
+      "source_locator": "§4.2.1",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ3",
+      "axis": "证候",
+      "dimension_raw": "气阴两虚血瘀证",
+      "dimension_normalized": "气阴两虚血瘀",
+      "range_label": "CORE",
+      "source_statement_strength": "三类基本证型之一",
+      "clinical_anchors": [
+        "渴或咽干、异常出汗、手足心热等区分线索"
+      ],
+      "source_ref": "HF_TCM",
+      "source_locator": "§4.2.2",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ4",
+      "axis": "证候",
+      "dimension_raw": "阳气亏虚血瘀证",
+      "dimension_normalized": "阳气亏虚血瘀",
+      "range_label": "CORE",
+      "source_statement_strength": "三类基本证型之一",
+      "clinical_anchors": [
+        "畏寒喜温、身体冷或冷伴汗出等"
+      ],
+      "source_ref": "HF_TCM",
+      "source_locator": "§4.2.3",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "DISEASE_PATTERN_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ5",
+      "axis": "兼夹",
+      "dimension_raw": "痰饮",
+      "dimension_normalized": "痰饮兼夹",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "三种基本证均可兼，不是必然",
+      "clinical_anchors": [
+        "咳痰、胸腹满、浮肿或小便不利之一，并有原指南的苔脉条件"
+      ],
+      "source_ref": "HF_TCM",
+      "source_locator": "§4.2末",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "DISEASE_PATHOGENESIS_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [
+        "当诊事实支持复合条件"
+      ],
+      "counter_or_exclusion": [
+        "水肿单项不构成全部触发依据"
+      ],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    },
+    {
+      "research_ref": "DZ6",
+      "axis": "病机演变",
+      "dimension_raw": "气损及阴、气损及阳等",
+      "dimension_normalized": "有源演变假说；急慢转化",
+      "range_label": "CONDITIONAL",
+      "source_statement_strength": "总论描述，不是每位患者固定轨迹",
+      "clinical_anchors": [],
+      "source_ref": "HF_TCM",
+      "source_locator": "§3",
+      "scope": {
+        "branches": [
+          "HFrEF",
+          "HFmrEF",
+          "HFpEF"
+        ],
+        "stage": [
+          "慢性稳定与急性失代偿分开"
+        ],
+        "factors": [
+          "病因",
+          "容量状态",
+          "肾功能",
+          "当前治疗"
+        ]
+      },
+      "relation_type": "STAGE_OR_EVOLUTION_PRIOR",
+      "evidence_kind": "DIRECT_DISEASE_CONSENSUS",
+      "supporting_conditions": [],
+      "counter_or_exclusion": [],
+      "unknowns": [
+        "患者证型未由本条确定"
+      ],
+      "graph_existing_ids": [],
+      "review_status": "RESEARCH_CANDIDATE"
+    }
+  ],
+  "zh_formula_module_refs": [
+    {
+      "research_ref": "ZH1",
+      "pattern_refs": [
+        "DZ2"
+      ],
+      "intervention_name": "补阳还五汤加减",
+      "clinical_goal": "益气活血",
+      "source_ref": "HF_TCM",
+      "source_locator": "§5.1.1/表1 HFrEF列",
+      "identity": "SOURCE_VARIANT_NOT_TRIAL_PRODUCT",
+      "source_grade": "2C",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH2",
+      "pattern_refs": [
+        "DZ3"
+      ],
+      "intervention_name": "生脉散合血府逐瘀汤加减",
+      "clinical_goal": "益气养阴活血",
+      "source_ref": "HF_TCM",
+      "source_locator": "§5.1.2/表1 HFrEF列",
+      "identity": "COMBINATION_VARIANT",
+      "source_grade": "2C",
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH3",
+      "pattern_refs": [
+        "DZ4"
+      ],
+      "intervention_name": "真武汤加减",
+      "clinical_goal": "益气温阳活血相关方向",
+      "source_ref": "HF_TCM",
+      "source_locator": "表1 HFrEF/HFpEF分列",
+      "identity": "SOURCE_VARIANT_NOT_TRIAL_PRODUCT",
+      "source_grade": {
+        "HFrEF": "1C",
+        "HFpEF": "2C"
+      },
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    },
+    {
+      "research_ref": "ZH4",
+      "pattern_refs": [
+        "DZ5"
+      ],
+      "intervention_name": "痰浊、水饮、饮化热分列药物选项",
+      "clinical_goal": "仅满足对应兼夹时研究增量目标",
+      "source_ref": "HF_TCM",
+      "source_locator": "§5.1末；原文明示HFrEF",
+      "identity": "OPEN_OPTION_POOL",
+      "source_grade": null,
+      "composition_status": "VERSION_OR_COMPLETE_MEMBERS_NOT_ESTABLISHED",
+      "dose": null,
+      "graph_existing_ids": [],
+      "patient_use": false
+    }
+  ],
+  "h_outcome_evidence": [
+    {
+      "status": "DIRECT_TRIAL_REGIMEN_ONLY",
+      "source_ref": "HF_QUEST",
+      "relation_to_zh": "独立制剂和人群锚；不把结果连到某基础证型、汤方或单味",
+      "design": "双盲随机安慰剂对照，多中心",
+      "sites": 133,
+      "n_analyzed": 3110,
+      "population": {
+        "phenotype": "HFrEF",
+        "ef_lte_percent": 40,
+        "nt_probnp_gte_pg_ml": 450
+      },
+      "intervention": {
+        "product": "芪苈强心胶囊",
+        "route": "口服",
+        "protocol_dose": "原试验4粒/次，每日3次；仅作试验身份",
+        "background": "双方均有常规心衰治疗"
+      },
+      "comparator": "安慰剂并常规治疗",
+      "followup_median_months": 18.3,
+      "outcomes": [
+        {
+          "name": "首次心衰住院或心血管死亡复合终点",
+          "events_active": 389,
+          "events_control": 467,
+          "risk_pct": [
+            25.02,
+            30.03
+          ],
+          "hr": 0.78,
+          "ci95": [
+            0.68,
+            0.9
+          ]
+        },
+        {
+          "name": "全因死亡",
+          "hr": 0.84,
+          "ci95": [
+            0.7,
+            1.01
+          ],
+          "p": 0.058,
+          "interpretation": "组间未达统计显著"
+        }
+      ],
+      "safety": "摘要报告不良事件相近；不等价于普遍安全",
+      "limitations": [
+        "全文相关偏倚分析待补",
+        "摘要可见披露利益关系",
+        "不外推HFpEF/HFmrEF或急性失代偿"
+      ]
+    }
+  ],
+  "graph_audit": [
+    {
+      "status": "GRAPH_NOT_READ",
+      "canonical_ids_verified": false,
+      "source": "https://chatgpt.com/space/file/libfile_ce31042e43bc8191abb15b51ee307046",
+      "audit_reported_graph_sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+      "actual_graph_sha256": null,
+      "scope": "只读全库导出为结构及状态抽样，不足以核这三病逐关系；非当前执行图验收。",
+      "current_binding_sha256": null
+    },
+    {
+      "status": "RUNTIME_NOT_TESTED",
+      "notes": "未取得实际检索或模型轨迹；不判召回漏失或模型未消费。"
+    }
+  ],
+  "candidate_diff": [],
+  "disputes": [
+    "2022版2023年正式发表，不能拿公示稿覆盖期刊版；PDF文本抽取有HFpEF重复字样及药名OCR异常，优先看表1、原页与标准制剂，暂不录别名。",
+    "现代射血分数分型、容量及肾功能与中医证候平行记录。"
+  ],
+  "search_log": [
+    "慢性心力衰竭中医诊疗指南正式版 vs 公示稿",
+    "中国心力衰竭诊断和治疗指南2024",
+    "芪苈强心 HFrEF QUEST hospitalization death",
+    "HFpEF专病共识 发布状态"
+  ],
+  "unresolved": [
+    "0076原案独立回源诊次及实际用药不在本轮核实范围",
+    "优先病机对应汤剂的原始研究及适用范围",
+    "核正式HFpEF后续版本与试验背景用药"
+  ]
+}
