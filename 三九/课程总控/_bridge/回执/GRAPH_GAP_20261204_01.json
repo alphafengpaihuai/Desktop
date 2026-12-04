@@ -1,0 +1,73 @@
+{
+ "receipt": "GRAPH_GAP_RECEIPT",
+ "issue_id": "SY-ISSUE-20261204-01",
+ "generated_at": "2026-12-04T22:15:30+08:00",
+ "graph": {
+  "path": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/banxia_source_generation_20261204/candidate.sqlite",
+  "bytes": 53932032,
+  "sha256": "8500448cf9a0c148b99462a8b5cba4ff901e17c3bf624600acb52c2904ccfdfa",
+  "mtime": "2026-12-04T22:06:15+08:00"
+ },
+ "first_failure": {
+  "stage": "graph_key_probe",
+  "kind": "NONE_REPRODUCED",
+  "detail": "预期键全部命中；若上游仍报缺失，说明上游加载的不是这份 Graph"
+ },
+ "probe": {
+  "available": true,
+  "table": "disease",
+  "columns": [
+   "id",
+   "name",
+   "diagnostic_conditions",
+   "redflags",
+   "pathology"
+  ],
+  "row_count": 576,
+  "found": [
+   {
+    "probe": "吞咽困难",
+    "id": "D0101",
+    "name": "吞咽困难"
+   },
+   {
+    "probe": "贲门失弛",
+    "id": "D0582",
+    "name": "贲门失弛缓"
+   },
+   {
+    "probe": "胃食管反流",
+    "id": "D0506",
+    "name": "胃食管反流病 / 反流性食管炎"
+   },
+   {
+    "probe": "食管炎",
+    "id": "D0622",
+    "name": "食管炎"
+   }
+  ],
+  "missing": []
+ },
+ "evidence": {
+  "location": "/Users/fangxuan/Desktop/三九/课程总控/_bridge/回执/GRAPH_GAP_20261204_01.json",
+  "method": "read-only sqlite LIKE probe; no clinical text exported"
+ },
+ "scope_note": "本次仅核 Graph 内 disease 目录表（id/name）。M1/M2 工作簿、病种路由表、Stage A 消费链是另外的产物；本回执不对它们下结论。",
+ "deidentified": true,
+ "not_contained": [
+  "病例原文",
+  "患者身份",
+  "处方/剂量内容"
+ ],
+ "reported_by": "harness/local-engine",
+ "pending_review": "翩翩核对 → 补 Graph 候选 → 本机复验",
+ "library": {
+  "space": "三九学术体系总接续包 / 经验方培训基础班_协作交接",
+  "space_url": "https://chatgpt.com/space/d/6b113a9a56488191bad413e4f105f314",
+  "file_id": "libfile_6e708088d2a08191b94abd20a64cd7f3",
+  "file_url": "https://chatgpt.com/space/file/libfile_6e708088d2a08191b94abd20a64cd7f3",
+  "uploaded_at": "2026-12-04T22:17:52+08:00",
+  "local_sha256": "8500448cf9a0c148b99462a8b5cba4ff901e17c3bf624600acb52c2904ccfdfa",
+  "note": "本地原件与上传件同名同源；如需在校验上传件字节，需 Library 侧下载后复算"
+ }
+}
