@@ -55,5 +55,11 @@
  ],
  "conclusion": "不得据此放行启膈散，也不得据此永久排除；须逐条核组成与剂量来源后另行裁决。",
  "reported_by": "harness/local-engine",
- "pending_review": "翩翩核对来源 R113_INTERNAL_00213 → 补或否；本机复验"
+ "pending_review": "翩翩核对来源 R113_INTERNAL_00213 → 补或否；本机复验",
+ "cross_check": {
+  "second_graph": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+  "result": "F00323/F01870 同样存在；composition_status 同样为 BASE_VERIFIED_VARIANT_OR_PROVENANCE_PENDING；同样带 POTENTIAL_HIDDEN_MODIFICATION_OR_ALIAS",
+  "note": "冻结快照 22:32 已切到 zhuye；本回执主体记录的是 banxia 版，结论在两版一致"
+ }
 }
