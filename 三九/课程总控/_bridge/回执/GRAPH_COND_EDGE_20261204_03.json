@@ -1,0 +1,39 @@
+{
+ "receipt": "GRAPH_GAP_RECEIPT",
+ "issue_id": "SY-ISSUE-20261204-03",
+ "generated_at": "2026-12-04T23:00:31+08:00",
+ "graph": {
+  "path": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "bytes": 53940224,
+  "sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
+ },
+ "question": "红队窗口要求核验：最新 Graph 是否已结构化保存方剂原载加减条件边",
+ "finding": {
+  "table": "rt_conditional_action",
+  "rows": 566,
+  "auto_apply_true": 0,
+  "sources": [
+   [
+    "shouyi_current_reference",
+    542
+   ],
+   [
+    "r31t36_conditional_addon",
+    22
+   ],
+   [
+    "中医眼科学_原书条件",
+    2
+   ]
+  ],
+  "graph_edge_rows": 69482
+ },
+ "conclusion": "条件边确实已结构化保存（566 条，含「胸胁痞满甚者，加香附、瓜蒌」这类原载加减），但 auto_apply 全为 0，属「存了不自动执行」，需消费方显式查询。",
+ "boundary": "本条只回答「有没有存」；这些条件边的医学正确性与适用条件未审。",
+ "deidentified": true,
+ "not_contained": [
+  "病例原文",
+  "患者身份",
+  "处方签发内容"
+ ]
+}
