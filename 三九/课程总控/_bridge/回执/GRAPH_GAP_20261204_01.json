@@ -69,5 +69,12 @@
   "uploaded_at": "2026-12-04T22:17:52+08:00",
   "local_sha256": "8500448cf9a0c148b99462a8b5cba4ff901e17c3bf624600acb52c2904ccfdfa",
   "note": "本地原件与上传件同名同源；如需在校验上传件字节，需 Library 侧下载后复算"
+ },
+ "git": {
+  "repo": "https://github.com/alphafengpaihuai/Desktop",
+  "branch": "harness/receipts-20261204",
+  "pr_url": "https://github.com/alphafengpaihuai/Desktop/pull/new/harness/receipts-20261204",
+  "path": "三九/课程总控/_bridge/回执/GRAPH_GAP_20261204_01.json",
+  "note": "分支内文件即本回执原文；commit SHA 见提交信息，避免回执自引用导致无限改哈希"
  }
 }

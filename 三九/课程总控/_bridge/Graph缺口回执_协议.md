@@ -34,8 +34,15 @@
 
 ```
 主路径：直接写入 Library（浏览器已登录，可写），回 Library 文件链接
-兜底：Library 不可用时落到本机 课程总控/_bridge/回执/，交本机 Codex 同步，事后补链接
+第二通道：git 私有仓库，专属分支 harness/receipts-YYYYMMDD，commit SHA 即版本凭据
+兜底：两者都不可用时落本机 课程总控/_bridge/回执/，事后补链接
 ```
+
+**git 通道细则（2026-12-04 实测可用）**
+- 仓库 `alphafengpaihuai/Desktop` 的根是**整个 Desktop**，当前分支零跟踪文件。
+- 因此**只允许 scoped add**（逐个文件路径），禁止 `git add .`、`git add -A`。
+- 每次回执用专属分支 + 一次提交，不改动对方的工作分支；需要合并时由用户走 PR。
+- 提交信息必须含 `issue_id` 与 Library `libfile`，便于两处对账。
 
 两种载体的回执内容完全一致，只有落点不同；**不得因为"只是本地"而省字段**。
 
