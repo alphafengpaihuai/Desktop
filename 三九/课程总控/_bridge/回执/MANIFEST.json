@@ -1,12 +1,17 @@
 {
  "manifest": "RECEIPT_MANIFEST",
- "generated_at": "2026-12-04T22:25:44+08:00",
+ "generated_at": "2026-12-04T22:31:47+08:00",
  "scope": "Graph 缺口/消费失败脱敏回执",
  "items": [
   {
    "file": "回执/GRAPH_GAP_20261204_01.json",
    "bytes": 3054,
    "sha256": "de67776581b7b8a8f53157ccdc30880e81ce570f1d795e020e4f9802d3514371"
+  },
+  {
+   "file": "回执/GRAPH_PATH_20261204_02.json",
+   "bytes": 2301,
+   "sha256": "22a84fa44ed6281754774453494bea41f0546ca888a0696b66ae44726e473cc5"
   }
  ]
 }

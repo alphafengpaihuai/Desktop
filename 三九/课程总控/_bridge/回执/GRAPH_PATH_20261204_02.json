@@ -1,0 +1,59 @@
+{
+ "receipt": "GRAPH_GAP_RECEIPT",
+ "issue_id": "SY-ISSUE-20261204-02",
+ "generated_at": "2026-12-04T22:31:02+08:00",
+ "graph": {
+  "path": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/banxia_source_generation_20261204/candidate.sqlite",
+  "bytes": 53932032,
+  "sha256": "8500448cf9a0c148b99462a8b5cba4ff901e17c3bf624600acb52c2904ccfdfa"
+ },
+ "first_failure": {
+  "stage": "path_probe",
+  "kind": "PROVENANCE_PENDING",
+  "detail": "上一轮『缺独立噎膈路径』不成立：F00323/F01870 均存在；但组成与剂量来源状态为待核，且带潜在改写标记"
+ },
+ "found": [
+  {
+   "path_id": "F00323",
+   "disease_id": "D0101",
+   "pattern": "痰气交阻",
+   "formula": "启膈散",
+   "composition": "沙参15g、贝母6g、郁金7g、砂仁7g、丹参9g、茯苓10g、杵头糠8g、荷叶蒂8g",
+   "link_status": "EXPLICIT_PATTERN_LABEL",
+   "dose_parse_status": "ALL_EXPLICIT",
+   "source_row": "102",
+   "audit": {
+    "composition_status": "BASE_VERIFIED_VARIANT_OR_PROVENANCE_PENDING",
+    "flags": "[\"POTENTIAL_HIDDEN_MODIFICATION_OR_ALIAS\"]",
+    "source_ids": "[\"R113_INTERNAL_00213\"]",
+    "dose_source_status": "ALL_EXPLICIT"
+   }
+  },
+  {
+   "path_id": "F01870",
+   "disease_id": "D0582",
+   "pattern": "痰气交阻",
+   "formula": "启膈散",
+   "composition": "沙参15g、贝母6g、郁金7g、砂仁7g、丹参9g、茯苓10g、杵头糠8g、荷叶蒂8g",
+   "link_status": "EXPLICIT_PATTERN_LABEL",
+   "dose_parse_status": "ALL_EXPLICIT",
+   "source_row": "583",
+   "audit": {
+    "composition_status": "BASE_VERIFIED_VARIANT_OR_PROVENANCE_PENDING",
+    "flags": "[\"POTENTIAL_HIDDEN_MODIFICATION_OR_ALIAS\"]",
+    "source_ids": "[\"R113_INTERNAL_00213\"]",
+    "dose_source_status": "ALL_EXPLICIT"
+   }
+  }
+ ],
+ "scope_note": "仅核 Graph 内 formula_path / r119_current_ingredient / rt_path_audit；教材原文与厂商基线不在本回执范围。",
+ "deidentified": true,
+ "not_contained": [
+  "病例原文",
+  "患者身份",
+  "处方签发内容"
+ ],
+ "conclusion": "不得据此放行启膈散，也不得据此永久排除；须逐条核组成与剂量来源后另行裁决。",
+ "reported_by": "harness/local-engine",
+ "pending_review": "翩翩核对来源 R113_INTERNAL_00213 → 补或否；本机复验"
+}
