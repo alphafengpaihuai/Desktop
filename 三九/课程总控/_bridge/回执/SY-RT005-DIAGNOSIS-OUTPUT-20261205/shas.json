@@ -1,0 +1,14 @@
+{
+ "stage_a_after_sha": "79558b257598477a3c3d07776851c18e0511eabf5d51c10fd35cc99ab6630e84",
+ "stage_a_before_sha": "abf2b49aabf97911dd2b08103cd82071198e52c5332cbec9eadc3d571a908d24",
+ "graph_sha": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+ "binding_sha": "b69429c32f6a5c6ea1fe421530e08f115703b4fe542d28b96b8bb825baa310fb",
+ "index_sha": "0dd4e2e6df33744820eda8c4f36700b3dffbb2e4017219c5f6bde2f0fc5d568a",
+ "live_release": "/Users/fangxuan/Downloads/SY-UI-DEEPSEEK-REUSE-01/harness_preflight/real_bridge/LIVE_RELEASE.json",
+ "loaded": {
+  "binding": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/RUNTIME_BINDING.json",
+  "index": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/precomputed_index.json",
+  "graph": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "release_id": "R20261205-zhuye"
+ }
+}

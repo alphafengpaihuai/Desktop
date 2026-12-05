@@ -1,0 +1,72 @@
+{
+ "workorder": "SY-RT005-DIAGNOSIS-OUTPUT-20261205",
+ "generated_at": "2026-12-05T11:30:00+08:00",
+ "scope": "Stage A 诊断输入契约 + 前端诊断输出可复制块 + refinement_options 进对话流",
+ "repos": {
+  "r9": {
+   "path": "/Users/fangxuan/Downloads/SY-RT4-20261203/round9_architecture_convergence/candidate_repo",
+   "branch": "codex/r9-architecture-convergence",
+   "before": "f9eb1e440801dab43c7dc6360e6022d37e032896",
+   "after": "2253595be33cf76abad9908058f0e158ed84381b",
+   "pushed": false,
+   "reason_not_pushed": "origin 是本机共享目录，按裁决不擅推"
+  },
+  "ui": {
+   "path": "/Users/fangxuan/Downloads/SY-UI-DEEPSEEK-REUSE-01/candidate-ui",
+   "branch": "codex/ui-deepseek-reuse-01",
+   "before": "a9f5f6a1364b48cb66cd36717095dac05822700e",
+   "after": "57b52eb71b72b4186cf2ad974fc8ec19073eff2f",
+   "pushed": false,
+   "reason_not_pushed": "origin 同为共享目录，快照另存"
+  }
+ },
+ "loaded_paths": {
+  "binding": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/RUNTIME_BINDING.json",
+  "index": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/precomputed_index.json",
+  "graph": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "release_id": "R20261205-zhuye"
+ },
+ "sha": {
+  "graph": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
+  "binding": "b69429c32f6a5c6ea1fe421530e08f115703b4fe542d28b96b8bb825baa310fb",
+  "index": "0dd4e2e6df33744820eda8c4f36700b3dffbb2e4017219c5f6bde2f0fc5d568a",
+  "stage_a_before": "abf2b49aabf97911dd2b08103cd82071198e52c5332cbec9eadc3d571a908d24",
+  "stage_a_after": "79558b257598477a3c3d07776851c18e0511eabf5d51c10fd35cc99ab6630e84"
+ },
+ "diff": {
+  "r9": "r9.stage_a.patch",
+  "ui_before": "candidate-ui.before.patch",
+  "ui_after": "candidate-ui.after.patch"
+ },
+ "tests": [
+  {
+   "cmd": "venv python test_diagnosis_contract.py",
+   "exit": 0,
+   "log": "test_contract.log",
+   "total": 9,
+   "failed": 0
+  },
+  {
+   "cmd": "node /tmp/test_diagnosis_text.mjs",
+   "exit": 0,
+   "log": "test_diagnosis_text.log",
+   "total": 6,
+   "failed": 0
+  },
+  {
+   "cmd": "API0 隔离子进程装配 (port 9134 --api0-fake-executor)",
+   "exit": 0,
+   "log": "api0_bridge.log / api0_assembly.ndjson",
+   "result": "state=COMPLETED api0_fake_executor=true"
+  }
+ ],
+ "model_calls_this_round": 0,
+ "remaining_gaps": [
+  "真实临床模型请求未发（按裁决由 Codex 安排限定实测）",
+  "浏览器端渲染未验（9222 调试端口未监听，Edge 未运行）；仅验证 tsc 与 rspack 编译通过",
+  "剂量人群范围（儿童折算）未在代码层实现检查，仅记录规则",
+  "后台未知字段保留：透传已含 diagnosis_inputs/hypotheses，但最终 JSON 未新增独立字段",
+  "readiness 报 API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a / CODE_SHA_MISMATCH（因本轮改动），未刷新基线清单"
+ ],
+ "boundary": "仅代码与离线测试；未运行真实临床模型，未改 Graph b432 / Workflow / CURRENT"
+}

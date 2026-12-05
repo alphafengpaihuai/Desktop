@@ -1,0 +1,132 @@
+"""One real planning call for the frozen second-visit regression."""
+import argparse
+from contextlib import closing
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT.parent / "SY-HYPOTHESIS-RECALL-02-FOCUS-V2"
+sys.path.insert(0, str(BASE / "local"))
+from run_study import FlashModel, Journal, PLAN_COMMON, PLAN_FOCUS, Worker, cases, parse_object, save, visible_history
+
+CASE = "WQ2"
+BUDGET = (
+    "以当诊为主，提出有不同检索价值的病、证、方药候选；完整复诊通常 3 至 5 条，"
+    "按事实决定数量，避免同义重复。既往实际用药只作历史，未知不升级为当诊事实。"
+    "病名字段只写规范候选病名，把阶段、鉴别项和置信度留到各自字段。"
+    "外检只建议会影响当诊病理、鉴别、复评或用法的普适术语。"
+)
+
+# Structural contract only. Medical values, unknowns and priorities remain model-authored.
+AB_PLAN_SCHEMA = {
+    "type":"object",
+    "required":["clinical_facts","treatment_goals","modern_medical_analysis","western_differentials","hypotheses","external_queries"],
+    "properties":{
+        "clinical_facts":{"type":"array","items":{"type":"object","required":["id","text"],
+            "properties":{"id":{"type":"string","minLength":1,"pattern":r"\S"},"text":{"type":"string","minLength":1,"pattern":r"\S"}},"additionalProperties":True}},
+        "treatment_goals":{"type":"array","items":{"type":"object","required":["id","goal","state","origin","fact_ids"],
+            "properties":{"id":{"type":"string","minLength":1,"pattern":r"\S"},"goal":{"type":"string","minLength":1,"pattern":r"\S"},
+                "state":{"enum":["ACTIVE","RESOLVED","UNKNOWN"]},"origin":{"type":"string","minLength":1,"pattern":r"\S"},
+                "fact_ids":{"type":"array","items":{"type":"string","minLength":1,"pattern":r"\S"}}},"additionalProperties":True}},
+        "modern_medical_analysis":{"type":"object"},"western_differentials":{"type":"array","items":{"type":"object"}},
+        "hypotheses":{"type":"array","minItems":1,"maxItems":5,"items":{"type":"object"}},
+        "external_queries":{"type":"array"}
+    },
+    "additionalProperties":True
+}
+
+
+def validate(plan, *, full_clinical=False, require_ab_contract=False):
+    if not isinstance(plan, dict):
+        raise ValueError("INVALID_PLAN_OBJECT")
+    if require_ab_contract:
+        import jsonschema
+        try:jsonschema.Draft202012Validator(AB_PLAN_SCHEMA).validate(plan)
+        except jsonschema.ValidationError as error:
+            path="/".join(str(x) for x in error.absolute_path)
+            raise ValueError("INVALID_AB_PLAN_SCHEMA:"+(path or "root")+":"+error.validator) from error
+    hypotheses = plan.get("hypotheses")
+    if not isinstance(hypotheses, list) or not 1 <= len(hypotheses) <= 5:
+        raise ValueError("HYPOTHESIS_COUNT_OUTSIDE_STUDY_BUDGET")
+    if any(not isinstance(h, dict) or (h.get("disease") is not None and
+           (not isinstance(h["disease"], str) or not h["disease"].strip())) for h in hypotheses):
+        raise ValueError("INVALID_HYPOTHESIS_DISEASE")
+    if full_clinical:
+        reason=plan.get("fewer_hypotheses_reason")
+        if len(hypotheses)<3 and (not isinstance(reason,str) or not reason.strip()):
+            raise ValueError("FEWER_THAN_THREE_REQUIRES_MEDICAL_REASON")
+    for h in hypotheses:
+        # Validate supplied arrays even for a short lookup; completeness applies to full cases.
+        for field in ("pattern_terms", "formula_terms", "herb_terms", "symptom_terms"):
+            if field in h and (not isinstance(h[field],list) or
+                any(not isinstance(v,str) or not v.strip() for v in h[field])):
+                raise ValueError("INVALID_HYPOTHESIS_ARRAY:"+field)
+        formulas=h.get("formula_hypotheses",[])
+        if not isinstance(formulas,list):
+            raise ValueError("INVALID_FORMULA_HYPOTHESES_ARRAY")
+        if full_clinical and (not h.get("disease") or not h.get("pattern_terms") or not formulas):
+            raise ValueError("INCOMPLETE_COMPETING_TRIPLE")
+        for formula in formulas:
+            if not isinstance(formula,dict):
+                raise ValueError("INVALID_FORMULA_HYPOTHESIS_OBJECT")
+            name=formula.get("name");ingredients=formula.get("ingredients")
+            if (not isinstance(name,str) or not name.strip() or
+                not isinstance(ingredients,list) or not ingredients or
+                any(not isinstance(herb,str) or not herb.strip() for herb in ingredients)):
+                raise ValueError("MISSING_BASE_FORMULA_HYPOTHESIS")
+    return len(hypotheses)
+
+
+def recover(dest):
+    previous = json.loads((dest / "stage_a.json").read_text())
+    if previous.get("error") != "ValueError:INVALID_HYPOTHESIS_DISEASE" or (dest / "hypotheses.json").exists():
+        raise ValueError("RECOVERY_REQUIRES_ORIGINAL_SCHEMA_ADMISSION_FAILURE")
+    receipt = json.loads((dest / "flash_01/receipt.json").read_text())
+    assert receipt["state"] == "COMPLETED" and receipt["native_response_verified"]
+    events = [json.loads(line) for line in (dest / "flash_01/native.stdout").read_text().splitlines()]
+    response = next(event["text"] for event in events if event.get("type") == "final")
+    plan = parse_object(response)
+    count = validate(plan)
+    save(dest / "stage_a_initial_contract.json", previous)
+    save(dest / "hypotheses.json", plan)
+    save(dest / "stage_a.json", {**previous, "state": "COMPLETED", "hypotheses": count, "error": None,
+         "recovered_without_model_call": True, "recovery": "ALLOW_HOST_CONTRACT_OPTIONAL_DISEASE_FOR_HISTORY_ANCHOR"})
+    print("Recovered the previously completed Flash plan without a second request.")
+
+
+def main():
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--recover-native", action="store_true")
+    args = cli.parse_args()
+    dest = ROOT / "live"
+    if args.recover_native:
+        recover(dest)
+        return
+    dest.mkdir(exist_ok=False)
+    model = FlashModel(dest)
+    case = cases()[CASE]
+    observed = sha256(case["query"].encode()).hexdigest()
+    assert observed == case["query_sha256"]
+    status = {"stage": "A", "query_sha256": observed, "state": "STARTED"}
+    try:
+        with closing(Worker(case["query"], visible_history(case), Journal(dest / "tools.jsonl"),
+                            project=False, exclude_case_ids=case["exclude_case_ids"])) as worker:
+            messages = [*worker.opened["plan_request"]["messages"],
+                        {"role": "user", "content": "\n".join((PLAN_COMMON, PLAN_FOCUS, BUDGET))}]
+            plan = parse_object(model.generate(messages, response_format={"type": "json_object"}).content)
+        count = validate(plan)
+        save(dest / "hypotheses.json", plan)
+        status.update(state="COMPLETED", hypotheses=count)
+    except Exception as exc:
+        status.update(state="FAILED", error=f"{type(exc).__name__}:{exc}")
+    finally:
+        status["calls"] = model.calls
+        save(dest / "stage_a.json", status)
+    print(json.dumps(status, ensure_ascii=False))
+    raise SystemExit(status["state"] != "COMPLETED")
+
+
+if __name__ == "__main__":
+    main()

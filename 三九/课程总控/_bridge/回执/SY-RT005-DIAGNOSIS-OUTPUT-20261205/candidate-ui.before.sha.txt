@@ -1,0 +1,14 @@
+819cd88c5b571a7e  rspack.config.ts
+5f64c3ce59f675a2  src/app/App.tsx
+6cc94568300a7f82  src/app/global.css
+1f8b392e7f4c73ac  src/components/chatInput/ChatInput.tsx
+5383083f34d6295b  src/components/messages/AssistantMessage.module.css
+9524274461e930b6  src/components/messages/AssistantMessage.tsx
+5bb6b58c1247b720  src/components/session/SessionView.tsx
+f9fd875e155560f1  src/components/session/Welcome.tsx
+9f1f562ed0718f15  src/i18n/en.ts
+c8f439b2c6ea4e96  src/i18n/zh.ts
+eedf56afb86fe7fe  src/main.tsx
+3de6c20efd3f0af9  src/services/api/shouyi.ts
+3b3f22b37249e3fa  src/services/chat/store.ts
+d7c2b8c34761876d  src/services/chat/types.ts

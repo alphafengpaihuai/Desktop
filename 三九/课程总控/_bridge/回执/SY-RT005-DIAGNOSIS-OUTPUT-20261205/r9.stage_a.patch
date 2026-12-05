@@ -1,0 +1,184 @@
+diff --git a/records/SY-R4-WQ2-SIMPLE-01/stage_a.py b/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
+index 40ba695..9881714 100644
+--- a/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
++++ b/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
+@@ -19,6 +19,17 @@ BUDGET = (
+     "外检只建议会影响当诊病理、鉴别、复评或用法的普适术语。"
+ )
+ 
++DIAGNOSIS_CONTRACT = (
++    "在同一次计划里额外输出三组字段，用于诊断输出可追溯："
++    "1) diagnosis_inputs：把输入或既往资料中的病名原文逐条保留，name_raw 照抄原文不改写；"
++    "source 只能取 SELF_REPORT（患者自述）、PRIOR_DOCTOR（既往医生）、EXAM（检查结论）、"
++    "CURRENT_VISIT（当诊判断）、UNKNOWN；fact_ids 指向 clinical_facts 的 id；"
++    "2) 每个 hypotheses 元素补 support_fact_ids、oppose_fact_ids、pending_fact_ids 三个数组，"
++    "分别列出支持、反对、尚待核实该诊断的首次事实 id，引用 clinical_facts 已存在的 id；"
++    "3) 不得给病名添加事实里没有的属性（例如事实未提“变应性”就不得写变应性鼻炎）；"
++    "缺失资料写 UNKNOWN，不得当作阴性；未核实的资料不得进入 oppose_fact_ids。"
++)
++
+ # Structural contract only. Medical values, unknowns and priorities remain model-authored.
+ AB_PLAN_SCHEMA = {
+     "type":"object",
+@@ -32,12 +43,72 @@ AB_PLAN_SCHEMA = {
+                 "fact_ids":{"type":"array","items":{"type":"string","minLength":1,"pattern":r"\S"}}},"additionalProperties":True}},
+         "modern_medical_analysis":{"type":"object"},"western_differentials":{"type":"array","items":{"type":"object"}},
+         "hypotheses":{"type":"array","minItems":1,"maxItems":5,"items":{"type":"object"}},
+-        "external_queries":{"type":"array"}
++        "external_queries":{"type":"array"},
++        "diagnosis_inputs":{"type":"array","items":{"type":"object","required":["name_raw","source"],"properties":{
++            "name_raw":{"type":"string","minLength":1,"pattern":r"\S"},
++            "source":{"enum":["SELF_REPORT","PRIOR_DOCTOR","EXAM","CURRENT_VISIT","UNKNOWN"]},
++            "fact_ids":{"type":"array","items":{"type":"string","minLength":1,"pattern":r"\S"}}},"additionalProperties":True}},
++        "hypotheses_fields_note":{"type":"string"}
+     },
+     "additionalProperties":True
+ }
+ 
+ 
++DIAGNOSIS_SOURCES = {"SELF_REPORT", "PRIOR_DOCTOR", "EXAM", "CURRENT_VISIT", "UNKNOWN"}
++UNKNOWN_MARKERS = ("未知", "未查", "不详", "未提供", "不清楚")
++
++
++def validate_diagnosis_contract(plan):
++    """诊断输出契约：病名原文可追溯、支持/反对/待核引用真实事实、未证属性不升级、缺资料不作阴性。"""
++    if not isinstance(plan, dict):
++        raise ValueError("INVALID_PLAN_OBJECT")
++    facts = [f for f in (plan.get("clinical_facts") or []) if isinstance(f, dict)]
++    fact_ids = {str(f.get("id")) for f in facts}
++    texts = {str(f.get("id")): str(f.get("text") or "") for f in facts}
++    unknown_ids = {fid for fid, text in texts.items() if any(m in text for m in UNKNOWN_MARKERS)}
++
++    inputs = plan.get("diagnosis_inputs")
++    if not isinstance(inputs, list) or not inputs:
++        raise ValueError("MISSING_DIAGNOSIS_INPUTS")
++    for item in inputs:
++        if not isinstance(item, dict):
++            raise ValueError("INVALID_DIAGNOSIS_INPUT")
++        raw = item.get("name_raw")
++        if not isinstance(raw, str) or not raw.strip():
++            raise ValueError("EMPTY_DIAGNOSIS_NAME_RAW")
++        if item.get("source") not in DIAGNOSIS_SOURCES:
++            raise ValueError("INVALID_DIAGNOSIS_SOURCE:" + str(item.get("source")))
++        missing = [str(i) for i in (item.get("fact_ids") or []) if str(i) not in fact_ids]
++        if missing:
++            raise ValueError("DIAGNOSIS_INPUT_UNKNOWN_FACT:" + ",".join(missing))
++
++    hypotheses = plan.get("hypotheses")
++    if not isinstance(hypotheses, list) or not hypotheses:
++        raise ValueError("MISSING_HYPOTHESES")
++    for h in hypotheses:
++        if not isinstance(h, dict):
++            raise ValueError("INVALID_HYPOTHESIS")
++        for key in ("support_fact_ids", "oppose_fact_ids", "pending_fact_ids"):
++            ids = h.get(key)
++            if not isinstance(ids, list):
++                raise ValueError("MISSING_" + key.upper())
++            missing = [str(i) for i in ids if str(i) not in fact_ids]
++            if missing:
++                raise ValueError(key.upper() + "_UNKNOWN_FACT:" + ",".join(missing))
++        state = str(h.get("state") or "").upper()
++        if state in ("CONFIRMED", "CURRENT", "ACTIVE", "ESTABLISHED") and not h.get("support_fact_ids"):
++            raise ValueError("CONFIRMED_WITHOUT_SUPPORT_FACT")
++        disease = str(h.get("disease") or "")
++        # 未证属性不升级：病名带"变应性"，但事实里没有任何"变应性"依据
++        if "变应性" in disease and not any("变应性" in text for text in texts.values()):
++            raise ValueError("UNVERIFIED_ATTRIBUTE:变应性")
++        # 缺资料不作阴性：未知/未查的事实不得作为反对证据
++        bad = [str(i) for i in (h.get("oppose_fact_ids") or []) if str(i) in unknown_ids]
++        if bad:
++            raise ValueError("UNKNOWN_AS_NEGATIVE:" + ",".join(bad))
++    return True
++
++
+ def validate(plan, *, full_clinical=False, require_ab_contract=False):
+     if not isinstance(plan, dict):
+         raise ValueError("INVALID_PLAN_OBJECT")
+@@ -115,7 +186,9 @@ def main():
+                             project=False, exclude_case_ids=case["exclude_case_ids"])) as worker:
+             messages = [*worker.opened["plan_request"]["messages"],
+                         {"role": "user", "content": "\n".join((PLAN_COMMON, PLAN_FOCUS, BUDGET))}]
++            messages[-1]["content"] = messages[-1]["content"] + "\n" + DIAGNOSIS_CONTRACT
+             plan = parse_object(model.generate(messages, response_format={"type": "json_object"}).content)
++        validate_diagnosis_contract(plan)
+         count = validate(plan)
+         save(dest / "hypotheses.json", plan)
+         status.update(state="COMPLETED", hypotheses=count)
+diff --git a/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py b/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py
+new file mode 100644
+index 0000000..497405e
+--- /dev/null
++++ b/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py
+@@ -0,0 +1,72 @@
++#!/usr/bin/env python3
++"""诊断输出契约的离线测试：不调用模型，只验纯代码规则。"""
++import json
++import sys
++from copy import deepcopy
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++sys.path.insert(0, str(ROOT))
++import stage_a  # noqa: E402
++
++BASE = {
++    "clinical_facts": [
++        {"id": "F1", "text": "女，46岁，舌痛反复3个月"},
++        {"id": "F2", "text": "进食辛辣加重"},
++        {"id": "F3", "text": "舌色淡红，苔薄白"},
++        {"id": "F4", "text": "是否伴发热：未知"},
++    ],
++    "diagnosis_inputs": [
++        {"name_raw": "慢性舌痛", "source": "CURRENT_VISIT", "fact_ids": ["F1"]},
++        {"name_raw": "口腔扁平苔藓", "source": "PRIOR_DOCTOR", "fact_ids": []},
++    ],
++    "hypotheses": [
++        {"disease": "口腔扁平苔藓", "state": "DIFFERENTIAL",
++         "support_fact_ids": ["F1"], "oppose_fact_ids": [], "pending_fact_ids": ["F4"]},
++        {"disease": "灼口综合征", "state": "DIFFERENTIAL",
++         "support_fact_ids": [], "oppose_fact_ids": ["F2"], "pending_fact_ids": []},
++    ],
++}
++
++CASES = []
++
++
++def case(name, expect_ok, mutate):
++    CASES.append((name, expect_ok, mutate))
++
++
++case("合法计划通过", True, lambda p: p)
++case("缺少 diagnosis_inputs", False, lambda p: p.pop("diagnosis_inputs"))
++case("病名原文为空", False, lambda p: p["diagnosis_inputs"][0].update(name_raw="  "))
++case("来源枚举非法", False, lambda p: p["diagnosis_inputs"][0].update(source="SELF"))
++case("支持事实 id 不存在", False, lambda p: p["hypotheses"][0].update(support_fact_ids=["F99"]))
++case("缺 oppose 字段", False, lambda p: p["hypotheses"][0].pop("oppose_fact_ids"))
++case("未证属性升级（变应性）", False,
++     lambda p: p["hypotheses"][0].update(disease="变应性鼻炎"))
++case("缺资料当阴性", False,
++     lambda p: p["hypotheses"][1].update(oppose_fact_ids=["F4"]))
++case("确认诊断但无支持事实", False,
++     lambda p: p["hypotheses"][0].update(state="CONFIRMED", support_fact_ids=[]))
++
++
++def main():
++    failures = 0
++    for name, expect_ok, mutate in CASES:
++        plan = deepcopy(BASE)
++        mutate(plan)
++        try:
++            stage_a.validate_diagnosis_contract(plan)
++            ok = True
++            detail = ""
++        except ValueError as exc:
++            ok = False
++            detail = str(exc)
++        passed = ok == expect_ok
++        failures += 0 if passed else 1
++        print(("PASS" if passed else "FAIL") + f"  {name}" + ("" if passed else f"  → 实际 {ok} {detail}"))
++    print(json.dumps({"total": len(CASES), "failed": failures}, ensure_ascii=False))
++    return 0 if failures == 0 else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

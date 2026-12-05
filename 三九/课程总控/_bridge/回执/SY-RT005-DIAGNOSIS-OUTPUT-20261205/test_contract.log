@@ -1,0 +1,11 @@
+PASS  合法计划通过
+PASS  缺少 diagnosis_inputs
+PASS  病名原文为空
+PASS  来源枚举非法
+PASS  支持事实 id 不存在
+PASS  缺 oppose 字段
+PASS  未证属性升级（变应性）
+PASS  缺资料当阴性
+PASS  确认诊断但无支持事实
+{"total": 9, "failed": 0}
+contract_exit=0
