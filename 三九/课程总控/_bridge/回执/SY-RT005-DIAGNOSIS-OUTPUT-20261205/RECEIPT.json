@@ -68,5 +68,15 @@
   "后台未知字段保留：透传已含 diagnosis_inputs/hypotheses，但最终 JSON 未新增独立字段",
   "readiness 报 API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a / CODE_SHA_MISMATCH（因本轮改动），未刷新基线清单"
  ],
- "boundary": "仅代码与离线测试；未运行真实临床模型，未改 Graph b432 / Workflow / CURRENT"
+ "boundary": "仅代码与离线测试；未运行真实临床模型，未改 Graph b432 / Workflow / CURRENT",
+ "push": {
+  "github_repo": "alphafengpaihuai/Desktop",
+  "authorized_branch": "harness/receipts-20261204",
+  "receipt_commit": "94717dc",
+  "snapshot_branch": "codex/sy-r4-resp55",
+  "snapshot_status": "pushed (new branch, no force, main untouched)",
+  "r9_pushed": false,
+  "ui_pushed": false,
+  "note": "R9 与 UI 的 origin 均为本机共享目录，按裁决不擅推；改动以 patch 形式随快照入库"
+ }
 }
