@@ -1,0 +1,269 @@
+diff --git a/records/SY-R4-AUTO-REDTEAM-LOOP-02/case_spec.py b/records/SY-R4-AUTO-REDTEAM-LOOP-02/case_spec.py
+index c29cab4..6ceae96 100644
+--- a/records/SY-R4-AUTO-REDTEAM-LOOP-02/case_spec.py
++++ b/records/SY-R4-AUTO-REDTEAM-LOOP-02/case_spec.py
+@@ -92,6 +92,7 @@ def planning(visit_key, context, output, model, *, compact=False, arm='A'):
+     if full_clinical:
+         import json
+         directive+="\n输出结构契约（只约束格式，不预填医学判断）："+json.dumps(stage_a.AB_PLAN_SCHEMA,ensure_ascii=False,separators=(",",":"))
++        directive+="\n"+stage_a.DIAGNOSIS_CONTRACT
+     with worker(visit, context, output) as host:
+         request=[*host.opened["plan_request"]["messages"],{"role":"user","content":directive}]
+         if compact:
+@@ -101,7 +102,8 @@ def planning(visit_key, context, output, model, *, compact=False, arm='A'):
+                      "pattern_terms":[],"formula_terms":[],"formula_hypotheses":[{"name":"candidate formula","ingredients":["literal herb name"]}],"goal_ids":[],"symptom_terms":[],"evidence":[]}],"external_queries":[]}}
+             request=[{"role":"system","content":"你是守一检索规划器，只构造参考方所需的检索锚点。"
+                       "区分当诊已观察与历史，阶段不写进病名。复杂病例通常3至5组完整D–Z–H，少于3组说明医学理由；formula_hypotheses给name和完整ingredients。兼顾近期、长期及整体病机，不写长推理。"
+-                      "先保留西医病因鉴别western_differentials及支持、反证/未知、关键检查，危险鉴别不强行配方。拟开药不等于实际服用，原文药名与待核映射分列，随访不反写初诊。仅在补查能改变排序时给通用医学问题。使用 JSON。"},
++                      "先保留西医病因鉴别western_differentials及支持、反证/未知、关键检查，危险鉴别不强行配方。拟开药不等于实际服用，原文药名与待核映射分列，随访不反写初诊。仅在补查能改变排序时给通用医学问题。使用 JSON。"
++                      + ("\n" + stage_a.DIAGNOSIS_CONTRACT if full_clinical else "")},
+                      {"role":"user","content":r4.canonical(r4.model_safe(payload))}]
+         r4.save(output/"stage_a_messages.json",request)
+         raw=model.generate(request,response_format={"type":"json_object"}).content
+@@ -111,5 +113,8 @@ def planning(visit_key, context, output, model, *, compact=False, arm='A'):
+         stage_a.validate(plan,full_clinical=input_route(visit["independent_anchors"])=="FULL_CLINICAL",require_ab_contract=input_route(visit["independent_anchors"])=="FULL_CLINICAL")
+         plan=r4.native_facts().review_semantic_plan(visit["query"],plan)
+         stage_a.validate(plan, full_clinical=input_route(visit["independent_anchors"])=="FULL_CLINICAL")
++        # 诊断输出契约：结构/引用/原文，逐条核对到原始输入与既往历史
++        source_text = visit["query"] + ("\n" + r4.canonical(context) if context else "")
++        stage_a.validate_diagnosis_contract(plan, source_text)
+         r4.save(output/"plan.json",plan)
+         return plan
+diff --git a/records/SY-R4-AUTO-REDTEAM-LOOP-02/process_case.py b/records/SY-R4-AUTO-REDTEAM-LOOP-02/process_case.py
+index f2c34f1..f8c5f64 100644
+--- a/records/SY-R4-AUTO-REDTEAM-LOOP-02/process_case.py
++++ b/records/SY-R4-AUTO-REDTEAM-LOOP-02/process_case.py
+@@ -298,7 +298,24 @@ def execute(visit_key,context,output,resume_plan=False,recover_planning=False,re
+             assert sha(protocol)=="fa03fb8a5c5ae20a29acc390bdb16e1b85232d00c77be7464bd3838ba8b592d4"
+             workflow=protocol.read_text(encoding="utf-8")
+         facts=r4.encounter_facts(visit["query"],context,stage_a_plan=locals().get("plan"))
+-        task={**facts,"output_contract":NON_PRESCRIBING_OUTPUT_CONTRACT,
++        # Stage C 消费 Stage A 的校对账本：原文病名、来源、支持/反对/待核首次事实ID
++        diagnosis_ledger={
++            "inputs": plan.get("diagnosis_inputs") or [],
++            "hypotheses": [
++                {"disease": h.get("disease"), "state": h.get("state"),
++                 "support_fact_ids": h.get("support_fact_ids") or [],
++                 "oppose_fact_ids": h.get("oppose_fact_ids") or [],
++                 "pending_fact_ids": h.get("pending_fact_ids") or []}
++                for h in (plan.get("hypotheses") or []) if isinstance(h, dict)
++            ],
++        }
++        ledger_note=(
++            "diagnosis_ledger 为 Stage A 校对后的诊断账本：inputs 为病名原文与来源，"
++            "hypotheses 为各竞争诊断的支持/反对/待核首次事实ID。复核时复用这些ID，"
++            "不得改写病名原文，不得把条件候选升级为确诊，不得把未知资料当作阴性。"
++        )
++        task={**facts,"diagnosis_ledger":diagnosis_ledger,"diagnosis_ledger_note":ledger_note,
++              "output_contract":NON_PRESCRIBING_OUTPUT_CONTRACT,
+               "initial_candidates":pool["initial_candidates"],"search_candidates":list(sources.values()),
+               "search_transport_notes":pool["retrieval_faults"],"same_path_intersection":sets.get("same_path_intersection",[]),
+               "external":[r4.model_view(r) for r in online],"competition_packet":pool["competition_packet"],
+diff --git a/records/SY-R4-WQ2-SIMPLE-01/stage_a.py b/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
+index 40ba695..be08eec 100644
+--- a/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
++++ b/records/SY-R4-WQ2-SIMPLE-01/stage_a.py
+@@ -19,6 +19,17 @@ BUDGET = (
+     "外检只建议会影响当诊病理、鉴别、复评或用法的普适术语。"
+ )
+ 
++DIAGNOSIS_CONTRACT = (
++    "在同一次计划里额外输出三组字段，用于诊断输出可追溯："
++    "1) diagnosis_inputs：把输入或既往资料中的病名原文逐条保留，name_raw 照抄原文不改写；"
++    "source 只能取 SELF_REPORT（患者自述）、PRIOR_DOCTOR（既往医生）、EXAM（检查结论）、"
++    "CURRENT_VISIT（当诊判断）、UNKNOWN；fact_ids 指向 clinical_facts 的 id；"
++    "2) 每个 hypotheses 元素补 support_fact_ids、oppose_fact_ids、pending_fact_ids 三个数组，"
++    "分别列出支持、反对、尚待核实该诊断的首次事实 id，引用 clinical_facts 已存在的 id；"
++    "3) 条件性鉴别候选可以保留并写明考虑/待排，但事实未支持时不得升级为确诊；"
++    "缺失资料写 UNKNOWN，不得当作阴性；未核实的资料不得进入 oppose_fact_ids。"
++)
++
+ # Structural contract only. Medical values, unknowns and priorities remain model-authored.
+ AB_PLAN_SCHEMA = {
+     "type":"object",
+@@ -32,12 +43,88 @@ AB_PLAN_SCHEMA = {
+                 "fact_ids":{"type":"array","items":{"type":"string","minLength":1,"pattern":r"\S"}}},"additionalProperties":True}},
+         "modern_medical_analysis":{"type":"object"},"western_differentials":{"type":"array","items":{"type":"object"}},
+         "hypotheses":{"type":"array","minItems":1,"maxItems":5,"items":{"type":"object"}},
+-        "external_queries":{"type":"array"}
++        "external_queries":{"type":"array"},
++        "diagnosis_inputs":{"type":"array","items":{"type":"object","required":["name_raw","source"],"properties":{
++            "name_raw":{"type":"string","minLength":1,"pattern":r"\S"},
++            "source":{"enum":["SELF_REPORT","PRIOR_DOCTOR","EXAM","CURRENT_VISIT","UNKNOWN"]},
++            "fact_ids":{"type":"array","items":{"type":"string","minLength":1,"pattern":r"\S"}}},"additionalProperties":True}},
++        "hypotheses_fields_note":{"type":"string"}
+     },
+     "additionalProperties":True
+ }
+ 
+ 
++DIAGNOSIS_SOURCES = {"SELF_REPORT", "PRIOR_DOCTOR", "EXAM", "CURRENT_VISIT", "UNKNOWN"}
++# 程序只做结构、引用与原文核对；是否成立、是否算阴性、能否作条件候选属医学判断，不在代码里拦。
++CONFIRMED_STATES = {"CONFIRMED", "CURRENT", "ACTIVE", "ESTABLISHED"}
++
++
++def _facts(plan):
++    return [f for f in (plan.get("clinical_facts") or []) if isinstance(f, dict)]
++
++
++def validate_diagnosis_contract(plan, source_text=""):
++    """诊断输出契约（纯结构/引用/原文）：
++
++    1) diagnosis_inputs 允许为空数组（无自带病名病例）；
++    2) 每个非空项：name_raw 原文照抄，且能在输入或对应历史中逐字定位；
++    3) 每个非空项的 fact_ids 必须非空、存在；
++    4) 每个 hypotheses 必须给出 support/oppose/pending 三个 ID 数组且引用存在；
++    5) 声明已确立的诊断必须有支持事实（无证不升级），条件候选不受限；
++    6) 若提供 source_text，被引用事实的 text 必须能在其中逐字找到。
++    """
++    if not isinstance(plan, dict):
++        raise ValueError("INVALID_PLAN_OBJECT")
++    facts = _facts(plan)
++    fact_ids = {str(f.get("id")) for f in facts}
++    texts = {str(f.get("id")): str(f.get("text") or "") for f in facts}
++    source = source_text or ""
++
++    inputs = plan.get("diagnosis_inputs")
++    if inputs is None or not isinstance(inputs, list):
++        raise ValueError("MISSING_DIAGNOSIS_INPUTS")  # 必须显式给出，允许 []
++    seen_raw = set()
++    for index, item in enumerate(inputs):
++        if not isinstance(item, dict):
++            raise ValueError("INVALID_DIAGNOSIS_INPUT")
++        raw = item.get("name_raw")
++        if not isinstance(raw, str) or not raw.strip():
++            raise ValueError(f"EMPTY_DIAGNOSIS_NAME_RAW:{index}")
++        if item.get("source") not in DIAGNOSIS_SOURCES:
++            raise ValueError(f"INVALID_DIAGNOSIS_SOURCE:{index}:{item.get('source')}")
++        ids = item.get("fact_ids")
++        if not isinstance(ids, list) or not ids:
++            raise ValueError(f"EMPTY_DIAGNOSIS_FACT_IDS:{index}")
++        missing = [str(i) for i in ids if str(i) not in fact_ids]
++        if missing:
++            raise ValueError(f"DIAGNOSIS_INPUT_UNKNOWN_FACT:{index}:" + ",".join(missing))
++        if source and raw not in source:
++            raise ValueError(f"DIAGNOSIS_NAME_NOT_VERBATIM:{index}:{raw}")
++        for fid in ids:
++            text = texts.get(str(fid), "")
++            if source and text and text not in source:
++                raise ValueError(f"DIAGNOSIS_FACT_NOT_VERBATIM:{index}:{fid}")
++        seen_raw.add(raw)
++
++    hypotheses = plan.get("hypotheses")
++    if not isinstance(hypotheses, list) or not hypotheses:
++        raise ValueError("MISSING_HYPOTHESES")
++    for h in hypotheses:
++        if not isinstance(h, dict):
++            raise ValueError("INVALID_HYPOTHESIS")
++        for key in ("support_fact_ids", "oppose_fact_ids", "pending_fact_ids"):
++            ids = h.get(key)
++            if not isinstance(ids, list):
++                raise ValueError("MISSING_" + key.upper())
++            missing = [str(i) for i in ids if str(i) not in fact_ids]
++            if missing:
++                raise ValueError(key.upper() + "_UNKNOWN_FACT:" + ",".join(missing))
++        state = str(h.get("state") or "").upper()
++        if state in CONFIRMED_STATES and not h.get("support_fact_ids"):
++            raise ValueError("CONFIRMED_WITHOUT_SUPPORT_FACT")
++    return {"inputs": len(inputs), "hypotheses": len(hypotheses), "distinct_names": len(seen_raw)}
++
++
+ def validate(plan, *, full_clinical=False, require_ab_contract=False):
+     if not isinstance(plan, dict):
+         raise ValueError("INVALID_PLAN_OBJECT")
+@@ -115,7 +202,9 @@ def main():
+                             project=False, exclude_case_ids=case["exclude_case_ids"])) as worker:
+             messages = [*worker.opened["plan_request"]["messages"],
+                         {"role": "user", "content": "\n".join((PLAN_COMMON, PLAN_FOCUS, BUDGET))}]
++            messages[-1]["content"] = messages[-1]["content"] + "\n" + DIAGNOSIS_CONTRACT
+             plan = parse_object(model.generate(messages, response_format={"type": "json_object"}).content)
++        validate_diagnosis_contract(plan, case["query"])
+         count = validate(plan)
+         save(dest / "hypotheses.json", plan)
+         status.update(state="COMPLETED", hypotheses=count)
+diff --git a/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py b/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py
+new file mode 100644
+index 0000000..4055b15
+--- /dev/null
++++ b/records/SY-R4-WQ2-SIMPLE-01/test_diagnosis_contract.py
+@@ -0,0 +1,80 @@
++#!/usr/bin/env python3
++"""诊断输出契约离线测试：只验结构/引用/原文，不替医学判断。"""
++import json
++import sys
++from copy import deepcopy
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent
++sys.path.insert(0, str(ROOT))
++import stage_a  # noqa: E402
++
++SOURCE = (
++    "女，46岁，舌痛反复3个月\n"
++    "既往：口腔扁平苔藓\n"
++    "舌色淡红，苔薄白"
++)
++BASE = {
++    "clinical_facts": [
++        {"id": "F1", "text": "舌痛反复3个月"},
++        {"id": "F2", "text": "口腔扁平苔藓"},
++        {"id": "F3", "text": "舌色淡红，苔薄白"},
++        {"id": "F4", "text": "是否伴发热：未知"},
++    ],
++    "diagnosis_inputs": [
++        {"name_raw": "口腔扁平苔藓", "source": "PRIOR_DOCTOR", "fact_ids": ["F2"]},
++    ],
++    "hypotheses": [
++        {"disease": "口腔扁平苔藓", "state": "differential",
++         "support_fact_ids": ["F2"], "oppose_fact_ids": [], "pending_fact_ids": ["F4"]},
++        {"disease": "变应性鼻炎", "state": "differential",
++         "support_fact_ids": [], "oppose_fact_ids": [], "pending_fact_ids": []},
++        {"disease": "灼口综合征", "state": "differential",
++         "support_fact_ids": [], "oppose_fact_ids": ["F4"], "pending_fact_ids": []},
++    ],
++}
++
++CASES = []
++
++
++def case(name, expect_ok, mutate, source=SOURCE):
++    CASES.append((name, expect_ok, mutate, source))
++
++
++case("合法计划", True, lambda p: p)
++case("无自带病名（允许空数组）", True, lambda p: p.update(diagnosis_inputs=[]))
++case("条件候选保留（变应性，无事实支持）", True, lambda p: p["hypotheses"][1].update(disease="变应性鼻炎"))
++case("明确未知作反对（程序不判医学语义）", True, lambda p: p["hypotheses"][2].update(oppose_fact_ids=["F4"]))
++case("缺 diagnosis_inputs", False, lambda p: p.pop("diagnosis_inputs"))
++case("name_raw 为空", False, lambda p: p["diagnosis_inputs"][0].update(name_raw="  "))
++case("来源枚举非法", False, lambda p: p["diagnosis_inputs"][0].update(source="SELF"))
++case("fact_ids 为空", False, lambda p: p["diagnosis_inputs"][0].update(fact_ids=[]))
++case("fact_ids 不存在", False, lambda p: p["diagnosis_inputs"][0].update(fact_ids=["F99"]))
++case("name_raw 非原文（改写）", False, lambda p: p["diagnosis_inputs"][0].update(name_raw="苔藓样反应"))
++case("引用事实文本非原文", False,
++     lambda p: p["clinical_facts"].append({"id": "F5", "text": "模型补写的事实"}) or
++     p["diagnosis_inputs"].append({"name_raw": "舌痛反复3个月", "source": "SELF_REPORT", "fact_ids": ["F5"]}))
++case("缺 oppose 字段", False, lambda p: p["hypotheses"][0].pop("oppose_fact_ids"))
++case("已确立但无支持事实", False,
++     lambda p: p["hypotheses"][0].update(state="confirmed", support_fact_ids=[]))
++
++
++def main():
++    failures = 0
++    for name, expect_ok, mutate, source in CASES:
++        plan = deepcopy(BASE)
++        mutate(plan)
++        try:
++            stage_a.validate_diagnosis_contract(plan, source)
++            ok, detail = True, ""
++        except ValueError as exc:
++            ok, detail = False, str(exc)
++        passed = ok == expect_ok
++        failures += 0 if passed else 1
++        print(("PASS" if passed else "FAIL") + f"  {name}" + ("" if passed else f"  → 实际 {ok} {detail}"))
++    print(json.dumps({"total": len(CASES), "failed": failures}, ensure_ascii=False))
++    return 0 if failures == 0 else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

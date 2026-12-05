@@ -1,82 +1,105 @@
 {
  "workorder": "SY-RT005-DIAGNOSIS-OUTPUT-20261205",
- "generated_at": "2026-12-05T11:30:00+08:00",
- "scope": "Stage A 诊断输入契约 + 前端诊断输出可复制块 + refinement_options 进对话流",
+ "round": 2,
+ "generated_at": "2026-12-05T11:40:00+08:00",
+ "first_round_rejected": {
+  "reason_1": "契约只写进 stage_a.main，真实路径 process_case.execute→case_spec.planning 未调用（死代码）",
+  "reason_2": "diagnosis_inputs 不允许空数组；name_raw/fact_ids 未做原文逐字绑定校验",
+  "reason_3": "存在“变应性不在事实文字就抛错”的医学关键词门与 UNKNOWN_MARKERS 语义门（误拒条件候选）",
+  "reason_4": "Stage C 未消费校对账本；补充问诊只显示卡片，未进入既有提交链路",
+  "reason_5": "推送记账错误：课程库 codex/sy-r4-resp55 非授权备份",
+  "reason_6": "未走既有 readiness/API0 真实 worker 流程出新收据"
+ },
+ "rework": {
+  "1_real_path": "case_spec.planning 追加 DIAGNOSIS_CONTRACT（full_clinical 与 schema 同条件）+ review_semantic_plan 后调用 validate_diagnosis_contract(plan, query+context)",
+  "2_contract": "diagnosis_inputs 允许 []；非空项要求 name_raw 逐字命中原文、fact_ids 非空且引用事实 text 逐字命中",
+  "3_no_medical_gate": "删除“变应性”关键词门与 UNKNOWN_MARKERS 语义门；程序只做结构/引用/原文；已确立诊断仍要求支持事实（无证不升级）",
+  "4_stage_c": "Stage C payload 新增 diagnosis_ledger（inputs+hypotheses 三类ID）与 diagnosis_ledger_note；补充问诊改为勾选即确认，走既有“确认补充→追加问诊补充→重发”链路，未勾选不提交",
+  "5_push": "见 push_truth；不删除、不改写远端证据，已停止扩大",
+  "6_receipt": "按既有 bridge→worker(--api0-fake-executor) 真实装配出新收据，未放宽 SHA"
+ },
  "repos": {
   "r9": {
    "path": "/Users/fangxuan/Downloads/SY-RT4-20261203/round9_architecture_convergence/candidate_repo",
    "branch": "codex/r9-architecture-convergence",
    "before": "f9eb1e440801dab43c7dc6360e6022d37e032896",
-   "after": "2253595be33cf76abad9908058f0e158ed84381b",
-   "pushed": false,
-   "reason_not_pushed": "origin 是本机共享目录，按裁决不擅推"
+   "round1": "2253595be33cf76abad9908058f0e158ed84381b",
+   "round2": "00596933e538afd544d5b93eb0c87b5699ebb6e7",
+   "pushed": false
   },
   "ui": {
    "path": "/Users/fangxuan/Downloads/SY-UI-DEEPSEEK-REUSE-01/candidate-ui",
    "branch": "codex/ui-deepseek-reuse-01",
    "before": "a9f5f6a1364b48cb66cd36717095dac05822700e",
-   "after": "57b52eb71b72b4186cf2ad974fc8ec19073eff2f",
-   "pushed": false,
-   "reason_not_pushed": "origin 同为共享目录，快照另存"
+   "round2": "fb3197c4e2aa0358c83f2b0ec88b1900adc2740b",
+   "pushed": false
   }
  },
  "loaded_paths": {
-  "binding": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/RUNTIME_BINDING.json",
-  "index": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/precomputed_index.json",
-  "graph": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
-  "release_id": "R20261205-zhuye"
+  "live_release": "/Users/fangxuan/Downloads/SY-UI-DEEPSEEK-REUSE-01/harness_preflight/real_bridge/LIVE_RELEASE.json",
+  "release_id": "R20261205-zhuye",
+  "graph": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
  },
  "sha": {
-  "graph": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994",
-  "binding": "b69429c32f6a5c6ea1fe421530e08f115703b4fe542d28b96b8bb825baa310fb",
-  "index": "0dd4e2e6df33744820eda8c4f36700b3dffbb2e4017219c5f6bde2f0fc5d568a",
-  "stage_a_before": "abf2b49aabf97911dd2b08103cd82071198e52c5332cbec9eadc3d571a908d24",
-  "stage_a_after": "79558b257598477a3c3d07776851c18e0511eabf5d51c10fd35cc99ab6630e84"
+  "stage_a": "4bc9753fb51ad5c99d07d1475068677b82af0cab021555875ee52c6fdb9c4937",
+  "case_spec": "098a7c82916ef936317c799ec565a59dd020a8ef749eb0e1a6cbf77ab6460e3a",
+  "process_case": "bddcd16a8314d23b46b03655f03618f368c893b0a4754ea9e39fd896baa8bd2c",
+  "worker": "48630a04a691ae254c1650c989f3cf623dd15329cb21521911cfd5ee004a58a5",
+  "graph": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
  },
- "diff": {
-  "r9": "r9.stage_a.patch",
-  "ui_before": "candidate-ui.before.patch",
-  "ui_after": "candidate-ui.after.patch"
+ "evidence": {
+  "stage_a_messages": "stage_a_messages.api0.json（含 diagnosis_inputs 契约，已无“变应性”字样）",
+  "stage_c_messages": "stage_c_messages.api0.json（含 diagnosis_ledger，payload 为合法 JSON）",
+  "api0_run": "/tmp/api0_runs4/*/…_V1（state=COMPLETED, api0_fake_executor=true）"
  },
  "tests": [
   {
    "cmd": "venv python test_diagnosis_contract.py",
    "exit": 0,
-   "log": "test_contract.log",
-   "total": 9,
-   "failed": 0
+   "total": 13,
+   "failed": 0,
+   "log": "test_contract.rework.log"
   },
   {
-   "cmd": "node /tmp/test_diagnosis_text.mjs",
+   "cmd": "pytest tests/test_r9_convergence_and_fixes.py tests/test_resp55.py tests/test_choice_json_punctuation.py",
    "exit": 0,
-   "log": "test_diagnosis_text.log",
+   "passed": 62,
+   "subtests": 10,
+   "log": "pytest.rework.log"
+  },
+  {
+   "cmd": "node test_diagnosis_text.mjs",
+   "exit": 0,
    "total": 6,
-   "failed": 0
+   "failed": 0,
+   "log": "test_diagnosis_text.log"
   },
   {
-   "cmd": "API0 隔离子进程装配 (port 9134 --api0-fake-executor)",
+   "cmd": "tsc -p tsconfig.json --noEmit",
+   "exit": 0
+  },
+  {
+   "cmd": "API0 真实 worker 装配 (9136/9137)",
    "exit": 0,
-   "log": "api0_bridge.log / api0_assembly.ndjson",
-   "result": "state=COMPLETED api0_fake_executor=true"
+   "result": "COMPLETED"
   }
  ],
+ "regression_found_and_fixed": "复用 pytest 发现我把说明文字拼进 payload 导致 JSONDecodeError（2 条失败），改为 payload 内字段后 62 passed",
+ "push_truth": {
+  "authorized_backup": "https://github.com/alphafengpaihuai/shouyi-research-backup.git",
+  "authorized_branch": "codex/sy-r4-resp55",
+  "authorized_branch_sha": "7f25649234e072c4b161a6b09ac38f7a9e07f244",
+  "authorized_remote_head": "400fb539a0eab3fa9f434c32145fb72f2aaa9b08",
+  "my_wrong_branch": "https://github.com/alphafengpaihuai/Desktop.git codex/sy-r4-resp55 = 61b30427b614519c2dba94cddb28981f8068ecc5（课程库，非授权备份，保留为证据，未删除未改写）",
+  "note": "本轮未再向任何 codex/* 分支推送；仅推回执分支"
+ },
+ "readiness": "既有 readiness 报 API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a 与 CODE_SHA_MISMATCH（因本轮改动），未刷新基线、未放宽 SHA",
  "model_calls_this_round": 0,
  "remaining_gaps": [
-  "真实临床模型请求未发（按裁决由 Codex 安排限定实测）",
-  "浏览器端渲染未验（9222 调试端口未监听，Edge 未运行）；仅验证 tsc 与 rspack 编译通过",
-  "剂量人群范围（儿童折算）未在代码层实现检查，仅记录规则",
-  "后台未知字段保留：透传已含 diagnosis_inputs/hypotheses，但最终 JSON 未新增独立字段",
-  "readiness 报 API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a / CODE_SHA_MISMATCH（因本轮改动），未刷新基线清单"
+  "真实临床模型实测仍未进行（按裁决由 Codex 安排）",
+  "浏览器端渲染未验（9222 未监听）",
+  "case_spec 中 compact 恢复路径只加了契约文本，未单独加原文绑定用例",
+  "readiness 基线未重签；如需绿灯须由有权方重签收据清单"
  ],
- "boundary": "仅代码与离线测试；未运行真实临床模型，未改 Graph b432 / Workflow / CURRENT",
- "push": {
-  "github_repo": "alphafengpaihuai/Desktop",
-  "authorized_branch": "harness/receipts-20261204",
-  "receipt_commit": "94717dc",
-  "snapshot_branch": "codex/sy-r4-resp55",
-  "snapshot_status": "pushed (new branch, no force, main untouched)",
-  "r9_pushed": false,
-  "ui_pushed": false,
-  "note": "R9 与 UI 的 origin 均为本机共享目录，按裁决不擅推；改动以 patch 形式随快照入库"
- }
+ "boundary": "未发真实临床模型请求；未改 Graph b432/Workflow/CURRENT/守护/凭证；未再做任何 codex/* 推送"
 }

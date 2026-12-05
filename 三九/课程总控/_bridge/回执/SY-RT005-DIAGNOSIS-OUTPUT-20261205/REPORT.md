@@ -1,86 +1,81 @@
-# SY-RT005 诊断输出契约 · 施工回执
+# SY-RT005 诊断输出契约 · 返修回执（第 2 轮）
 
-**判决遵守**：本轮零真实临床模型请求（`model_calls_this_round = 0`），未触碰 Graph `b432adfe`、Workflow 架构与 CURRENT。
+## 〇、首轮为什么不能验收（已逐条认领）
 
-## 一、现场固定（先留存，后改动）
-
-| 仓库 | 分支 | 前 | 后 | 推 |
-|---|---|---|---|---|
-| R9 candidate_repo | `codex/r9-architecture-convergence` | `f9eb1e4` | `2253595` | 否（origin 为本机共享目录） |
-| candidate-ui | `codex/ui-deepseek-reuse-01` | `a9f5f6a` | `57b52eb` | 否（origin 同为共享目录） |
-
-差分文件：
-- `candidate-ui.before.patch`（我接手前的未提交增量，26KB，640 行）
-- `candidate-ui.before.sha.txt`（14 个改动文件逐文件 SHA）
-- `candidate-ui.after.patch`、`r9.stage_a.patch`
-- `stage_a.py.before`（原文件副本，用于回退比对）
-
-**没有整文件回退/覆盖**：前端增量先 diff + 逐文件 SHA 留存，再在其上继续修改。
-
-## 二、实际加载路径
-
-| 项 | 路径 | SHA256 |
+| # | 缺陷 | 实情 |
 |---|---|---|
-| LIVE_RELEASE | `.../real_bridge/LIVE_RELEASE.json` | release `R20261205-zhuye` |
-| graph | `.../zhuye_source_generation_20261204/candidate.sqlite` | `b432adfe928051af…` |
-| binding | `.../zhuye_source_generation_20261204/RUNTIME_BINDING.json` | `b69429c32f6a5c6e…` |
-| index | `.../zhuye_source_generation_20261204/precomputed_index.json` | `0dd4e2e6df337448…` |
-| stage_a.py | `R9/records/SY-R4-WQ2-SIMPLE-01/stage_a.py` | 前 `abf2b49a…` → 后 `79558b25…` |
+| 1 | 契约只写进 `stage_a.main` | **属实**。真实链路是 `process_case.execute → case_spec.planning`，我那处是死代码 |
+| 2 | `diagnosis_inputs` 不允许 `[]`；原文绑定未做 | 属实 |
+| 3 | 医学关键词门（"变应性"）+ `UNKNOWN_MARKERS` 语义门 | 属实，会误拒条件候选 |
+| 4 | Stage C 未消费校对账本；补充问诊只显示卡片 | 属实 |
+| 5 | 推送记账错误 | 属实：课程库 `codex/sy-r4-resp55` 不是授权备份 |
+| 6 | 未走既有 readiness/API0 真实 worker 出新收据 | 属实 |
 
-## 三、改了什么（只修实际缺口）
+## 一、返修内容
 
-### R9 · Stage A（同一次主调用内，未增加调用）
+### 1. 契约接进真实路径
+`case_spec.planning`（`full_clinical` 时）在 `AB_PLAN_SCHEMA` 之后追加 `DIAGNOSIS_CONTRACT`；`review_semantic_plan` 之后调用
+`validate_diagnosis_contract(plan, visit["query"] + canonical(context))`。compact 恢复路径同样带契约文本。
 
-1. 新增 `DIAGNOSIS_CONTRACT` 并追加到同一条 plan 消息：
-   - `diagnosis_inputs`：病名原文 `name_raw` 照抄不改写；`source` 限 `SELF_REPORT/PRIOR_DOCTOR/EXAM/CURRENT_VISIT/UNKNOWN`；`fact_ids` 指向 `clinical_facts`；
-   - 每个 `hypotheses` 增加 `support_fact_ids / oppose_fact_ids / pending_fact_ids`；
-   - 明确禁止：给病名加事实里没有的属性（如"变应性"）、把缺失资料当阴性、把未核实资料放进反对证据。
-2. `AB_PLAN_SCHEMA` 增补 `diagnosis_inputs` 结构（保持 `additionalProperties` 宽松，不新增顶层必填，避免破坏既有计划）。
-3. 新增纯代码校验 `validate_diagnosis_contract(plan)`：
-   - 事实 ID 引用完整性（病名输入 + 三类证据）；
-   - 病名原文非空、来源枚举合法；
-   - `CONFIRMED/CURRENT/ACTIVE` 必须有支持事实；
-   - 病名出现"变应性"而事实无此依据 → 拒；
-   - 未知/未查事实进入 `oppose_fact_ids` → 拒（缺资料不作阴性）。
-4. 真实路径启用该校验；未新增模块、未改 Workflow。
+**证据**：`stage_a_messages.api0.json` 为 API0 真实 worker 实际发送的 Stage A 消息（3 条），含 `diagnosis_inputs` 契约与 schema。
 
-### 前端 · 诊断输出可复制块
+### 2. 允许空病名 + 原文逐字绑定
+- `diagnosis_inputs` 必须显式给出，**允许 `[]`**（无自带病名病例）；
+- 非空项：`name_raw` 非空且**逐字命中**原文/既往历史；`fact_ids` **非空**、存在，且被引用事实的 `text` 逐字命中原文。
 
-- `diagnosisText.ts`：`buildDiagnosisText`（西医病名/中医病名证型/方名/药味**每行四味**/服法/建议剂数）、`provenanceLines`（病名原文+来源）、`competitionLines`（支持/反对/待核 ID + 未选用标注 + 竞争说明）。
-- `AssistantMessage`：新增 `DiagnosisPanel`，整段可复制（正文+来源+竞争），来源与竞争以 `<details>` 折叠，不占正文。
-- `refinement_options` 进对话流：新增 `useRefinement`，run 自带的选项优先于 `/suggestions` 兜底，以"点一条→填入草稿"方式提交，未填不当作 0/阴性。
-- 后端 `_completed_payload` 增加 `diagnosis` 透传（D/Z/处方/诊断输入/假设/refinement/竞争说明）。
+### 3. 删除医学关键词门
+- 删掉"变应性不在事实文字就抛错"；
+- 删掉 `UNKNOWN_MARKERS` 语义判断（未知事实作反对不再被程序拒绝）；
+- 程序只做**结构 / 引用 / 原文**核对；仍保留"声明已确立必须有支持事实"（无证不升级，属结构约束）。
+- 契约文本里也不再出现"变应性"示例（API0 消息已核：`含变应性 False`）。
 
-## 四、测试与退出码
+### 4. Stage C 消费校对账本 + 补充问诊真提交
+- `process_case` 的 Stage C payload 新增 `diagnosis_ledger`（病名原文+来源、各诊断支持/反对/待核首次事实ID）与 `diagnosis_ledger_note`；
+  **payload 保持合法 JSON**（首版我把说明拼在 JSON 外，被既有测试抓出，已改）。
+- 前端：`refinement_options` 由"插入文本"改为**勾选即确认**，走既有"确认补充 → 追加「问诊补充：用户确认…」 → 重发"链路；未勾选不提交，不造 0/阴性。
 
-```
-venv python test_diagnosis_contract.py   exit=0  9/9 PASS   → test_contract.log
-node /tmp/test_diagnosis_text.mjs        exit=0  6/6 PASS   → test_diagnosis_text.log
-tsc -p tsconfig.json --noEmit            exit=0
-rspack dev server                        compiled successfully（多次）
-```
+### 5. 推送实况（更正）
+| 项 | 值 |
+|---|---|
+| 唯一授权备份 | `https://github.com/alphafengpaihuai/shouyi-research-backup.git` |
+| 授权分支 | `codex/sy-r4-resp55` = **`7f25649234e072c4b161a6b09ac38f7a9e07f244`** |
+| 该远端 HEAD | `400fb539a0eab3fa9f434c32145fb72f2aaa9b08` |
+| 我上轮误建 | `https://github.com/alphafengpaihuai/Desktop.git` 的 `codex/sy-r4-resp55` = `61b30427b614519c2dba94cddb28981f8068ecc5` |
+| 处置 | **未删除、未改写**，保留为证据；本轮起未再向任何 `codex/*` 推送 |
 
-覆盖的断言：原病名保留、支持/反对/待核 ID 引用、未证属性不升级、缺资料不作阴性、确认诊断必须有支持事实、四味换行、服法/剂数、来源原文、竞争折叠内容。
+### 6. 收据流程
+按既有 `bridge → worker --api0-fake-executor` 真实装配出新收据，**未放宽 SHA**。
+readiness 仍报 `API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a` 与 `CODE_SHA_MISMATCH`（因本轮改动），**未刷新基线**。
 
-## 五、API0 及子进程装配验证（隔离端口，不碰 9034）
+## 二、测试（命令 / 退出码 / 日志）
 
-```
-port 9134 --api0-fake-executor  →  state=COMPLETED  api0_fake_executor=true
-输出含【API0_FAKE_BOUNDARY_TEST · 非真实医学输出】边界头，药味已四味一行
-```
+| 命令 | 结果 |
+|---|---|
+| `venv python test_diagnosis_contract.py` | **13/13 PASS，exit=0**（`test_contract.rework.log`） |
+| `pytest tests/{test_r9_convergence_and_fixes,test_resp55,test_choice_json_punctuation}.py` | **62 passed + 10 subtests，exit=0**（`pytest.rework.log`） |
+| `node test_diagnosis_text.mjs` | 6/6 PASS，exit=0 |
+| `tsc -p tsconfig.json --noEmit` | exit=0 |
+| API0 真实 worker 装配（9136/9137） | `state=COMPLETED, api0_fake_executor=true` |
 
-日志：`api0_bridge.log`、`api0_assembly.ndjson`。
+**复用测试抓到的回归**：我把说明文字拼进 Stage C payload，`test_resp55` 两条因 `JSONDecodeError` 失败 → 改为 payload 内字段后 62 passed。
 
-## 六、未做与缺口
+新增正负例：无病名（`[]` 通过）、条件候选（变应性 differential 通过）、明确未知作反对（通过）、name_raw 改写（拒）、事实文本非原文（拒）、fact_ids 空（拒）、已确立无支持（拒）。
 
-| # | 缺口 | 原因 / 下一步 |
-|---|---|---|
-| 1 | 真实临床模型实测 | 按裁决由 Codex 安排限定实测；本轮 0 请求 |
-| 2 | 浏览器渲染验证 | 9222 调试端口未监听（Edge 未运行），仅验 tsc + rspack 编译 |
-| 3 | 剂量人群范围（儿童折算） | 规则未落代码检查，避免机械折算，待与"不拼条款成患儿执行量"一并设计 |
-| 4 | readiness 基线 | 出现 `API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a`、`CODE_SHA_MISMATCH`，因本轮改动所致，**未**刷新基线清单（避免掩盖改动） |
-| 5 | 后台未知字段 | 透传已含 `diagnosis_inputs/hypotheses`；`final.json` 未新增独立字段，仍在 raw 记录中保留 |
+## 三、前后 SHA / 实际加载路径
 
-## 七、边界
+| 项 | 值 |
+|---|---|
+| R9 | `f9eb1e4` → 第1轮 `2253595` → **第2轮 `00596933e538afd544d5b93eb0c87b5699ebb6e7`** |
+| UI | `a9f5f6a` → **第2轮 `fb3197c4e2aa0358c83f2b0ec88b1900adc2740b`** |
+| graph | `b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994`（未改） |
+| LIVE_RELEASE | `.../real_bridge/LIVE_RELEASE.json`（`R20261205-zhuye`） |
+| 源码 SHA | `stage_a 4bc9753f…`、`case_spec 098a7c82…`、`process_case bddcd16a…`、`worker 48630a04…` |
 
-仅代码与离线测试；未发真实模型请求；未改 Graph / Workflow / CURRENT / 守护 / 凭证；未恢复小时监听、未做 APK 与四诊模态。
+差分：`r9.rework.patch`、`candidate-ui.rework.patch`、`r9.stage_a.patch`、`candidate-ui.before.patch`、`candidate-ui.before.sha.txt`。
+
+## 四、剩余缺口
+
+1. 真实临床模型实测（按裁决由 Codex 安排）；
+2. 浏览器渲染未验（9222 未监听）；
+3. compact 恢复路径只加了契约文本，未单独加原文绑定用例；
+4. readiness 基线未重签。

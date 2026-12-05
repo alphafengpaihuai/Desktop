@@ -1,0 +1,379 @@
+"""Use the same two-call R4 research runner with a source-backed initial candidate pool."""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import time
+
+from case_spec import ROOT, SOURCE_URL, VISITS, input_route, planning, r4, worker
+from candidate_pool import build_pool, formula_key, initial_candidates, source_formula_keys
+
+CHOICE = """
+先比较全部已冻结完整D–Z–H与Graph有源方，不按命中数定方。已知事实、推断、近期症状与长期病机分开。
+Stage C在同一次模型调用先比较完整有源基础方，再审查尚未覆盖且仍活动的临床靶点；若选择非处方行动，不要求先选主方，按下述无方行动契约输出。以F1对病、F2对症、F3对证为主，F4从简，F5剂量、F6配伍约束；各条仅按实际来源及适用条件引用，缺关系不等于无效。
+对剩余目标给加减、维持、其他处理或暂缓的理由。通常新增0至4味、原则最多5味，相对同一基础方累计；撤减有理由，核心结构改变或超过5味须重启完整方竞争，不能堆药填满目标。已消退目标退出主动加药。
+F5由你依据现代同病同方同剂型人群来源及病情、耐受、既往暴露选择拟议剂量和剂数；药典教材范围可作参考而非统一上限。有已核档位才使用轻中重档位。优先适用范围内3、6、9、10、12、15、20、30g等常用克数，不机械取整或沿用古方折算小数，不宣称个体最优量效。原载量、现代范围、拟议量、个体核证量分开。7剂仅为适宜稳定病例的研究比较候选，不固定疗程；复评时间独立。缺依据明确待核及补查，不编造。
+保持一次Stage A和一次Stage C；只有重大冲突才按需修正，不固定第三次调用。程序仅核身份、数量、单位和格式，不替你改方。
+返回JSON：main_ref在普通出方时必须为已回读完整方ID；非处方行动且members=[]时允许省略main_ref或用null，不得为通过格式校验编造主方；若填写非null main_ref仍须是已回读真实完整来源ID，空白/错误类型/伪造ID不允许；非处方不得夹带药味。action为KEEP/ADD/REMOVE/REPLACE/ADJUST_DOSE/REPLAN/DEFER/OBSERVE/STOP/URGENT_ASSESSMENT；reason为基础方竞争理由；initial_decisions逐一列formula、decision、reason；competitors列ref及reason；目标以competition_packet.frozen_hypotheses.treatment_goals为唯一权威账本；旧计划仅在没有该字段时用clinical_targets，存在同ID兼容投影不作为第二账本。target_decisions逐一按原目标ID列id、state(ACTIVE/RESOLVED/UNKNOWN)、action、reason，不得把UNKNOWN自动升级ACTIVE；adjustments列op(add/remove/adjust)、herb、ref(实际入站有源关系ID)、reason；recompetition_reason按需说明；clinical_execution_conditions单列个体待核条件。
+final_prescription含disease(含待排)、syndrome、formula(注明加味)、members(完整最终组成，每项herb、preparation、source_amount、modern_range、proposed_g、unit=g、dose_ref、patient_verified=false)、administration、course_doses、course_reason、review、removal_reasons、fifth_herb_reason、changed_mechanism。缺可靠量效用null并主动提出补查；非内服行动不得省略闭合字段：当action为DEFER、OBSERVE、STOP或URGENT_ASSESSMENT时，必须在JSON顶层分别输出非空字符串action_reason和alternative_action。action_reason说明你选择该行动的理由；alternative_action由你明确本轮采取的处理、下一步和复评时间或触发条件（资料不足时说明待核项及何时重新评估），同时在final_prescription.review单列同一复评安排。不允许仅把这些内容埋入reason、risk_or_followup、final_prescription或其他嵌套散文；它们不能替代上述两个顶层字段。依据现有资料选择行动，不能为了字段闭合编造医嘱、强制出方或将未知剂量补齐；非内服final_prescription仍为对象，members必须显式为[]；main_ref可省略或null，formula可说明暂不拟方，不要求伪造方名；剂量/剂数可null。普通内服行动沿用完整处方和独立review要求，不强制填这两个非内服字段。将来源支持与医学适用判断分开，不虚构疗效。risk_or_followup独立提示危险线索。
+"""
+# Conditional output requirements travel in the actual Stage C user payload.
+NON_PRESCRIBING_OUTPUT_CONTRACT = {
+    "type":"object",
+    "allOf":[{
+        "if":{"required":["action"],"properties":{"action":{"enum":["DEFER","OBSERVE","STOP","URGENT_ASSESSMENT"]}}},
+        "then":{
+            "required":["action_reason","alternative_action","final_prescription"],
+            "properties":{
+                "main_ref":{"anyOf":[{"type":"null"},{"type":"string","minLength":1,"pattern":r"\S"}]},
+                "action_reason":{"type":"string","minLength":1,"pattern":r"\S"},
+                "alternative_action":{"type":"string","minLength":1,"pattern":r"\S"},
+                "final_prescription":{"type":"object","required":["members","review"],
+                                      "properties":{"members":{"type":"array","maxItems":0},"review":{"type":"string","minLength":1,"pattern":r"\S"}}}
+            }
+        }
+    }]
+}
+
+CHOICE += """
+main_ref和dose_ref只能填写实际入站的精确ID，解释另写reason或dose_reason，不能把说明文字拼到ID里。final_prescription.formula保留所选来源的完整方名和版本身份；剂型说明另写proposed_dosage_form。对有source_form的来源，明确填写拟用剂型；丸剂投料、成品服量及汤剂饮片日量不得互相冒充，若提出跨剂型方案须说明证据，不能称作原来源已支持。
+单味现代参考范围可从competition_packet.evidence_index中dimension=F5的已回读条目引用，modern_range逐字段保留对应min/max/unit，剂量及剂数仍由你综合判断。保留amount_basis、炮制身份、人群、制剂及paper_original_reviewed/evidence_status等限制；原始出处仍待核不能说已核纸本。没有剂量证据就保留待核，不用制丸/生产投料替代饮片日剂量。来源preparation为null不能自动补成生品。最终逐一复核安全目标及实际用药，逐一用原目标ID给处理理由，不强迫用加药回应非药物处置或未知目标。
+"""
+CHOICE += r4.native_output().OUTPUT_RULES
+
+CHOICE += "原方没有固定疗程不等于不能提出初始剂数建议；普通拟议内服方案的剂量、剂数及复评由你综合当前事实、风险和耐受判断。可给单值或区间并说明临床理由，course_ref没有原载依据可为null，不得伪称来源固定疗程；不能把复评天数机械换算剂数。医学不宜内服时依既有非处方契约明确处理。"
+
+CHOICE += """
+【已裁决的现代饮片规格选择】原方文献身份、现代规格证据、病例拟议处方分开记录。历史规格未知不是现代有源规格永远不得选择的理由；由你比较实际入站的加工方法、功能、适用目标和剂量来源，决定选择或保留条件候选，程序不默认选某一规格，不要求复制历史身份。
+source_member_catalog给出版本限定成员ID、original_herb_raw和original_preparation_raw。若有源选择现代规格，在该最终成员逐项填写source_member_id、原样original_herb_raw/original_preparation_raw、original_spec_status(UNKNOWN/SOURCE_EXPLICIT)、proposed_spec_id、change_type(MODERN_SPEC_SELECTION/SPEC_MODIFICATION)、identity_ref、function_ref、dose_ref、selection_status=SELECTED、selection_reason={reason,fact_ids,goal_ids}及proposed_dose={value,unit,dosage_form,route}。proposed_dose量与proposed_g/unit一致；herb写所选现代规格全名，现代炮制说明另列preparation。identity_ref可引用所选规格ID或其已回读SOURCE，function_ref可引用该规格功能记录或精确同规格功能关系，dose_ref引用精确同规格剂量记录；各引用可以共用同一条已回读规格记录，不要求三份独立资料；共享范围标dose_scope=SHARED_GENERAL_RANGE，不伪称多份独立药典证据。
+MODERN_SPEC_SELECTION用于历史规格UNKNOWN的有源现代选择；SPEC_MODIFICATION用于明确原规格的有意调整。有源同药规格选择不占新增味数，但必须申明并重新核功能覆盖、适用条件、剂量、途径和配伍，不能说与历史方法等效。只有已有来源显式连接的规格才可作这种声明；不同药实体仍按HERB_SUBSTITUTION及adjustments退出/进入处理。不能凭同名、同基原、默认习惯自动互换；鲜干/生煅/炙品分别核。缺可靠规格/功能/剂量依据才保留对应未知，不隐藏已查到的候选知识。
+changed_mechanism必须为JSON布尔值true或false，解释另写changed_mechanism_reason；不能把说明文字放在布尔字段中。proposed_dosage_form只填所选剂型规范短名，水煎/饮片等说明写administration，不把说明括注拼进剂型身份字段。此规范不改原Workflow、不新增调用、不代签临床执行或医学通过。
+"""
+
+
+ARM_STAGE_C_ADDSUB_ADDENDUM = (
+    "【R9加减强化】Stage C先从医学角度比较覆盖多病多证交集的完整有源主方，再从备选方或有源关系中择药补足残余靶点；"
+    "默认新增0至4味、确有必要最多5味，禁止机械取各候选方药味集合交集拼方。"
+    "以完整主方为当诊基线，每诊结合当前事实重新审视而非跨诊无限累加；减药须给出明确适用条件、疗效变化或安全依据。"
+    "完成加减后须反核全部首次事实ID、残余治疗靶点以及单味剂量范围与配伍约束，保持可复制纯文本处方与有据剂数区间。"
+)
+
+
+CLINICAL_PRESENTATION_CONTRACT = (
+    "【输出稳定与临床呈现】只返回一个严格JSON对象，每个字段只出现一次，数组中不得夹空字符串或解释文字，不输出Markdown围栏。"
+    "final_prescription.formula只写真实来源的规范方名及有据加减药名；来源ID、病证路径、适用范围与选择说明另写main_ref/reason，不能夹入方名或药名。"
+    "面向医生的内容按病名、证型、方剂及完整组成、服法剂数、简短提示、针对性补问排列；已有字段承载，不新造并行方案。"
+    "资料较少可保留多个有源条件性候选，资料充分时收敛；原方与每味加味均列实际有依据的拟议量或参考范围，未知则明确缺口，不编造剂量。"
+    "剂数可为有据区间，复评独立判断；refinement_options只追问本轮事实与治疗目标中的关键缺口，不能把问题当阳性事实。"
+    "原始来源层逐味保留原药名和炮制描述；拟议现代处方可按已裁决规格选择契约显式选有源现代规格，不能擅改来源、裸名去炮制或换成无源别名。"
+    "完成处方后逐项对照主方：真实新增/删除必须在adjustments逐一声明；炮制标签的等价拆分不算新增。"
+    "add/remove用支持该药及目标的实际关系ID，不能仅因它出现在另一方就当单味疗效依据；op=adjust引用该药对应的F5 dose_ref。"
+    "先按dose_reference_addresses的精确原药名/炮制身份定位F5 ID，再回查competition_packet.evidence_index；索引存在不表示已批准剂量。modern_range仅逐字段复制dose_ref实际返回的范围；整方ID的原载量不能冒充单味现代范围，单位和炮制身份不明不得自行折算。"
+
+)
+
+def choice_system(workflow, arm="A"):
+    rules=r4.native_output().OUTPUT_RULES
+    body=CHOICE.replace(rules,"") if rules in workflow else CHOICE
+    if arm=="C":
+        body=body+"\n"+ARM_STAGE_C_ADDSUB_ADDENDUM
+    return workflow+"\n\n"+body+"\n"+CLINICAL_PRESENTATION_CONTRACT
+
+
+def save_error(out, label, error):
+    out.append({"stage":label,"error_type":type(error).__name__,"error":str(error)[:200]})
+
+
+
+def retrieval_plan(plan):
+    """Union diagnostic-only hypotheses for the same retrieval, preserving frozen Stage A."""
+    from copy import deepcopy
+    search=deepcopy(plan);hypotheses=search.setdefault("hypotheses",[])
+    names={h.get("disease") for h in hypotheses if isinstance(h,dict)}
+    # Keep exact diagnostic records and their field origin, including duplicate diseases.
+    analysis=plan.get("modern_medical_analysis")
+    analysis=analysis if isinstance(analysis,dict) else {}
+    channels=[("western_differentials",plan.get("western_differentials")),
+              ("modern_medical_analysis.etiologic_differentials",analysis.get("etiologic_differentials")),
+              ("modern_medical_analysis.dangerous_differentials",analysis.get("dangerous_differentials"))]
+    references=[]
+    for origin,rows in channels:
+        for i,row in enumerate(rows if isinstance(rows,list) else []):
+            if not isinstance(row,dict) or not isinstance(row.get("disease"),str) or not row["disease"].strip():continue
+            reference={"origin":origin,"index":i,"record":deepcopy(row)}
+            references.append(reference)
+            if row["disease"] in names:continue
+            hypotheses.append({"disease":row["disease"],"state":row.get("state") if row.get("state") in {"reported","prior_history","provisional","differential"} else "differential","formula_terms":[],
+                "evidence":deepcopy(row.get("supporting_facts",row.get("support",[]))),
+                "reason":deepcopy(row.get("counter_or_unknown",{"counterevidence":row.get("counterevidence",[]),"unknowns":row.get("unknowns",[])})),
+                "diagnostic_only":True,"stage_a_differential_index":i,
+                "diagnostic_reference":reference})
+            names.add(row["disease"])
+    for hypothesis in hypotheses[len(plan.get("hypotheses",[])):] :
+        hypothesis["diagnostic_references"]=[deepcopy(ref) for ref in references if ref["record"]["disease"]==hypothesis["disease"]]
+    search["diagnostic_references"]=references
+    return search
+
+def stage_b(visit, context, plan, output, *, offline_reference=None, precompute_module=None):
+    start = time.monotonic()
+    search_plan=retrieval_plan(plan)
+    diagnostic_readbacks=[]
+    initial = initial_candidates(plan)
+    exact_terms = list(dict.fromkeys(row["formula"] for row in initial))
+    faults = []
+    direct, graph, sets, path_cards, online, workflow = {}, {}, {}, {}, [], None
+    dose_readback=None
+    objectives = list({r4.canonical(obj):obj for x in plan.get("external_queries",[]) if (obj:=r4.objectives(x))}.values())[:2]
+    for folder in ("graph","targeted"):
+        (output/folder).mkdir(exist_ok=True)
+    with ThreadPoolExecutor(max_workers=2) as io:
+        tasks = [io.submit(r4.source_search, obj) for obj in objectives]
+        try:
+            with worker(visit,context,output/"graph") as host:
+                graph,sets,path_cards,_,workflow=r4.retrieve(host,{**search_plan,"external_queries":[]},output/"graph")
+                ids=graph.get("catalog_ids",{}).get("pathology",[])
+                if ids:diagnostic_readbacks.append(r4.exact(host,graph,"pathology",ids))
+        except (ValueError, RuntimeError, OSError, TimeoutError, KeyError) as error:
+            save_error(faults,"GRAPH",error)
+        if exact_terms:
+            try:
+                with worker(visit,context,output/"targeted") as host:
+                    result=host.request(op="dispatch",name="lookup_dose_reference",arguments={"formula_terms":exact_terms})
+                r4.save(output/"initial_source_readback.json",result)
+                dose_readback=result["dose_knowledge"]
+                raw=result["dose_knowledge"]["formula_usage_references"]
+                # Combination-linked records cannot silently become the seed identity.
+                relevant={formula_key(name) for name in exact_terms}
+                for rid,row in raw.items():
+                    if not relevant.intersection(source_formula_keys(row)):
+                        continue
+                    # The native record may explicitly store a null ingredient list.
+                    # Keep that identity and provenance in the pool, with no selectable drug set.
+                    card=r4.display_card(rid,{**row,"source_ingredients":row.get("source_ingredients") or []},"formula")
+                    if "source_ingredients" in row:
+                        card["source_identity"]["source_ingredients"]=__import__("copy").deepcopy(row["source_ingredients"])
+                    card["composition_complete_verified"]=row.get("composition_complete_verified")
+                    card["source_population_scope"]=row.get("population")
+                    from copy import deepcopy
+                    card["source_record"]=deepcopy(dose_readback.get("sources",{}).get(row.get("source_id")))
+                    if (row.get("age_max_years") is not None and row["age_max_years"] < 18) or row.get("population") == "儿童MPP":
+                        card["reference_excluded"]=True
+                    direct[rid]=card
+            except (ValueError, RuntimeError, OSError, TimeoutError, KeyError) as error:
+                save_error(faults,"INITIAL_EXACT_DICTIONARY",error)
+        for task in tasks:
+            try:
+                online.append(task.result())
+            except (ValueError,RuntimeError,OSError,TimeoutError,KeyError) as error:
+                save_error(faults,"PUBLIC_SEARCH",error)
+    pool=build_pool(initial,path_cards,direct,faults)
+    facts=r4.encounter_facts(visit["query"],context,stage_a_plan=locals().get("plan"))
+    from copy import deepcopy
+    reviewed_plan=r4.native_facts().review_semantic_plan(visit["query"],plan)
+    host_review=graph.get("first_stage_hypotheses")
+    if isinstance(host_review,dict):
+        for key in ("clinical_facts","clinical_facts_proposed","clinical_facts_proposed_status","treatment_goals","fact_goal_audit","clinical_targets","clinical_target_ledger_source","clinical_targets_original_reported"):
+            if key in host_review:reviewed_plan[key]=deepcopy(host_review[key])
+    pool["stage_a_plan_as_received"]=deepcopy(plan)
+    pool["fact_goal_transport"]={"state":"HOST_REVIEWED_LEDGER" if isinstance(host_review,dict) else "LOCAL_REVIEW_ONLY_HOST_UNAVAILABLE",
+                                "fact_goal_review_instruction":graph.get("fact_goal_review_instruction"),
+                                "reviewed_first_stage_hypotheses":deepcopy(reviewed_plan)}
+    pool["diagnostic_evidence"]={"first_stage_hypotheses":deepcopy(reviewed_plan),
+        "fact_goal_review_instruction":graph.get("fact_goal_review_instruction"),
+        "clinical_observation_data":graph.get("clinical_observation_data",{}),
+        "navigation":graph.get("navigation",{}),"raw_s_recall":graph.get("raw_s_recall",{}),"pathology_cards":graph.get("pathology_cards",[]),
+        "exact_readbacks":diagnostic_readbacks,"source_catalog":graph.get("source_cards",[]),
+        "catalog_cards_are_not_full_text":True,"retrieval_hypotheses":search_plan.get("hypotheses",[]),
+        "frozen_stage_a_unchanged":True,"vector_channel_status":"NOT_VERIFIED_BY_THIS_RUN"}
+    try:
+        pool["competition_packet"]=r4.competition_packet(reviewed_plan,pool["selectable_sources"],facts)
+    except (ValueError,RuntimeError,OSError,KeyError) as error:
+        save_error(faults,"F1_F6_PRECOMPUTE",error)
+        pool["competition_packet"]={"facts":facts,"frozen_hypotheses":reviewed_plan,"source_candidates":pool["selectable_sources"],
+                                    "six_dimension_records":[],"evidence_index":{},"status":"UNAVAILABLE"}
+    if dose_readback is not None:
+        try:pool["competition_packet"]=r4.attach_dose_readback(pool["competition_packet"],dose_readback)
+        except (ValueError,TypeError,KeyError) as error:save_error(faults,"DOSE_READBACK_TRANSPORT",error)
+    if offline_reference is not None:
+        try:
+            from pathlib import Path
+            from hashlib import sha256
+            graph_path=Path(offline_reference['graph_path'])
+            if sha256(graph_path.read_bytes()).hexdigest()!=offline_reference['graph_sha256']:raise ValueError('EXPLICIT_GRAPH_BINDING_MISMATCH')
+            if precompute_module is None:
+                import importlib.util
+                module_path=r4.ROOT.parent/'SY-ASSET-CONSOLIDATE-01/research_bundle/precompute.py'
+                spec=importlib.util.spec_from_file_location('existing_graph_reference_precompute',module_path);precompute_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(precompute_module)
+            prepared={'messages':[{'role':'system','content':workflow},{'role':'user','content':r4.canonical(graph)}]}
+            request,raw_source_records,seconds=precompute_module.build_match(visit['query'],plan,list(pool['selectable_sources']),context=context,reference_graph=graph_path,offline_index={'path':offline_reference['index_path'],'sha256':offline_reference['index_sha256']},prepared_request=prepared)
+            data=__import__('json').loads(request['messages'][1]['content'])
+            pending_packet=deepcopy(pool['competition_packet'])
+            pending_packet['graph_source_F1_F6']=data['六维方剂证据']
+            for record in data['六维方剂证据']:
+                for dim,bucket in record['F1_F6'].items():
+                    for entry in bucket['evidence']:
+                        candidate={'dimension':dim,**entry}
+                        prior=pending_packet['evidence_index'].get(entry['id'])
+                        if prior is not None and prior!=candidate:raise ValueError('SOURCE_EVIDENCE_ID_COLLISION:'+entry['id'])
+                        pending_packet['evidence_index'][entry['id']]=candidate
+            for record in pending_packet['graph_source_F1_F6']:
+                for bucket in record['F1_F6'].values():
+                    bucket['evidence']=[{'id':entry['id'],'reference_location':'competition_packet.evidence_index'} for entry in bucket['evidence']]
+            pending_packet['graph_source_comparison_index']=data['药物比较来源索引']
+            pending_packet['graph_source_cache_receipt']={**request['offline_index_receipt'],'cpu_wall_s':seconds,'scope':'ADDITIONAL_SOURCE_REFERENCES_NOT_PATIENT_MATCHES'}
+            pool['competition_packet']=pending_packet
+        except (ValueError,TypeError,RuntimeError,OSError,KeyError) as error:save_error(faults,'GRAPH_REFERENCE_PRECOMPUTE',error)
+    r4.save(output/"candidate_pool.json",pool)
+    r4.save(output/"retrieval_summary.json",{"formula_union_count":len(pool["selectable_sources"]),
+        "same_path_intersection":sets.get("same_path_intersection",[]),"native_graph_path_count":len(sets.get("graph_all_paths",[])),
+        "initial_terms":len(initial),"initial_exact_reference_count":len(pool["initial_reference_ids"]),
+        "native_external_searches":online,"elapsed_s":round(time.monotonic()-start,3),
+        "recoverable_faults":faults})
+    return graph,sets,pool,online,workflow
+
+
+def deterministic_check(choice, sources, pool, context=None):
+    main, members, issues=r4.check_final(choice,sources,pool.get("competition_packet",{}),context)
+    if main and not members and choice.get("action") not in {"DEFER","OBSERVE","STOP","URGENT_ASSESSMENT"}:
+        issues.append({"code":"EMPTY_FORMULA_COMPOSITION"})
+    if main and any(term in str(choice.get("reason","")) for term in ("教材原载剂量","教材汤剂剂量")) and (
+        main.get("basis")=="PATH_LITERAL_BASIS_UNCONFIRMED"
+    ):
+        issues.append({"code":"MOTHER_TABLE_AMOUNT_MISATTRIBUTED"})
+    rows=choice.get("initial_decisions") or []
+    marked={formula_key(r["formula"]) for r in rows if isinstance(r,dict) and isinstance(r.get("formula"),str)}
+    expected={formula_key(r["formula"]) for r in pool["initial_candidates"]}
+    editorial={"initial_candidate_model_review_missing":sorted(expected-marked)}
+    return main,members,issues,editorial
+
+
+def execute(visit_key,context,output,resume_plan=False,recover_planning=False,resume_recovered=False,*,arm='A',offline_reference=None,max_repair_calls=1):
+    visit=VISITS[visit_key]
+    out={"visit":visit_key,"route":input_route(visit["independent_anchors"]),"state":"FAILED",
+         "future_outcomes_visible":False}
+    started=time.monotonic()
+    model=r4.FlashModel(output)
+    try:
+        if recover_planning:
+            from shutil import copyfile
+            import flash_model
+            previous=r4.load(output/"status.json")
+            assert visit_key=="V2" and len(previous["calls"])==1 and "TimeoutExpired" in previous["error"]
+            copyfile(output/"status.json",output/"status_first_attempt.json")
+            model.calls[:]=previous["calls"]
+            flash_model.TIMEOUT_S=220
+            plan=planning(visit_key,context,output,model,compact=True)
+            r4.save(output/"stage_a.json",{"state":"RECOVERED_AFTER_FIRST_TRANSPORT_TIMEOUT","route":out["route"],"calls":model.calls})
+            out["transport_recovery"]="SHORTER_PLANNING_REQUEST_LONGER_LOCAL_HOST_TIMEOUT"
+        elif resume_recovered:
+            from shutil import copyfile
+            import flash_model
+            previous=r4.load(output/"stage_a.json")
+            assert visit_key=="V2" and previous["state"]=="RECOVERED_AFTER_FIRST_TRANSPORT_TIMEOUT"
+            assert len(previous["calls"])==2 and not (output/"flash_03").exists()
+            copyfile(output/"status.json",output/"status_first_data_attempt.json")
+            model.calls[:]=previous["calls"]
+            flash_model.TIMEOUT_S=220
+            plan=r4.load(output/"plan.json")
+            out["transport_recovery"]="PRESERVED_RECOVERED_PLAN_AND_REPAIRED_NULL_INGREDIENT_PROJECTION"
+        elif resume_plan:
+            model.calls[:]=r4.load(output/"stage_a.json")["calls"]
+            assert len(model.calls)==1 and model.calls[0]["state"]=="COMPLETED"
+            plan=r4.load(output/"plan.json")
+        else:
+            output.mkdir(exist_ok=False)
+            plan=planning(visit_key,context,output,model,arm=arm) if arm!='A' else planning(visit_key,context,output,model)
+            r4.save(output/"stage_a.json",{"state":"COMPLETED","route":out["route"],"calls":model.calls})
+        # Normalize both fresh and resumed plans without overwriting the original saved response.
+        plan=r4.native_facts().review_semantic_plan(visit["query"],plan)
+        r4.save(output/"plan_semantic_review.json",plan)
+        graph,sets,pool,online,workflow=stage_b(visit,context,plan,output,offline_reference=offline_reference) if offline_reference is not None else stage_b(visit,context,plan,output)
+        sources=pool["selectable_sources"]
+        if not sources:
+            raise ValueError("NO_EXACTLY_READABLE_FORMULA; INITIAL_NAMES_RETAINED")
+        # Worker verifies the unchanged protocol. A recoverable Graph failure still has a frozen workflow.
+        if workflow is None:
+            from case_spec import ASSETS
+            from case_spec import sha
+            protocol=ASSETS/"assets/ADV08-B23-SPEC03/C100_ACTIVE.md"
+            assert sha(protocol)=="fa03fb8a5c5ae20a29acc390bdb16e1b85232d00c77be7464bd3838ba8b592d4"
+            workflow=protocol.read_text(encoding="utf-8")
+        facts=r4.encounter_facts(visit["query"],context,stage_a_plan=locals().get("plan"))
+        task={**facts,"output_contract":NON_PRESCRIBING_OUTPUT_CONTRACT,
+              "initial_candidates":pool["initial_candidates"],"search_candidates":list(sources.values()),
+              "search_transport_notes":pool["retrieval_faults"],"same_path_intersection":sets.get("same_path_intersection",[]),
+              "external":[r4.model_view(r) for r in online],"competition_packet":pool["competition_packet"],
+              "dose_reference_addresses":r4.dose_reference_addresses(pool["competition_packet"]),
+              "source_member_catalog":r4.source_member_catalog(sources),
+              "diagnostic_evidence":pool.get("diagnostic_evidence",{})}
+        raw_payload=r4.canonical(r4.model_safe(task))
+        assert SOURCE_URL not in raw_payload and "眩晕案例一" not in raw_payload
+        messages=[{"role":"system","content":choice_system(workflow, arm=locals().get("arm", "A"))},
+                  {"role":"user","content":raw_payload}]
+        r4.save(output/"choice_input.json",r4.model_safe(task))
+        r4.save(output/"stage_c_messages.json",messages)
+
+        def choose(input_messages,name):
+            raw=model.generate(input_messages,response_format={"type":"json_object"}).content
+            (output/name).write_text(raw,encoding="utf-8")
+            try:
+                choice=r4.parse_choice_response(raw,receipt_path=output/(name+".parse.json"))
+                return (choice,*deterministic_check(choice,sources,pool,context))
+            except (ValueError,KeyError,TypeError,AttributeError):
+                return None,None,[],[{"code":"MALFORMED_OR_INCOMPLETE_CHOICE"}],{}
+
+        choice,main,members,issues,editorial=choose(messages,"choice_raw.txt")
+        if issues and max_repair_calls>0 and len(model.calls)<2+max_repair_calls:
+            r4.save(output/"stage_c_trigger.json",{"issues":issues,"original_choice":choice})
+            compact = {"prior_answer":choice, "issues":issues, "valid_sources":list(sources),
+                       "instruction":"仅修已列问题；保留有源且适用的有限加减，未知不编造，禁止程序改方。保留JSON结构。"}
+            choice,main,members,issues,editorial=choose(
+                [*messages,{"role":"user","content":r4.canonical(compact)}],"targeted_repair_raw.txt")
+        checks={"F1_F6_before_stage_c":pool["competition_packet"].get("status")!="UNAVAILABLE",
+                "clinical_validation":"UNJUDGED","program_modifies_prescription":False}
+        if not checks["F1_F6_before_stage_c"]:
+            issues.append({"code":"F1_F6_PRECOMPUTE_UNAVAILABLE"})
+        if choice:
+            (output/"prescription.txt").write_text(r4.prescription_block(choice),encoding="utf-8")
+        prior=context.get("actual_treatment",[])
+        before=[{"herb":h["herb"]} for record in prior if isinstance(record,dict)
+                for h in record.get("items",[]) if isinstance(h,dict) and isinstance(h.get("herb"),str)]
+        diff={"previous_names":[m["herb"] for m in before],"proposed_names":[m["herb"] for m in members]} if before and members else None
+        checks["dose_source_scopes"]=r4.referenced_dose_scopes(choice,pool["competition_packet"])
+        r4.save(output/"final.json",{"choice":choice,"formula":main,"members":members,"checks":checks,
+                                     "prior_delta":diff,"issues":issues,"editorial":editorial,
+                                     "medical_status":"PENDING_INDEPENDENT_ACCEPTANCE"})
+        out.update(state="PARTIAL_REVIEW" if issues else "ENGINEERING_COMPLETED",
+                   source_backed_formula=main["id"] if main else None,initial_terms=len(pool["initial_candidates"]),
+                   missing_initial_terms=len(editorial.get("initial_candidate_model_review_missing",[])))
+    except Exception as error:
+        out["error"]=f"{type(error).__name__}:{error}"
+    finally:
+        usage=Counter()
+        for call in model.calls:
+            usage.update(call.get("usage",{}))
+        out.update(calls=model.calls,usage=dict(usage),elapsed_s=round(time.monotonic()-started,3))
+        r4.save(output/"status.json",out)
+    return out
+
+
+def prior_context():
+    # No clinician comparator read for V1 before its result is frozen.
+    auth=r4.load(ROOT/"V1/status.json")
+    if auth["state"] not in {"ENGINEERING_COMPLETED","PARTIAL_REVIEW"}:
+        raise ValueError("FIRST_VISIT_NOT_FROZEN")
+    previous=r4.load(ROOT/"comparison_only.json")["V1"]
+    return {"actual_treatment":[{"role":"HISTORICAL_ACTUAL_TREATMENT","visit_role":"PREVIOUS_VISIT",
+              "items":[{"herb":herb,"historical_dose_g_literal":dose} for herb,dose in previous["herbs"]]}],
+            "visit_history":[{"visit_id":"V1","original_input":VISITS["V1"]["query"]}]}
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("visit",choices=["V1","V2"])
+    parser.add_argument("--recover-planning",action="store_true")
+    parser.add_argument("--resume-recovered",action="store_true")
+    args=parser.parse_args()
+    status=execute(args.visit, prior_context() if args.visit=="V2" else {},ROOT/args.visit,
+                   resume_plan=args.visit=="V1",recover_planning=args.recover_planning,resume_recovered=args.resume_recovered)
+    print({"visit":args.visit,"state":status["state"],"model_calls":len(status["calls"]),"error":status.get("error")})
+    raise SystemExit(status["state"]=="FAILED")

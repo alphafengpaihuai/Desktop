@@ -1,0 +1,888 @@
+#!/usr/bin/env python3
+"""Isolated API0 / real-run worker for the R9 candidate runner.
+
+This process is the only place that imports the R9 medical runner modules.
+It never imports the old prototype.ui / prototype.runtime UI chain and it does
+not read or print credentials.  `--preflight` performs imports + SHA/graph/
+workflow checks only (model_calls=0); `--run` executes exactly one call to the
+existing process_case.execute(max_repair_calls=0) inside an explicit
+case_spec.research_graph(binding) context.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+GRAPH_SHA = "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
+WORKFLOW_SHA = "fa03fb8a5c5ae20a29acc390bdb16e1b85232d00c77be7464bd3838ba8b592d4"
+REQUIRED_MODULES = (
+    "case_spec",
+    "process_case",
+    "run_r9_three_arms",
+    "run_simple",
+    "run_study",
+    "stage_a",
+    "flash_model",
+    "runtime",
+    "semantic_retrieval",
+    "core_evidence",
+    "dose_knowledge",
+)
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def atomic_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def redact(value: object, limit: int = 4000) -> str:
+    text = str(value)
+    import re
+
+    text = re.sub(r"sk-[A-Za-z0-9_-]{6,}", "sk-REDACTED", text)
+    text = re.sub(r"(?i)(api[_-]?key|secret|token|password)\s*[=:]\s*\S+", r"\1=REDACTED", text)
+    text = re.sub(r"(?i)Bearer\s+[A-Za-z0-9._-]+", "Bearer REDACTED", text)
+    return text[:limit]
+
+
+def module_identity(name: str) -> dict:
+    module = sys.modules.get(name)
+    if module is None:
+        import importlib
+
+        module = importlib.import_module(name)
+    path = Path(getattr(module, "__file__", "")).resolve()
+    return {"module": name, "file": str(path), "sha256": sha256_file(path)}
+
+
+def load_modules(r9_repo: Path):
+    case_dir = r9_repo / "records/SY-R4-AUTO-REDTEAM-LOOP-02"
+    if not (case_dir / "case_spec.py").is_file() or not (case_dir / "process_case.py").is_file():
+        raise RuntimeError("R9_CASE_SPEC_OR_PROCESS_CASE_MISSING")
+    sys.path.insert(0, str(case_dir))
+    import case_spec  # noqa: F401
+    import process_case  # noqa: F401
+    import run_r9_three_arms as r9  # noqa: F401
+
+    overlay = Path(case_spec.ASSETS) / "runtime_overlay"
+    if not overlay.is_dir():
+        raise RuntimeError("R9_RUNTIME_OVERLAY_MISSING")
+    sys.path.insert(0, str(overlay))
+    import semantic_retrieval  # noqa: F401
+    import core_evidence  # noqa: F401
+    import flash_model  # noqa: F401
+    return case_spec, process_case, r9
+
+
+def binding_and_paths(r9_repo: Path, binding_path: Path, index_path: Path, fixture_path: Path) -> tuple[dict, dict]:
+    binding = json.loads(binding_path.read_text(encoding="utf-8"))
+    if binding.get("scope") != "ISOLATED_RESEARCH_NOT_CURRENT":
+        raise RuntimeError("BINDING_SCOPE_MUST_BE_ISOLATED_RESEARCH_NOT_CURRENT")
+    assets = Path(binding["assets_dir"])
+    graph_path = assets / "candidate.sqlite"
+    workflow_path = Path(binding.get("workflow_path") or assets / "C100_ACTIVE.md")
+    paths = {
+        "binding_path": binding_path,
+        "graph_path": graph_path,
+        "workflow_path": workflow_path,
+        "index_path": index_path,
+        "fixture_path": fixture_path,
+    }
+    for label, path in paths.items():
+        if not Path(path).is_file():
+            raise RuntimeError(f"REQUIRED_FILE_MISSING:{label}:{path}")
+    graph_sha = sha256_file(graph_path)
+    workflow_sha = sha256_file(workflow_path)
+    if graph_sha != GRAPH_SHA:
+        raise RuntimeError(f"GRAPH_SHA_MISMATCH:{graph_sha}")
+    if workflow_sha != WORKFLOW_SHA:
+        raise RuntimeError(f"WORKFLOW_SHA_MISMATCH:{workflow_sha}")
+    return binding, paths
+
+
+def preflight(args) -> dict:
+    r9_repo = Path(args.r9_repo).resolve()
+    binding_path = Path(args.binding).resolve()
+    index_path = Path(args.index).resolve()
+    fixture_path = Path(args.fixture).resolve()
+    case_spec, process_case, r9 = load_modules(r9_repo)
+    # Same bounded transport wait verified in the registered controlled retest.
+    # Changes no model, token budget, prompt, or permitted call count.
+    sys.modules["flash_model"].TIMEOUT_S = 300
+    binding, paths = binding_and_paths(r9_repo, binding_path, index_path, fixture_path)
+    assets_workflow = Path(case_spec.ASSETS) / "assets/ADV08-B23-SPEC03/C100_ACTIVE.md"
+    if not assets_workflow.is_file() or sha256_file(assets_workflow) != WORKFLOW_SHA:
+        raise RuntimeError("CASE_SPEC_ASSETS_WORKFLOW_MISMATCH")
+    if not callable(case_spec.research_graph) or not callable(process_case.execute):
+        raise RuntimeError("R9_ENTRYPOINTS_NOT_CALLABLE")
+    loaded = {name: module_identity(name) for name in REQUIRED_MODULES}
+    files = {}
+    for identity in loaded.values():
+        files[identity["file"]] = identity["sha256"]
+    for label, path in paths.items():
+        files[str(Path(path).resolve())] = sha256_file(path)
+    files[str(assets_workflow.resolve())] = WORKFLOW_SHA
+    return {
+        "scope": "REAL_WORKER_SUBPROCESS_API0",
+        "state": "LOADED_NO_MODEL",
+        "generated_at": now(),
+        "python": sys.executable,
+        "python_version": sys.version.split()[0],
+        "isolated": bool(sys.flags.isolated),
+        "cwd": str(Path.cwd()),
+        "r9_repo": str(r9_repo),
+        "binding_path": str(binding_path),
+        "binding_sha256": sha256_file(binding_path),
+        "binding_scope": binding.get("scope"),
+        "graph_path": str(paths["graph_path"]),
+        "graph_sha256": sha256_file(paths["graph_path"]),
+        "workflow_path": str(paths["workflow_path"]),
+        "workflow_sha256": sha256_file(paths["workflow_path"]),
+        "case_spec_assets_workflow": str(assets_workflow),
+        "index_path": str(paths["index_path"]),
+        "index_sha256": sha256_file(paths["index_path"]),
+        "fixture_path": str(paths["fixture_path"]),
+        "fixture_sha256": sha256_file(paths["fixture_path"]),
+        "loaded_modules": loaded,
+        "files": files,
+        "model_calls": 0,
+        "clinical_request_sent": False,
+        "channels_declared": ["graph", "targeted"],
+        "old_ui_runtime_imported": "ui" in sys.modules or "prototype.ui" in sys.modules,
+        "research_graph_wrapper": "case_spec.research_graph",
+        "execute_entrypoint": "process_case.execute",
+    }
+
+
+def build_v2_context(r9, prior_run_dir: Path, v1_query: str) -> dict:
+    if not prior_run_dir.is_dir():
+        raise RuntimeError("V2_REQUIRES_PRIOR_V1_RUN_DIR")
+    status_path = prior_run_dir / "status.json"
+    if not status_path.is_file():
+        raise RuntimeError("V2_REQUIRES_FROZEN_V1_STATUS")
+    previous = json.loads(status_path.read_text(encoding="utf-8"))
+    if previous.get("state") not in {"ENGINEERING_COMPLETED", "PARTIAL_REVIEW"}:
+        raise RuntimeError("V2_REQUIRES_COMPLETED_OR_PARTIAL_V1")
+    return r9.build_v2_context(prior_run_dir, v1_query)
+
+
+def safe_output_dir(run_dir: Path, output_root: Path | None) -> Path:
+    run_dir = run_dir.resolve()
+    if output_root is not None:
+        root = output_root.resolve()
+        if run_dir == root or root not in run_dir.parents:
+            raise RuntimeError("RUN_DIR_MUST_BE_UNDER_BRIDGE_OUTPUT_ROOT")
+    forbidden_roots = (
+        Path("/Users/fangxuan/Downloads/SY-RT4-20261203/round9_architecture_convergence/candidate_repo"),
+        Path("/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128"),
+    )
+    for forbidden in forbidden_roots:
+        if run_dir == forbidden or forbidden in run_dir.parents:
+            raise RuntimeError("RUN_DIR_MUST_NOT_BE_INSIDE_R9_OR_SHARED_SOURCE")
+    return run_dir
+
+
+def case_preflight(args) -> dict:
+    """Build the first-case inputs without model, retrieval, or writes."""
+    r9_repo = Path(args.r9_repo).resolve()
+    binding_path = Path(args.binding).resolve()
+    index_path = Path(args.index).resolve()
+    fixture_path = Path(args.fixture).resolve()
+    case_spec, _process_case, r9 = load_modules(r9_repo)
+    binding, paths = binding_and_paths(r9_repo, binding_path, index_path, fixture_path)
+    offline_reference = r9.build_offline_reference(binding, paths["index_path"])
+    rows = r9.load_fixture_cases(paths["fixture_path"], [args.case_code])
+    if len(rows) != 1:
+        raise RuntimeError(f"CASE_NOT_FOUND_IN_FROZEN_FIXTURE:{args.case_code}")
+    case = rows[0]
+    visits = []
+    for visit_num in (1, 2):
+        entry = r9.build_visit_entry(case, visit_num)
+        visits.append(
+            {
+                "visit": visit_num,
+                "route": case_spec.input_route(entry["independent_anchors"]),
+                "query_chars": len(entry["query"]),
+                "query_sha256": hashlib.sha256(entry["query"].encode("utf-8")).hexdigest(),
+                "anchor_count": len(entry["independent_anchors"]),
+                "exclude_case_ids": entry.get("exclude_case_ids") or [],
+            }
+        )
+    return {
+        "scope": "REAL_WORKER_SUBPROCESS_CASE_PREPFLIGHT",
+        "state": "CASE_ASSEMBLED_NO_MODEL",
+        "generated_at": now(),
+        "case_code": args.case_code,
+        "visits_available": [v.get("visit") for v in case.get("visits", [])],
+        "category": case.get("category"),
+        "visits": visits,
+        "offline_reference": {
+            "graph_path": offline_reference["graph_path"],
+            "graph_sha256": offline_reference["graph_sha256"],
+            "index_path": offline_reference["index_path"],
+            "index_sha256": offline_reference["index_sha256"],
+        },
+        "model_calls": 0,
+        "clinical_request_sent": False,
+        "ui_query_used_clinically": False,
+    }
+
+
+def _api0_fake_profile(query: str) -> dict:
+    """Deterministic query-dependent fake profile for API0 boundary tests ONLY."""
+    q = str(query or "")
+    q_hash = hashlib.sha256(q.encode("utf-8")).hexdigest()[:8]
+    if any(tok in q for tok in ("痛风", "尿酸", "关节", "红肿")):
+        return {
+            "disease": "痛风性关节炎",
+            "pattern": "湿热痹阻证",
+            "formula": "四妙散",
+            "path_id": f"API0_FAKE_PATH_GOUT_{q_hash}",
+            "herbs": [("苍术", "12g", 12), ("黄柏", "12g", 12), ("薏苡仁", "30g", 30), ("川牛膝", "12g", 12)],
+            "refinements": [
+                {
+                    "id": "R1",
+                    "label": "近期血尿酸数值及最近一次检测时间？",
+                    "state": "unknown",
+                    "options": ["已测偏高", "已测正常", "未测"],
+                    "selected": None,
+                },
+                {
+                    "id": "R2",
+                    "label": "受累关节是否红肿灼热或伴发热？",
+                    "state": "unknown",
+                    "options": ["有红肿发热", "无红肿发热", "未知"],
+                    "selected": None,
+                },
+            ],
+        }
+    if any(tok in q for tok in ("失眠", "不寐", "心悸", "多梦")):
+        return {
+            "disease": "不寐",
+            "pattern": "心脾两虚证",
+            "formula": "归脾汤",
+            "path_id": f"API0_FAKE_PATH_INSOMNIA_{q_hash}",
+            "herbs": [("黄芪", "15g", 15), ("党参", "12g", 12), ("白术", "10g", 10), ("酸枣仁", "15g", 15)],
+            "refinements": [
+                {
+                    "id": "R1",
+                    "label": "以入睡困难为主还是早醒易醒为主？",
+                    "state": "unknown",
+                    "options": ["入睡困难", "易醒早醒", "两者均有"],
+                    "selected": None,
+                },
+                {
+                    "id": "R2",
+                    "label": "是否正在服用镇静催眠或抗焦虑药物？",
+                    "state": "unknown",
+                    "options": ["正在服用", "未服用", "未知"],
+                    "selected": None,
+                },
+            ],
+        }
+    return {
+        "disease": "咳嗽" if any(tok in q for tok in ("咳", "喘", "哮", "痰")) else "临床待辨病证",
+        "pattern": "痰热壅肺证" if any(tok in q for tok in ("咳", "喘", "哮", "痰")) else "证型待进一步核实",
+        "formula": "麻杏石甘汤" if any(tok in q for tok in ("咳", "喘", "哮", "痰")) else "四君子汤",
+        "path_id": f"API0_FAKE_PATH_GEN_{q_hash}",
+        "herbs": [("炙麻黄", "6g", 6), ("苦杏仁", "9g", 9), ("生石膏", "30g", 30), ("生甘草", "6g", 6)]
+        if any(tok in q for tok in ("咳", "喘", "哮", "痰"))
+        else [("党参", "12g", 12), ("白术", "10g", 10), ("茯苓", "12g", 12), ("炙甘草", "6g", 6)],
+        "refinements": [
+            {
+                "id": "R1",
+                "label": "症状持续多久及夜间是否加重？",
+                "state": "unknown",
+                "options": ["夜间加重", "无明显昼夜差异", "未知"],
+                "selected": None,
+            },
+            {
+                "id": "R2",
+                "label": "有无药物过敏史及当前实际服用药物？",
+                "state": "unknown",
+                "options": ["有过敏史", "无过敏史", "未知"],
+                "selected": None,
+            },
+        ],
+    }
+
+
+def _run_execute_with_optional_api0_fake(
+    case_spec,
+    process_case,
+    r4,
+    binding: dict,
+    vkey: str,
+    visit_entry: dict,
+    context: dict,
+    run_dir: Path,
+    offline_reference: dict | None,
+    api0_fake: bool,
+) -> dict:
+    if not api0_fake:
+        with case_spec.research_graph(binding):
+            return process_case.execute(
+                vkey,
+                context,
+                run_dir,
+                arm="A",
+                offline_reference=offline_reference,
+                max_repair_calls=0,
+            )
+
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    profile = _api0_fake_profile(visit_entry["query"])
+    path_id = profile["path_id"]
+    formula_name = profile["formula"]
+    disease_name = profile["disease"]
+    pattern_name = profile["pattern"]
+    herbs = profile["herbs"]
+
+    class _Api0FakeFlashModel:
+        def __init__(self, _output):
+            self.calls = []
+
+        def generate(self, messages, response_format=None):
+            call_num = len(self.calls) + 1
+            self.calls.append(
+                {
+                    "call": call_num,
+                    "state": "COMPLETED",
+                    "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+                    "wall_s": 0.001,
+                    "api0_fake": True,
+                }
+            )
+            if call_num == 1:
+                plan = {
+                    "api0_fake_executor": True,
+                    "clinical_facts": [
+                        {
+                            "id": "S1",
+                            "text": visit_entry["query"][:200],
+                            "origin": "current_input",
+                            "state": "reported",
+                        }
+                    ],
+                    "treatment_goals": [
+                        {
+                            "id": "G1",
+                            "goal": f"评估并处理{disease_name}主要表现",
+                            "state": "ACTIVE",
+                            "origin": "model_semantic_plan",
+                            "fact_ids": ["S1"],
+                        }
+                    ],
+                    "modern_medical_analysis": {
+                        "etiologic_differentials": [{"disease": disease_name, "state": "provisional"}],
+                        "dangerous_differentials": [],
+                    },
+                    "western_differentials": [
+                        {
+                            "disease": disease_name,
+                            "supporting_facts": ["S1"],
+                            "counter_or_unknown": ["API0 fake boundary test: not real clinical assessment"],
+                            "decision_changing_tests": ["面诊及必要辅助检查"],
+                            "priority": "moderate",
+                            "state": "provisional",
+                        }
+                    ],
+                    "fewer_hypotheses_reason": "API0_FAKE_BOUNDARY_TEST_SINGLE_HYPOTHESIS",
+                    "hypotheses": [
+                        {
+                            "disease": disease_name,
+                            "state": "provisional",
+                            "pattern_terms": [pattern_name],
+                            "formula_terms": [formula_name],
+                            "formula_hypotheses": [
+                                {"name": formula_name, "ingredients": [h[0] for h in herbs]}
+                            ],
+                            "goal_ids": ["G1"],
+                            "symptom_terms": [visit_entry["query"][:40]],
+                            "evidence": [{"id": "S1", "text": visit_entry["query"][:120], "origin": "current_input"}],
+                        }
+                    ],
+                    "external_queries": [],
+                }
+                return SimpleNamespace(content=json.dumps(plan, ensure_ascii=False))
+
+            choice = {
+                "api0_fake_executor": True,
+                "not_real_medical_output": True,
+                "action": "KEEP",
+                "main_ref": path_id,
+                "reason": f"API0_FAKE_STAGE_C({disease_name}/{formula_name}): 仅用于工程边界测试，非真实医学输出。",
+                "initial_decisions": [
+                    {
+                        "formula": formula_name,
+                        "ref": path_id,
+                        "decision": "SELECT_AS_MAIN_REFERENCE",
+                        "reason": "API0 fake boundary test",
+                    }
+                ],
+                "competitors": [],
+                "target_decisions": [
+                    {
+                        "id": "G1",
+                        "state": "ACTIVE",
+                        "action": "KEEP",
+                        "reason": "API0 fake boundary test",
+                    }
+                ],
+                "adjustments": [],
+                "clinical_execution_conditions": [
+                    "API0 fake boundary test only; not real medical output; clinician verification required."
+                ],
+                "final_prescription": {
+                    "disease": f"{disease_name}（API0模拟测试，非真实诊断）",
+                    "syndrome": pattern_name,
+                    "formula": formula_name,
+                    "members": [
+                        {
+                            "herb": h_name,
+                            "preparation": "生",
+                            "source_amount": h_dose,
+                            "modern_range": None,
+                            "proposed_g": h_num,
+                            "unit": "g",
+                            "dose_ref": None,
+                            "patient_verified": False,
+                        }
+                        for h_name, h_dose, h_num in herbs
+                    ],
+                    "administration": "API0模拟测试占位服法，非真实医嘱。",
+                    "course_doses": None,
+                    "course_reason": "API0模拟测试，不设真实疗程。",
+                    "review": "API0模拟测试，须医师独立评估。",
+                    "removal_reasons": [],
+                    "fifth_herb_reason": None,
+                    "changed_mechanism": False,
+                },
+                "risk_or_followup": {"followup": "API0模拟测试，非真实随访建议。"},
+                "refinement_options": profile["refinements"],
+            }
+            return SimpleNamespace(content=json.dumps(choice, ensure_ascii=False))
+
+    class _Api0FakeHost:
+        def __init__(self, visit, ctx):
+            self.visit = visit
+            self.ctx = ctx
+            self.opened = {
+                "plan_request": {
+                    "messages": [
+                        {"role": "system", "content": "API0_FAKE_STAGE_A_SYSTEM"},
+                        {
+                            "role": "user",
+                            "content": json.dumps(
+                                {"current_input": visit["query"], "caller_context": ctx, "api0_fake": True},
+                                ensure_ascii=False,
+                            ),
+                        },
+                    ]
+                }
+            }
+
+        def request(self, op=None, plan=None, name=None, arguments=None):
+            if op == "prepare_match":
+                payload = {
+                    "packet_id": f"api0_fake_packet_{path_id}",
+                    "api0_fake_graph": True,
+                    "navigation": {
+                        "groups": [
+                            {
+                                "disease_name": disease_name,
+                                "compiled_navigation": {
+                                    "matches": {path_id: {"pattern_hits": [pattern_name]}}
+                                },
+                            }
+                        ]
+                    },
+                    "path_cards": [
+                        {
+                            "id": path_id,
+                            "formula": formula_name,
+                            "disease": disease_name,
+                            "pattern": pattern_name,
+                            "scope": "UNRESTRICTED_SOURCE_REFERENCE",
+                            "source_status": "API0_FAKE_SOURCE",
+                            "ingredients": [h[0] for h in herbs],
+                            "preferred": True,
+                        }
+                    ],
+                    "formula_cards": [],
+                    "catalog_ids": {"path": [path_id], "formula": [], "pathology": []},
+                    "source_cards": [],
+                    "caller_context": self.ctx,
+                }
+                return {
+                    "messages": [
+                        {"role": "system", "content": "API0_FAKE_WORKFLOW_PROMPT"},
+                        {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+                    ]
+                }
+            if op == "dispatch" and name == "read_evidence":
+                kind = (arguments or {}).get("kind")
+                ids = (arguments or {}).get("ids") or []
+                if kind == "path":
+                    records = {
+                        pid: {
+                            "方剂": formula_name,
+                            "病名": disease_name,
+                            "证型": pattern_name,
+                            "范围": "UNRESTRICTED_SOURCE_REFERENCE",
+                            "适用证候": f"API0_FAKE_CONDITION:{disease_name}/{pattern_name}",
+                            "反证或不适用": "",
+                            "风险提示": ["API0_FAKE_GRAPH_NOT_REAL_CLINICAL_DATA"],
+                            "来源": "API0_FAKE_GRAPH_SOURCE",
+                            "组成状态": "API0_FAKE_SOURCE",
+                            "原组成全文": "、".join(f"{h[0]}{h[1]}" for h in herbs),
+                            "原载组成": [{"herb": h[0], "source_dose": h[1], "preparation": "生"} for h in herbs],
+                        }
+                        for pid in ids
+                        if pid == path_id
+                    }
+                    return {"kind": "path", "records": records, "missing": []}
+                return {"kind": kind or "formula", "records": {}, "missing": []}
+            if op == "dispatch" and name == "lookup_dose_reference":
+                return {
+                    "dose_knowledge": {
+                        "formula_usage_references": {},
+                        "herb_dose_references": {},
+                        "sources": {},
+                        "api0_fake": True,
+                    }
+                }
+            return {}
+
+    @contextmanager
+    def _fake_worker(visit, ctx, _output):
+        yield _Api0FakeHost(visit, ctx)
+
+    def _fake_competition_packet(plan, sources, facts, **_kwargs):
+        return {
+            "facts": facts,
+            "frozen_hypotheses": plan,
+            "source_candidates": sources,
+            "six_dimension_records": [],
+            "evidence_index": {},
+            "status": "API0_FAKE_BOUNDARY",
+            "api0_fake": True,
+        }
+
+    orig_flash = r4.FlashModel
+    orig_search = r4.source_search
+    orig_comp = r4.competition_packet
+    orig_cs_worker = case_spec.worker
+    orig_pc_worker = process_case.worker
+    try:
+        r4.FlashModel = _Api0FakeFlashModel
+        r4.source_search = lambda obj: {"query": obj, "results": [], "api0_fake": True}
+        r4.competition_packet = _fake_competition_packet
+        case_spec.worker = _fake_worker
+        process_case.worker = _fake_worker
+        with case_spec.research_graph(binding):
+            return process_case.execute(
+                vkey,
+                context,
+                run_dir,
+                arm="A",
+                offline_reference=None,
+                max_repair_calls=0,
+            )
+    finally:
+        r4.FlashModel = orig_flash
+        r4.source_search = orig_search
+        r4.competition_packet = orig_comp
+        case_spec.worker = orig_cs_worker
+        process_case.worker = orig_pc_worker
+
+
+def run_once(args, job: dict) -> dict:
+    r9_repo = Path(args.r9_repo).resolve()
+    binding_path = Path(args.binding).resolve()
+    index_path = Path(args.index).resolve()
+    fixture_path = Path(args.fixture).resolve()
+    output_root = Path(job["output_root"]).resolve() if job.get("output_root") else None
+    run_dir = safe_output_dir(Path(job["run_dir"]), output_root)
+    result_path = Path(job["result_path"]).resolve()
+    query_mode = str(job.get("query_mode") or "free_case")
+    if query_mode not in ("free_case", "fixture"):
+        raise RuntimeError(f"INVALID_QUERY_MODE:{query_mode}")
+    api0_fake = bool(getattr(args, "api0_fake_executor", False) and job.get("api0_fake_executor") is True)
+    if int(job.get("max_repair_calls", -1)) != 0:
+        raise RuntimeError("MAX_REPAIR_CALLS_MUST_BE_ZERO")
+    if job.get("arm") not in (None, "A"):
+        raise RuntimeError("ONLY_ARM_A_IS_ALLOWED_IN_UI_BRIDGE")
+
+    case_spec, process_case, r9 = load_modules(r9_repo)
+    # Same bounded transport wait verified in the registered controlled retest.
+    # Changes no model, token budget, prompt, or permitted call count.
+    sys.modules["flash_model"].TIMEOUT_S = 300
+    binding, paths = binding_and_paths(r9_repo, binding_path, index_path, fixture_path)
+    offline_reference = r9.build_offline_reference(binding, paths["index_path"])
+
+    if query_mode == "fixture":
+        case_code = str(job.get("case_code") or "")
+        visit_num = int(job.get("visit") or 1)
+        if not case_code or visit_num not in (1, 2):
+            raise RuntimeError("INVALID_CASE_CODE_OR_VISIT")
+        cases = r9.load_fixture_cases(paths["fixture_path"], [case_code])
+        if len(cases) != 1:
+            raise RuntimeError(f"CASE_NOT_FOUND_IN_FROZEN_FIXTURE:{case_code}")
+        case = cases[0]
+        visit_entry = r9.build_visit_entry(case, visit_num)
+        vkey = f"{case_code}_V{visit_num}"
+        if visit_num == 2:
+            prior_run_dir = Path(job["prior_run_dir"]).resolve()
+            v1_query = r9.build_visit_entry(case, 1)["query"]
+            context = build_v2_context(r9, prior_run_dir, v1_query)
+        else:
+            context = {}
+        ui_query_used_clinically = False
+    else:
+        clinical_query = str(job.get("clinical_query") or job.get("query") or "").strip()
+        if not clinical_query:
+            raise RuntimeError("FREE_CASE_QUERY_REQUIRED")
+        visit_num = int(job.get("visit") or 1)
+        if visit_num < 1:
+            raise RuntimeError("INVALID_VISIT_NUMBER")
+        case_code = "FREE_CASE"
+        visit_entry = {
+            "query": clinical_query,
+            "independent_anchors": ("自由病例输入", f"第{visit_num}轮", "临床问诊"),
+            "exclude_case_ids": [],
+        }
+        sid_prefix = str(job.get("session_id") or "anon")[:8]
+        rid_prefix = str(job.get("run_id") or "run")[:8]
+        vkey = f"FREE_{sid_prefix}_V{visit_num}_{rid_prefix}"
+        context = job.get("clinical_context") if isinstance(job.get("clinical_context"), dict) else {}
+        ui_query_used_clinically = True
+
+    case_spec.VISITS[vkey] = visit_entry
+    process_case.VISITS[vkey] = visit_entry
+
+    if run_dir.exists():
+        raise RuntimeError("RUN_DIR_MUST_BE_NEW")
+    run_dir.parent.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    status = _run_execute_with_optional_api0_fake(
+        case_spec=case_spec,
+        process_case=process_case,
+        r4=case_spec.r4,
+        binding=binding,
+        vkey=vkey,
+        visit_entry=visit_entry,
+        context=context,
+        run_dir=run_dir,
+        offline_reference=offline_reference,
+        api0_fake=api0_fake,
+    )
+    elapsed = round(time.monotonic() - started, 3)
+    calls = list(status.get("calls") or [])
+    if len(calls) > 2:
+        status = dict(status)
+        status["state"] = "FAILED"
+        status["error"] = "MAIN_CALL_BUDGET_EXCEEDED"
+    if (run_dir / "targeted_repair_raw.txt").exists():
+        status = dict(status)
+        status["state"] = "FAILED"
+        status["error"] = "UNEXPECTED_REPAIR_CALL_WITH_MAX_REPAIR_CALLS_ZERO"
+
+    final = {}
+    final_path = run_dir / "final.json"
+    if final_path.is_file():
+        try:
+            final = json.loads(final_path.read_text(encoding="utf-8"))
+        except ValueError:
+            final = {}
+    choice_obj = final.get("choice") if isinstance(final.get("choice"), dict) else {}
+    raw_refinements = choice_obj.get("refinement_options")
+    stage_c_refinement_options = (
+        [opt for opt in raw_refinements if isinstance(opt, (dict, str))]
+        if isinstance(raw_refinements, list)
+        else []
+    )
+    prescription_path = run_dir / "prescription.txt"
+    choice_raw_path = run_dir / "choice_raw.txt"
+    answer_text = ""
+    if prescription_path.is_file():
+        answer_text = prescription_path.read_text(encoding="utf-8").strip()
+    if not answer_text and choice_raw_path.is_file():
+        answer_text = choice_raw_path.read_text(encoding="utf-8").strip()
+    if not answer_text:
+        answer_text = "（运行未产生可显示的最终文本；请查看运行目录中的原始输出与状态。）"
+
+    stage_a_raw_path = run_dir / "native_plan.txt"
+    if not stage_a_raw_path.is_file():
+        stage_a_raw_path = run_dir / "stage_a.json"
+    stage_c_input_path = run_dir / "choice_input.json"
+    retrieval_summary_path = run_dir / "retrieval_summary.json"
+    retrieval_summary = {}
+    if retrieval_summary_path.is_file():
+        try:
+            retrieval_summary = json.loads(retrieval_summary_path.read_text(encoding="utf-8"))
+        except ValueError:
+            retrieval_summary = {}
+
+    def artifact(path: Path) -> dict:
+        if not path.is_file():
+            return {"path": str(path), "exists": False, "sha256": None}
+        return {"path": str(path), "exists": True, "sha256": sha256_file(path)}
+
+    receipt = {
+        "receipt": "SY-UI-REAL-BRIDGE-RUN",
+        "generated_at": now(),
+        "run_id": job.get("run_id"),
+        "conversation_id": job.get("session_id"),
+        "query_mode": query_mode,
+        "case_code": case_code,
+        "visit": visit_num,
+        "visit_key": vkey,
+        "arm": "A",
+        "max_repair_calls": 0,
+        "api0_fake_executor": api0_fake,
+        "real_model": not api0_fake,
+        "real_graph": not api0_fake,
+        "not_real_medical_output": api0_fake,
+        "ui_query_sha256": hashlib.sha256(str(job.get("query") or "").encode("utf-8")).hexdigest(),
+        "clinical_query_sha256": hashlib.sha256(str(visit_entry["query"]).encode("utf-8")).hexdigest(),
+        "ui_query_used_clinically": ui_query_used_clinically,
+        "context_keys": sorted(context.keys()),
+        "future_outcomes_visible": bool(status.get("future_outcomes_visible")),
+        "stage_c_refinement_options_count": len(stage_c_refinement_options),
+        "binding": {
+            "path": str(paths["binding_path"]),
+            "sha256": sha256_file(paths["binding_path"]),
+            "scope": binding.get("scope"),
+            "graph_sha256": binding.get("graph_sha256"),
+            "workflow_sha256": binding.get("workflow_sha256"),
+            "assets_dir": binding.get("assets_dir"),
+        },
+        "graph": {"path": str(paths["graph_path"]), "sha256": sha256_file(paths["graph_path"])},
+        "workflow": {"path": str(paths["workflow_path"]), "sha256": sha256_file(paths["workflow_path"])},
+        "state": status.get("state"),
+        "error": status.get("error"),
+        "route": status.get("route"),
+        "source_backed_formula": status.get("source_backed_formula"),
+        "missing_initial_terms": status.get("missing_initial_terms"),
+        "main_calls": len(calls),
+        "calls": [
+            {
+                "call": c.get("call"),
+                "state": c.get("state"),
+                "usage": c.get("usage"),
+                "wall_s": c.get("wall_s"),
+                "native_steps": c.get("native_steps"),
+                "error": c.get("error"),
+                "api0_fake": bool(c.get("api0_fake")),
+            }
+            for c in calls
+            if isinstance(c, dict)
+        ],
+        "usage": status.get("usage"),
+        "elapsed_s": status.get("elapsed_s", elapsed),
+        "medical_acceptance": False,
+        "medical_status": "API0_FAKE_NOT_REAL_MEDICAL" if api0_fake else (final.get("medical_status") or "PENDING_INDEPENDENT_ACCEPTANCE"),
+        "partial_review": status.get("state") == "PARTIAL_REVIEW",
+        "issues": final.get("issues") or [],
+        "editorial": final.get("editorial") or {},
+        "artifacts": {
+            "stage_a_raw": artifact(stage_a_raw_path),
+            "stage_a_messages": artifact(run_dir / "stage_a_messages.json"),
+            "graph_retrieval_summary": artifact(retrieval_summary_path),
+            "candidate_pool": artifact(run_dir / "candidate_pool.json"),
+            "stage_c_input": artifact(stage_c_input_path),
+            "stage_c_messages": artifact(run_dir / "stage_c_messages.json"),
+            "final_raw_output": artifact(choice_raw_path),
+            "final_json": artifact(final_path),
+            "prescription": artifact(prescription_path),
+            "status": artifact(run_dir / "status.json"),
+        },
+        "graph_recall": {
+            "formula_union_count": retrieval_summary.get("formula_union_count"),
+            "same_path_intersection": retrieval_summary.get("same_path_intersection"),
+            "native_graph_path_count": retrieval_summary.get("native_graph_path_count"),
+            "initial_terms": retrieval_summary.get("initial_terms"),
+            "initial_exact_reference_count": retrieval_summary.get("initial_exact_reference_count"),
+            "native_external_searches": retrieval_summary.get("native_external_searches"),
+            "recoverable_faults": retrieval_summary.get("recoverable_faults"),
+            "summary_path": str(retrieval_summary_path),
+        },
+        "loaded_modules": {name: module_identity(name) for name in REQUIRED_MODULES},
+    }
+    atomic_json(run_dir / "BRIDGE_RUN_RECEIPT.json", receipt)
+    result = {
+        "state": status.get("state"),
+        "error": status.get("error"),
+        "answer_text": answer_text,
+        "final": final,
+        "stage_c_refinement_options": stage_c_refinement_options,
+        "receipt": receipt,
+        "run_dir": str(run_dir),
+        "result_path": str(result_path),
+    }
+    atomic_json(result_path, result)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="R9 isolated real bridge worker")
+    parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--case-preflight", action="store_true")
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--api0-fake-executor", action="store_true", help="API0 offline boundary test fake model/graph only")
+    parser.add_argument("--r9-repo", required=True)
+    parser.add_argument("--binding", required=True)
+    parser.add_argument("--index", required=True)
+    parser.add_argument("--fixture", required=True)
+    parser.add_argument("--case-code", default="RT02-01")
+    args = parser.parse_args()
+    try:
+        if args.preflight:
+            print(json.dumps(preflight(args), ensure_ascii=False), flush=True)
+            return 0
+        if args.case_preflight:
+            print(json.dumps(case_preflight(args), ensure_ascii=False), flush=True)
+            return 0
+        if args.run:
+            job = json.loads(sys.stdin.read() or "{}")
+            result = run_once(args, job)
+            print(json.dumps({"state": result.get("state"), "run_dir": result.get("run_dir")}, ensure_ascii=False), flush=True)
+            return 0 if result.get("state") != "FAILED" else 1
+        raise RuntimeError("CHOOSE_PREFLIGHT_OR_RUN")
+    except Exception as error:  # noqa: BLE001 - preserve first error, never fake success
+        payload = {
+            "state": "FAILED",
+            "error": f"{type(error).__name__}:{redact(error, 600)}",
+            "traceback_tail": redact(traceback.format_exc().splitlines()[-4:], 1200),
+            "generated_at": now(),
+            "model_calls": 0,
+            "clinical_request_sent": False,
+        }
+        print(json.dumps(payload, ensure_ascii=False), flush=True)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

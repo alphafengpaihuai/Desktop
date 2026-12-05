@@ -1,0 +1,15 @@
+PASS  合法计划
+PASS  无自带病名（允许空数组）
+PASS  条件候选保留（变应性，无事实支持）
+PASS  明确未知作反对（程序不判医学语义）
+PASS  缺 diagnosis_inputs
+PASS  name_raw 为空
+PASS  来源枚举非法
+PASS  fact_ids 为空
+PASS  fact_ids 不存在
+PASS  name_raw 非原文（改写）
+PASS  引用事实文本非原文
+PASS  缺 oppose 字段
+PASS  已确立但无支持事实
+{"total": 13, "failed": 0}
+exit=0

@@ -1,0 +1,1254 @@
+diff --git a/rspack.config.ts b/rspack.config.ts
+index 33d8655..7e9c6ae 100644
+--- a/rspack.config.ts
++++ b/rspack.config.ts
+@@ -107,7 +107,7 @@ export const createConfig = ({
+           // 不在候选前端保存密钥，也不放宽守一生产 CORS。
+           proxy: [
+             {
+-              context: ['/query', '/conversations', '/suggestions', '/related-cases', '/status'],
++              context: ['/query', '/conversations', '/suggestions', '/related-cases', '/status', '/vision'],
+               target,
+               changeOrigin: true,
+               headers: { Origin: target },
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index d204c0f..0da4eff 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect } from 'react'
++import { useEffect, useRef } from 'react'
+ import { useTranslate } from '../i18n/index.js'
+ import { useSettings } from '../services/settings.js'
+ import { useIsMobile, useMobileViewport, usePreventPageScroll } from './viewport.js'
+@@ -73,6 +73,30 @@ export const App = () => {
+     ensureApiKey()
+   }, [])
+ 
++  // 会话 id 写进 URL：刷新后回到原会话，而不是掉回新对话
++  // 先记住初始 ?s=，避免下面写 URL 的 effect 抢先把参数抹掉
++  const wantedSession = useRef(new URLSearchParams(window.location.search).get('s'))
++  const sessionCount = useChatStore((state) => state.sessions.length)
++
++  useEffect(() => {
++    if (!ready || activeId || !wantedSession.current) {
++      return
++    }
++    selectSession(wantedSession.current)
++  }, [ready, activeId, sessionCount])
++
++  useEffect(() => {
++    if (!ready) {
++      return
++    }
++    // 还没恢复出 activeId 时不要抢先抹掉 ?s，否则刷新后必然掉回新对话
++    if (!activeId && wantedSession.current) {
++      return
++    }
++    const url = activeId ? `${window.location.pathname}?s=${activeId}` : window.location.pathname
++    window.history.replaceState(null, '', url)
++  }, [ready, activeId])
++
+   return (
+     <>
+       <div ref={frameRef} className={styles.frame}>
+diff --git a/src/app/global.css b/src/app/global.css
+index e2074d6..4a76efd 100644
+--- a/src/app/global.css
++++ b/src/app/global.css
+@@ -282,3 +282,20 @@ body.shouyi-clinical.dark {
+   line-height: 1.9;
+   white-space: pre-wrap;
+ }
++
++/* 不主动追问：结论下方只给一个可点入口 */
++.consultation-open {
++  padding: 0;
++  border: 0;
++  background: transparent;
++  color: var(--clinical-muted);
++  font-size: 13px;
++  text-decoration: underline;
++  text-underline-offset: 3px;
++  cursor: pointer;
++}
++
++.consultation-open:disabled {
++  opacity: 0.5;
++  cursor: default;
++}
+diff --git a/src/components/chatInput/ChatInput.tsx b/src/components/chatInput/ChatInput.tsx
+index 1a47040..56f9038 100644
+--- a/src/components/chatInput/ChatInput.tsx
++++ b/src/components/chatInput/ChatInput.tsx
+@@ -10,6 +10,7 @@ import {
+ import { setSearch, setThinking, useSettings } from '../../services/settings.js'
+ import { useIsMobile } from '../../app/viewport.js'
+ import { sendMessage, stopReply, useChatStore } from '../../services/chat/store.js'
++import { useRefinement } from '../../services/chat/refinement.js'
+ import {
+   addDraftFiles,
+   EMPTY_DRAFT,
+@@ -362,13 +363,29 @@ export const SupplementaryQuestions = ({
+     }>
+   >([])
+   const [error, setError] = useState(false)
++  // 补问栏与答案同时出现：不设门槛，不制造摩擦
++  const [open, setOpen] = useState(true)
++  // 本轮 run 自带的 refinement_options 优先，没有再退回通用补问
++  const runOptions = useRefinement((state) => state.map[sessionId])
++  const runRows = (runOptions ?? [])
++    .filter((item) => item && typeof item.label === 'string' && item.label)
++    .map((item, index) => ({
++      id: `run-${item.id ?? index}`,
++      label: String(item.label),
++      // 勾选即确认为事实，走既有"确认补充→追加问诊补充→重发"链路；
++      // 不勾选就不提交，不当作 0 或阴性。
++      input_type: 'choice' as const,
++      source: 'run_refinement',
++      assertion: String(item.label),
++    }))
+   const remoteId = useChatStore((state) => state.sessionCache[sessionId]?.remoteId)
+   const draft = useDrafts((state) => state.drafts.get(sessionId) ?? EMPTY_DRAFT)
+   const selected = draft.consultation ?? {}
+   const optionKey = (id: string) => answerId + ':' + id
+-  const chosen = questions.filter((row) => selected[optionKey(row.id)])
++  const effectiveQuestions: typeof questions = runRows.length ? runRows : questions
++  const chosen = effectiveQuestions.filter((row) => selected[optionKey(row.id)])
+   useEffect(() => {
+-    if (!remoteId) {
++    if (!remoteId || runRows.length) {
+       return
+     }
+     const controller = new AbortController()
+@@ -402,28 +419,42 @@ export const SupplementaryQuestions = ({
+         }
+       })
+     return () => controller.abort()
+-  }, [remoteId, answerId])
++  }, [remoteId, answerId, runRows.length])
+   if (!remoteId) {
+     return null
+   }
++  if (!open) {
++    return (
++      <section className="consultation-panel" data-answer-id={answerId}>
++        <button
++          type="button"
++          className="consultation-open"
++          disabled={disabled}
++          onClick={() => setOpen(true)}
++        >
++          补充信息（可选{questions.length ? ` · ${questions.length} 条` : ''}）
++        </button>
++      </section>
++    )
++  }
+   return (
+     <section className="consultation-panel" aria-label="回答后的补充问诊" data-answer-id={answerId}>
+       <h4>补充病情（可多选）</h4>
+       {error ? (
+         <p role="status">补问暂不可用，可在下方继续补充病情。</p>
+-      ) : questions.length === 0 ? (
++      ) : effectiveQuestions.length === 0 ? (
+         <p role="status">正在读取本轮补问…</p>
+       ) : (
+         <>
+           <p className="consultation-origin">
+-            {questions.every(
++            {effectiveQuestions.every(
+               (row) => row.source === 'stage_c_refinement_options' && row.is_fallback !== true
+             )
+               ? '本轮分析建议补充，未选择表示未知。'
+               : '通用补问参考（非本轮模型生成），按实际情况补充。'}
+           </p>
+           <div className="consultation-options">
+-            {questions.map((row) =>
++            {effectiveQuestions.map((row) =>
+               row.input_type === 'text' ? (
+                 <button
+                   type="button"
+@@ -482,7 +513,7 @@ export const SupplementaryQuestions = ({
+               )
+               if (ensureApiKey() && sendMessage(sessionId)) {
+                 stopReadAloud()
+-                const confirmedKeys = new Set(questions.map((row) => optionKey(row.id)))
++                const confirmedKeys = new Set(effectiveQuestions.map((row) => optionKey(row.id)))
+                 const retained = Object.fromEntries(
+                   Object.entries(getDraft(sessionId).consultation ?? {}).filter(
+                     ([key]) => !confirmedKeys.has(key)
+diff --git a/src/components/messages/AssistantMessage.module.css b/src/components/messages/AssistantMessage.module.css
+index b620d69..c14c768 100644
+--- a/src/components/messages/AssistantMessage.module.css
++++ b/src/components/messages/AssistantMessage.module.css
+@@ -137,3 +137,119 @@
+     --search-row-site-logo-color: var(--dsw-alias-interactive-bg-hover);
+   }
+ }
++
++.runReceipt {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px;
++  margin-top: 12px;
++  padding-top: 8px;
++  border-top: 1px dashed var(--clinical-border, #dedede);
++  font-size: 12px;
++  color: var(--clinical-muted, #626262);
++}
++
++.runReceiptTitle {
++  font-weight: 500;
++}
++
++.runReceiptFacts {
++  font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
++}
++
++.runReceiptWarn {
++  color: var(--dsw-alias-state-error-primary);
++}
++
++.runReceiptButton {
++  margin-left: auto;
++  padding: 2px 8px;
++  border: 1px solid var(--clinical-border, #dedede);
++  border-radius: 6px;
++  background: transparent;
++  color: inherit;
++  font-size: 12px;
++  cursor: pointer;
++}
++
++.runReceiptButton:hover {
++  background: var(--clinical-selected, #e8e8e8);
++}
++
++.elapsed {
++  font-variant-numeric: tabular-nums;
++  color: var(--clinical-muted, #626262);
++}
++
++.stageProgress {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px;
++  margin-top: 8px;
++  font-size: 12px;
++  color: var(--clinical-muted, #626262);
++}
++
++.stageStep {
++  white-space: nowrap;
++}
++
++.stageDone {
++  opacity: 0.6;
++}
++
++.stageActive {
++  color: var(--dsw-alias-brand-text, #262626);
++  font-weight: 500;
++}
++
++.diagnosis {
++  margin-top: 16px;
++  padding: 12px 14px;
++  border: 1px solid var(--clinical-border, #e5e5e5);
++  border-radius: 10px;
++}
++
++.diagnosisHead {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  font-size: 13px;
++  color: var(--clinical-muted, #626262);
++  margin-bottom: 8px;
++}
++
++.diagnosisHead button {
++  border: 0;
++  background: transparent;
++  color: var(--dsw-alias-brand-text, #262626);
++  font-size: 12px;
++  cursor: pointer;
++  text-decoration: underline;
++  text-underline-offset: 3px;
++}
++
++.diagnosisText {
++  margin: 0;
++  font-family: inherit;
++  font-size: 14px;
++  line-height: 1.9;
++  white-space: pre-wrap;
++  word-break: break-word;
++}
++
++.diagnosisFold {
++  margin-top: 10px;
++  font-size: 12px;
++  color: var(--clinical-muted, #626262);
++}
++
++.diagnosisFold summary {
++  cursor: pointer;
++}
++
++.diagnosisFold ul {
++  margin: 6px 0 0;
++  padding-left: 18px;
++}
+diff --git a/src/components/messages/AssistantMessage.tsx b/src/components/messages/AssistantMessage.tsx
+index 87c8c4d..04e4606 100644
+--- a/src/components/messages/AssistantMessage.tsx
++++ b/src/components/messages/AssistantMessage.tsx
+@@ -5,9 +5,12 @@ import { SHOUYI_ENABLED } from '../../services/shouyiMode.js'
+ import { IconRefreshOutline16, IconWarningOutline16 } from '../base/icons.js'
+ import { describeReply } from '../../services/chat/describe.js'
+ import { canContinueReply } from '../../services/chat/reply.js'
++import { useProgress, type RunProgress } from '../../services/chat/progress.js'
++import { buildDiagnosisText, competitionLines, provenanceLines } from './diagnosisText.js'
++import type { DiagnosisBlock } from '../../services/chat/types.js'
+ import { continueReply, regenerateReply, useChatStore } from '../../services/chat/store.js'
+ import { stopReadAloud } from '../../services/speech/readAloud.js'
+-import type { AssistantMessage as AssistantMessageType } from '../../services/chat/types.js'
++import type { AssistantMessage as AssistantMessageType, RunReceipt } from '../../services/chat/types.js'
+ import { openSettings } from '../settings/settingsDialogState.js'
+ import { IconButton } from '../base/IconButton.js'
+ import { Button } from '../base/Button.js'
+@@ -156,9 +159,14 @@ export const AssistantMessage = memo(function AssistantMessage({
+           sources={view.sources}
+         />
+       ) : null}
++      {message.receipt ? <RunReceiptBar receipt={message.receipt} /> : null}
+       {waiting && SHOUYI_ENABLED ? (
+-        <p role="status">正在分析病情，请稍候。完成后将显示结果。</p>
++        <p role="status">
++          正在分析病情（完整分析通常 3–5 分钟，可以切走）。<ElapsedSince start={message.createdAt} />
++        </p>
+       ) : null}
++      {waiting && SHOUYI_ENABLED ? <StageProgress sessionId={sessionId} /> : null}
++      {message.receipt?.diagnosis ? <DiagnosisPanel diagnosis={message.receipt.diagnosis} /> : null}
+       {waiting ? (
+         <div className={styles.waiting}>
+           {[0, 1, 2].map((index) => (
+@@ -328,3 +336,140 @@ function FollowupPlanEditor({ sessionId, answerId }: { sessionId: string; answer
+     </div>
+   )
+ }
++
++/** 工程回执：只写"跑了哪一版、花了多少"，不写任何医学判断；导出的是本轮原始事实。 */
++function RunReceiptBar({ receipt }: { receipt: RunReceipt }) {
++  const t = useTranslate()
++  const facts = [
++    receipt.runId ? `run ${receipt.runId.slice(0, 8)}` : null,
++    receipt.state,
++    receipt.elapsedSec != null ? `${Math.round(receipt.elapsedSec)}s` : null,
++    receipt.usage?.totalTokens != null ? `${receipt.usage.totalTokens} tokens` : null,
++    receipt.mainCalls != null ? t('runReceiptCalls', { count: receipt.mainCalls }) : null,
++    receipt.graphSha256 ? `graph ${receipt.graphSha256.slice(0, 8)}` : null,
++  ].filter((fact): fact is string => Boolean(fact))
++
++  const download = () => {
++    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' })
++    const url = URL.createObjectURL(blob)
++    const link = document.createElement('a')
++    link.href = url
++    link.download = `run_receipt_${receipt.runId ?? 'unknown'}.json`
++    link.click()
++    URL.revokeObjectURL(url)
++  }
++
++  return (
++    <div className={styles.runReceipt}>
++      <span className={styles.runReceiptTitle}>{t('runReceiptTitle')}</span>
++      <span className={styles.runReceiptFacts}>{facts.join(' · ')}</span>
++      {receipt.medicalAcceptance === false ? (
++        <span className={styles.runReceiptWarn}>{t('runReceiptUnaccepted')}</span>
++      ) : null}
++      <button type="button" className={styles.runReceiptButton} onClick={download}>
++        {t('runReceiptExport')}
++      </button>
++    </div>
++  )
++}
++
++/** 等待期间显示已用时：长任务唯一可靠的进度信号，避免"卡死"错觉。 */
++function ElapsedSince({ start }: { start: number }) {
++  const [now, setNow] = useState(() => Date.now())
++  useEffect(() => {
++    const timer = setInterval(() => setNow(Date.now()), 1000)
++    return () => clearInterval(timer)
++  }, [])
++  const seconds = Math.max(0, Math.floor((now - start) / 1000))
++  const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
++  return <span className={styles.elapsed}> 已用时 {text}</span>
++}
++
++const STAGE_LABELS = ['启动分析', '模型解析事实', '事实落盘', '检索与召回', '三元组竞争', '生成结论']
++
++/** 阶段进度：后端按落盘文件上报，不猜时间；没收到进度就不显示。 */
++function StageProgress({ sessionId }: { sessionId: string }) {
++  const progress: RunProgress | undefined = useProgress((state) => state.map[sessionId])
++  if (!progress || !progress.total) {
++    return null
++  }
++  return (
++    <div className={styles.stageProgress} role="list" aria-label="分析进度">
++      {STAGE_LABELS.slice(0, progress.total).map((label, index) => {
++        const step = index + 1
++        const state = step < progress.stage ? 'done' : step === progress.stage ? 'active' : 'idle'
++        return (
++          <span
++            key={label}
++            role="listitem"
++            className={clsx(
++              styles.stageStep,
++              state === 'done' && styles.stageDone,
++              state === 'active' && styles.stageActive
++            )}
++          >
++            {state === 'done' ? '✓' : state === 'active' ? '●' : '○'} {label}
++          </span>
++        )
++      })}
++    </div>
++  )
++}
++
++/** 诊断输出：整段可复制；来源与竞争折叠，不占正文。 */
++function DiagnosisPanel({ diagnosis }: { diagnosis: DiagnosisBlock }) {
++  const [copied, setCopied] = useState(false)
++  const text = buildDiagnosisText(diagnosis)
++  const provenance = provenanceLines(diagnosis)
++  const competition = competitionLines(diagnosis)
++  if (!text) {
++    return null
++  }
++  const copy = async () => {
++    const blocks = [text]
++    if (provenance.length) {
++      blocks.push('来源：\n' + provenance.join('\n'))
++    }
++    if (competition.length) {
++      blocks.push('竞争与证据：\n' + competition.join('\n'))
++    }
++    try {
++      await navigator.clipboard.writeText(blocks.join('\n\n'))
++      setCopied(true)
++      setTimeout(() => setCopied(false), 1500)
++    } catch {
++      setCopied(false)
++    }
++  }
++  return (
++    <section className={styles.diagnosis}>
++      <div className={styles.diagnosisHead}>
++        <span>诊断输出</span>
++        <button type="button" onClick={copy}>
++          {copied ? '已复制' : '复制整段'}
++        </button>
++      </div>
++      <pre className={styles.diagnosisText}>{text}</pre>
++      {provenance.length ? (
++        <details className={styles.diagnosisFold}>
++          <summary>来源（{provenance.length}）</summary>
++          <ul>
++            {provenance.map((line) => (
++              <li key={line}>{line}</li>
++            ))}
++          </ul>
++        </details>
++      ) : null}
++      {competition.length ? (
++        <details className={styles.diagnosisFold}>
++          <summary>竞争与证据</summary>
++          <ul>
++            {competition.map((line) => (
++              <li key={line}>{line}</li>
++            ))}
++          </ul>
++        </details>
++      ) : null}
++    </section>
++  )
++}
+diff --git a/src/components/messages/diagnosisText.ts b/src/components/messages/diagnosisText.ts
+new file mode 100644
+index 0000000..5c68124
+--- /dev/null
++++ b/src/components/messages/diagnosisText.ts
+@@ -0,0 +1,83 @@
++import type { DiagnosisBlock } from '../../services/chat/types.js'
++
++const HERBS_PER_LINE = 4
++
++type HerbMember = { name?: string; dose?: string | number | null; spec?: string | null }
++
++const memberText = (member: HerbMember): string => {
++  const name = (member.name || '').trim()
++  if (!name) {
++    return ''
++  }
++  const spec = (member.spec || '').trim()
++  const dose = member.dose === null || member.dose === undefined ? '' : String(member.dose).trim()
++  const head = spec && !name.includes(spec) ? `${name}（${spec}）` : name
++  return dose ? `${head} ${dose}` : head
++}
++
++/** 药味每行四味，便于整段复制后直接进处方或病历。 */
++export const formulaLines = (members?: HerbMember[] | null): string[] => {
++  const list = Array.isArray(members) ? members.map(memberText).filter(Boolean) : []
++  const lines: string[] = []
++  for (let index = 0; index < list.length; index += HERBS_PER_LINE) {
++    lines.push(list.slice(index, index + HERBS_PER_LINE).join('　'))
++  }
++  return lines
++}
++
++/** 一次生成"可整体复制"的诊断输出文本；缺项直接省略，不写占位符。 */
++export const buildDiagnosisText = (diagnosis?: DiagnosisBlock | null): string => {
++  if (!diagnosis) {
++    return ''
++  }
++  const p = diagnosis.prescription || {}
++  const lines: string[] = []
++  const push = (label: string, value?: string | null) => {
++    const text = (value || '').toString().trim()
++    if (text) {
++      lines.push(`${label}：${text}`)
++    }
++  }
++  push('西医病名', p.disease || diagnosis.western?.name)
++  push('中医病名/证型', p.syndrome || diagnosis.tcm?.pattern)
++  push('方名', p.formula)
++  const herbs = formulaLines(p.members)
++  if (herbs.length) {
++    lines.push('药味：')
++    lines.push(...herbs)
++  }
++  push('服法', p.administration)
++  push('建议剂数', p.course_doses === null || p.course_doses === undefined ? '' : String(p.course_doses))
++  return lines.join('\n')
++}
++
++export const provenanceLines = (diagnosis?: DiagnosisBlock | null): string[] => {
++  const inputs = diagnosis?.diagnosis_inputs || []
++  return inputs
++    .map((item) => {
++      const source = item.source || 'UNKNOWN'
++      const name = (item.name_raw || '').trim()
++      return name ? `${name}（来源：${source}）` : ''
++    })
++    .filter(Boolean)
++}
++
++export const competitionLines = (diagnosis?: DiagnosisBlock | null): string[] => {
++  const hypotheses = diagnosis?.hypotheses || []
++  const approved = new Set(
++    (diagnosis?.western?.candidates || []).concat(diagnosis?.tcm?.candidates || [])
++  )
++  const lines = hypotheses.map((item) => {
++    const name = (item.disease || '').trim()
++    if (!name) {
++      return ''
++    }
++    const support = (item.support_fact_ids || []).join('、') || '无'
++    const oppose = (item.oppose_fact_ids || []).join('、') || '无'
++    const pending = (item.pending_fact_ids || []).join('、') || '无'
++    const mark = approved.size && !approved.has(name) ? '（本输出未选用）' : ''
++    return `${name}${mark}｜支持 ${support}｜反对 ${oppose}｜待核 ${pending}`
++  })
++  const reason = (diagnosis?.competition_reason || '').trim()
++  return [...lines.filter(Boolean), reason ? `竞争说明：${reason}` : ''].filter(Boolean)
++}
+diff --git a/src/components/session/SessionView.tsx b/src/components/session/SessionView.tsx
+index ab83ba8..64609e1 100644
+--- a/src/components/session/SessionView.tsx
++++ b/src/components/session/SessionView.tsx
+@@ -3,6 +3,7 @@ import { useIsMobile } from '../../app/viewport.js'
+ import { useTranslate } from '../../i18n/index.js'
+ import type { Session } from '../../services/chat/types.js'
+ import { ChatInput } from '../chatInput/ChatInput.js'
++import { VisionCapture } from '../vision/VisionCapture.js'
+ import { MessageList } from '../messages/MessageList.js'
+ import { MobileHeader } from './MobileHeader.js'
+ import styles from './SessionView.module.css'
+@@ -37,6 +38,7 @@ export const SessionView = ({
+         footer={
+           <div className={styles.inputContainer}>
+             <ChatInput sessionId={session.id} />
++            <VisionCapture sessionId={session.id} />
+             <div className={styles.caveat}>{t('contentCaveat')}</div>
+           </div>
+         }
+diff --git a/src/components/session/Welcome.tsx b/src/components/session/Welcome.tsx
+index 45f4969..d2b7664 100644
+--- a/src/components/session/Welcome.tsx
++++ b/src/components/session/Welcome.tsx
+@@ -1,6 +1,7 @@
+ import { useIsMobile } from '../../app/viewport.js'
+ import { useTranslate } from '../../i18n/index.js'
+ import { ChatInput } from '../chatInput/ChatInput.js'
++import { VisionCapture } from '../vision/VisionCapture.js'
+ import { MobileHeader } from './MobileHeader.js'
+ import { SHOUYI_ENABLED } from '../../services/shouyiMode.js'
+ import styles from './Welcome.module.css'
+@@ -16,6 +17,7 @@ export const Welcome = () => {
+         <div className={styles.greeting}>{SHOUYI_ENABLED ? '医知快问' : t('welcomeMessageChat250808')}</div>
+         {SHOUYI_ENABLED && <p className="welcome-description">从完整问诊开始，让每一次判断都有依据</p>}
+         <ChatInput sessionId={null} />
++        <VisionCapture sessionId={null} />
+         {isMobile ? <div className={styles.caveat}>{t('contentCaveat')}</div> : null}
+       </div>
+     </div>
+diff --git a/src/components/vision/VisionCapture.module.css b/src/components/vision/VisionCapture.module.css
+new file mode 100644
+index 0000000..7fdf709
+--- /dev/null
++++ b/src/components/vision/VisionCapture.module.css
+@@ -0,0 +1,29 @@
++.wrap {
++  position: fixed;
++  left: 16px;
++  bottom: 16px;
++  z-index: 40;
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  font-size: 12px;
++  color: var(--clinical-muted, #626262);
++}
++
++.button {
++  padding: 4px 10px;
++  border: 1px solid var(--clinical-border, #dedede);
++  border-radius: 8px;
++  background: var(--clinical-surface, #f4f4f4);
++  color: inherit;
++  cursor: pointer;
++}
++
++.button:disabled {
++  opacity: 0.5;
++  cursor: default;
++}
++
++.note {
++  max-width: 260px;
++}
+diff --git a/src/components/vision/VisionCapture.tsx b/src/components/vision/VisionCapture.tsx
+new file mode 100644
+index 0000000..bf08cdb
+--- /dev/null
++++ b/src/components/vision/VisionCapture.tsx
+@@ -0,0 +1,175 @@
++import { useRef, useState } from 'react'
++import { getDraft, setDraftText } from '../../services/chat/drafts.js'
++import styles from './VisionCapture.module.css'
++
++type Mode = 'tongue' | 'report'
++
++const MAX_EDGE = 1600
++
++/** 把图片压到可上传尺寸；识别质量取决于像素，不取决于文件大小。 */
++const toDataUrl = (file: File): Promise<string> =>
++  new Promise((resolve, reject) => {
++    const reader = new FileReader()
++    reader.onerror = () => reject(new Error('read failed'))
++    reader.onload = () => {
++      const image = new Image()
++      image.onerror = () => reject(new Error('decode failed'))
++      image.onload = () => {
++        const scale = Math.min(1, MAX_EDGE / Math.max(image.width, image.height))
++        const canvas = document.createElement('canvas')
++        canvas.width = Math.round(image.width * scale)
++        canvas.height = Math.round(image.height * scale)
++        const ctx = canvas.getContext('2d')
++        if (!ctx) {
++          reject(new Error('canvas unavailable'))
++          return
++        }
++        ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
++        resolve(canvas.toDataURL('image/jpeg', 0.9))
++      }
++      image.src = String(reader.result)
++    }
++    reader.readAsDataURL(file)
++  })
++
++/** 把识别结果压成一句可直接并入主诉的话，而不是另起一段。 */
++const toClause = (mode: Mode, facts: unknown): string => {
++  if (!facts || typeof facts !== 'object') {
++    return '（图像未能结构化，需人工补充）'
++  }
++  const record = facts as Record<string, any>
++  if (mode === 'tongue') {
++    const tongue = (record.tongue ?? {}) as Record<string, string>
++    const disputed = Array.isArray(record.disputed_fields) ? record.disputed_fields : []
++    const labels: Record<string, string> = {
++      color: '舌色', body: '舌体', coating_color: '苔色', coating_texture: '苔质',
++      moisture: '润燥', cracks: '裂纹', teeth_marks: '齿痕', petechiae: '瘀点',
++    }
++    // 正常值白名单：落在正常集合里的描述不进决策文本，只用于展示。
++    const NORMAL: Record<string, string[]> = {
++      color: ['淡红'],
++      body: ['大小适中', '适中', '正常'],
++      coating_color: ['白'],
++      coating_texture: ['薄'],
++      moisture: ['润', '湿润'],
++      cracks: ['无', '未见', '不明显'],
++      teeth_marks: ['无', '未见', '不明显'],
++      petechiae: ['无', '未见'],
++      sublingual_veins: ['无', '正常'],
++    }
++    const isNormal = (key: string, value: string) =>
++      (NORMAL[key] ?? []).some((token) => value.includes(token))
++    const usable = (key: string, value?: string) =>
++      Boolean(value) && value !== 'unclear' && !value?.startsWith('分歧') && !disputed.includes(key)
++    const abnormal: string[] = []
++    const push = (key: string, text: string) => {
++      const value = tongue[key]
++      if (!usable(key, value)) return
++      if (isNormal(key, String(value))) return
++      abnormal.push(text)
++    }
++    push('color', `舌色${tongue.color}`)
++    push('body', `舌体${tongue.body}`)
++    push('coating_color', `苔色${tongue.coating_color}`)
++    push('coating_texture', `苔质${tongue.coating_texture}`)
++    push('moisture', String(tongue.moisture ?? ''))
++    // 模型有时回"有（正中可见纵裂纹）"，要拆成"有裂纹（正中可见纵裂纹）"
++    const detailOf = (value: string) => (value.match(/[（(](.+?)[）)]/) ?? [])[1]
++    const presence = (key: string, label: string) => {
++      const value = String(tongue[key] ?? '')
++      if (!usable(key, value) || isNormal(key, value)) return
++      if (!/有|可见|见/.test(value.replace('未见', ''))) return
++      const detail = detailOf(value)
++      abnormal.push(`有${label}${detail ? `（${detail}）` : ''}`)
++    }
++    presence('cracks', '裂纹')
++    presence('teeth_marks', '齿痕')
++    presence('petechiae', '瘀点')
++    push('sublingual_veins', `舌下络脉${tongue.sublingual_veins ?? ''}`)
++
++    const skipped = disputed.map((key: string) => labels[key] ?? key).filter(Boolean)
++    // 用分号分隔，避免和"有裂纹（…）"的括号语义撞车
++    const tail = skipped.length ? `；注：${skipped.join('、')}多次识别不一致，未采用` : ''
++    // "读不准"和"正常"是两件事，不能都兜底成"未见明显异常"
++    const bodyText = abnormal.length
++      ? abnormal.join('，')
++      : skipped.length
++        ? '识别不一致，未能形成可用描述'
++        : '未见明显异常'
++    return `【体征·望诊】${bodyText}${tail}`
++  }
++  const report = (record.report ?? {}) as Record<string, any>
++  const items = Array.isArray(report.items) ? report.items : []
++  const lines = items.map((item: any) => {
++    const unit = item.unit ? ` ${item.unit}` : ''
++    const flag = item.flag ? ` ${item.flag}` : ''
++    const ref = item.reference ? `（参考 ${item.reference}）` : ''
++    return `${item.name ?? ''} ${item.value ?? ''}${unit}${ref}${flag}`
++  })
++  return `【体征·检验】${lines.join('；') || '未能识别'}`
++}
++
++export const VisionCapture = ({ sessionId }: { sessionId: string | null }) => {
++  const [busy, setBusy] = useState<Mode | null>(null)
++  const [note, setNote] = useState<string | null>(null)
++  const picker = useRef<HTMLInputElement>(null)
++  const mode = useRef<Mode>('tongue')
++
++  const open = (next: Mode) => {
++    mode.current = next
++    picker.current?.click()
++  }
++
++  const onPick = async (event: React.ChangeEvent<HTMLInputElement>) => {
++    const file = event.target.files?.[0]
++    event.target.value = ''
++    if (!file) return
++    const current = mode.current
++    setBusy(current)
++    setNote(null)
++    try {
++      const image = await toDataUrl(file)
++      const response = await fetch('/vision', {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({ mode: current, image, runs: current === 'tongue' ? 3 : 1 }),
++      })
++      const payload = await response.json()
++      if (!response.ok || !payload?.ok) {
++        setNote(`识别失败：${payload?.error ?? response.status}`)
++        return
++      }
++      const facts = payload.facts ?? {}
++      const disputedCount = Array.isArray((facts as any).disputed_fields)
++        ? (facts as any).disputed_fields.length
++        : 0
++      // 分歧过多或图像质量差：与其写一句不可信的描述，不如让用户重拍
++      if (current === 'tongue' && (disputedCount >= 3 || (facts as any).image_quality === 'poor')) {
++        setNote(`识别不稳定（${disputedCount} 个维度不一致），建议在自然光下重拍`)
++        return
++      }
++      const clause = toClause(current, payload.facts ?? payload.raw_text)
++      const existing = getDraft(sessionId).text.trim()
++      // 体征作为一条独立事实追加，不拼进主诉句
++      setDraftText(sessionId, existing ? `${existing}\n${clause}` : clause)
++      setNote('已作为体征加入本次对话，可继续提问')
++    } catch (error) {
++      setNote(`识别失败：${error instanceof Error ? error.message : 'unknown'}`)
++    } finally {
++      setBusy(null)
++    }
++  }
++
++  return (
++    <div className={styles.wrap}>
++      <input ref={picker} type="file" accept="image/*" hidden onChange={onPick} />
++      <button type="button" className={styles.button} disabled={busy !== null} onClick={() => open('tongue')}>
++        {busy === 'tongue' ? '识别中…' : '拍舌象'}
++      </button>
++      <button type="button" className={styles.button} disabled={busy !== null} onClick={() => open('report')}>
++        {busy === 'report' ? '识别中…' : '拍报告单'}
++      </button>
++      {note ? <span className={styles.note}>{note}</span> : null}
++    </div>
++  )
++}
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index 0c32434..4f9692e 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -184,4 +184,12 @@ export const en = {
+   latestReminderLanguage: 'English',
+   settingsLocaleZhCN: 'Simplified Chinese',
+   settingsLocaleEnUS: 'English',
++  gateIncompleteTriple:
++    'Run incomplete: the competing D-Z-H triple is incomplete (at least 3 competing hypotheses are required). No formula or syndrome conclusion was produced. Add the missing discriminating facts and rerun.',
++  gateNotReady: 'The Shouyi research pipeline is not ready. Nothing was executed and no model was called.',
++  gateUnknown: 'Shouyi run did not complete ({detail}). No conclusion was produced.',
++  runReceiptTitle: 'Run receipt',
++  runReceiptExport: 'Export JSON',
++  runReceiptUnaccepted: 'Not medically accepted',
++  runReceiptCalls: '{count} model call(s)',
+ } satisfies Record<keyof typeof zh, string>
+diff --git a/src/i18n/zh.ts b/src/i18n/zh.ts
+index b5bfe0a..443ab3c 100644
+--- a/src/i18n/zh.ts
++++ b/src/i18n/zh.ts
+@@ -173,4 +173,12 @@ export const zh = {
+   latestReminderLanguage: '中文',
+   settingsLocaleZhCN: '简体中文',
+   settingsLocaleEnUS: 'English',
++  gateIncompleteTriple:
++    '本轮未完成：D-Z-H 三元组竞争不完整（至少需要 3 个可竞争的假设），系统未生成方剂，也未给出证型结论。请补齐鉴别所需的临床事实后重跑。',
++  gateNotReady: '守一研究管线未就绪，本次未执行，也未调用模型。',
++  gateUnknown: '守一运行未完成（{detail}），未生成结论。',
++  runReceiptTitle: '运行回执',
++  runReceiptExport: '导出 JSON',
++  runReceiptUnaccepted: '未经医学验收',
++  runReceiptCalls: '{count} 次调用',
+ } as const
+diff --git a/src/main.tsx b/src/main.tsx
+index feb1fd6..b5396b0 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
+ import { App } from './app/App.js'
+ import { setupTheme } from './app/theme.js'
+ import { SHOUYI_ENABLED } from './services/shouyiMode.js'
++import { fetchReadiness, type ReadinessState } from './services/api/readiness.js'
+ import { ensureKatex } from './services/markdown/katex.js'
+ import './app/theme.css'
+ import './app/global.css'
+@@ -13,13 +14,30 @@ if (SHOUYI_ENABLED) {
+   document.title = '医知快问 · 守一研究版'
+   const notice = document.createElement('div')
+   notice.setAttribute('role', 'status')
+-  notice.textContent =
++  const baseNotice =
+     window.location.port === '8099'
+       ? '研究候选：当前输入参与分析；结果待医学复核。'
+       : '合成接口实验：API=0，不调用真实Graph、Workflow或模型。'
++  notice.textContent = baseNotice
+   notice.style.cssText =
+     'position:fixed;top:0;left:0;right:0;z-index:9999;padding:8px 16px;background:var(--clinical-surface);color:var(--clinical-muted);border-bottom:1px solid var(--clinical-border);font-size:13px;text-align:center'
+   document.body.prepend(notice)
++
++  /** 就绪状态是"能不能跑"的事实：未就绪时提前说清原因，别让人撞 503 才明白。 */
++  const applyReadiness = (state: ReadinessState | null) => {
++    if (!state || state.ready) {
++      notice.textContent = baseNotice
++      notice.style.color = 'var(--clinical-muted)'
++      return
++    }
++    const detail = state.reasons.slice(0, 2).join('；') || state.status
++    notice.textContent = `⚠ 研究管线未就绪（${state.status}）：${detail} —— 此时发送会立即失败，不会调用模型`
++    notice.style.color = 'var(--dsw-alias-state-error-primary)'
++  }
++  void fetchReadiness().then(applyReadiness)
++  setInterval(() => {
++    void fetchReadiness().then(applyReadiness)
++  }, 30000)
+ }
+ 
+ createRoot(document.getElementById('root') as HTMLElement).render(<App />)
+diff --git a/src/services/api/readiness.ts b/src/services/api/readiness.ts
+new file mode 100644
+index 0000000..63d6368
+--- /dev/null
++++ b/src/services/api/readiness.ts
+@@ -0,0 +1,46 @@
++/**
++ * 读取守一桥接的就绪状态（/health）。
++ *
++ * 定位：这是"能不能跑"的前置事实，不是诊断结论。取不到就返回 null，
++ * 由调用方维持原有提示，绝不把网络失败伪装成"未就绪"或"已就绪"。
++ */
++export type ReadinessState = {
++  ready: boolean
++  status: string
++  reasons: string[]
++  checkedAt?: string
++}
++
++const READINESS_TIMEOUT_MS = 4000
++
++export const fetchReadiness = async (): Promise<ReadinessState | null> => {
++  const controller = new AbortController()
++  const timer = setTimeout(() => controller.abort(), READINESS_TIMEOUT_MS)
++  try {
++    const response = await fetch('/status', {
++      signal: controller.signal,
++      headers: { Accept: 'application/json' },
++    })
++    if (!response.ok) {
++      return null
++    }
++    const body: unknown = await response.json()
++    if (typeof body !== 'object' || body === null) {
++      return null
++    }
++    const record = body as Record<string, unknown>
++    const reasons = Array.isArray(record.reasons)
++      ? record.reasons.filter((reason): reason is string => typeof reason === 'string')
++      : []
++    return {
++      ready: record.ready === true,
++      status: typeof record.status === 'string' ? record.status : 'UNKNOWN',
++      reasons,
++      checkedAt: typeof record.checked_at === 'string' ? record.checked_at : undefined,
++    }
++  } catch {
++    return null
++  } finally {
++    clearTimeout(timer)
++  }
++}
+diff --git a/src/services/api/shouyi.ts b/src/services/api/shouyi.ts
+index 16909ff..916cf3a 100644
+--- a/src/services/api/shouyi.ts
++++ b/src/services/api/shouyi.ts
+@@ -1,4 +1,6 @@
+ import { ApiError, request } from './client.js'
++import type { TranslationMessage } from '../../i18n/index.js'
++import type { RunReceipt } from '../chat/types.js'
+ import type { MessageParam, MessageStreamEvent } from './types.js'
+ 
+ /**
+@@ -42,6 +44,40 @@ const lastUserText = (messages: MessageParam[]): string => {
+ /** 与官方会话 id 绑定；store 同时把 remoteId 放进现有 IndexedDB Session，刷新后仍可继承。 */
+ const conversationIds = new Map<string, string>()
+ 
++const numberOrUndefined = (value: unknown): number | undefined =>
++  typeof value === 'number' && Number.isFinite(value) ? value : undefined
++
++const stringOrUndefined = (value: unknown): string | undefined =>
++  typeof value === 'string' && value ? value : undefined
++
++/** 从 completed 的 result 里抽工程事实；缺字段一律留空，不用默认值伪装成事实。 */
++const buildReceipt = (result: JsonRecord, runId?: unknown): RunReceipt => {
++  const usage = isRecord(result.usage) ? result.usage : undefined
++  return {
++    runId: stringOrUndefined(runId) ?? stringOrUndefined(result.session_id),
++    conversationId: stringOrUndefined(result.conversation_id),
++    state: stringOrUndefined(result.state),
++    engineeringState: stringOrUndefined(result.engineering_state),
++    queryMode: stringOrUndefined(result.query_mode),
++    caseCode: stringOrUndefined(result.case_code),
++    mainCalls: numberOrUndefined(result.main_calls),
++    elapsedSec: numberOrUndefined(result.elapsed_s),
++    usage: usage
++      ? {
++          inputTokens: numberOrUndefined(usage.inputTokens),
++          outputTokens: numberOrUndefined(usage.outputTokens),
++          totalTokens: numberOrUndefined(usage.totalTokens),
++        }
++      : undefined,
++    runDir: stringOrUndefined(result.run_dir),
++    graphSha256: stringOrUndefined(result.graph_sha256),
++    workflowSha256: stringOrUndefined(result.workflow_sha256),
++    diagnosis: isRecord(result.diagnosis) ? (result.diagnosis as RunReceipt['diagnosis']) : undefined,
++    medicalAcceptance: typeof result.medical_acceptance === 'boolean' ? result.medical_acceptance : undefined,
++    collectedAt: new Date().toISOString(),
++  }
++}
++
+ export type ShouyiStreamOptions = {
+   sessionId: string
+   messages: MessageParam[]
+@@ -50,6 +86,10 @@ export type ShouyiStreamOptions = {
+   conversationId?: string
+   /** 收到 conversation 事件后回调，供 store 写入 Session.remoteId。 */
+   onConversationId?: (conversationId: string) => void
++  /** 收到 completed 后回调本轮工程回执（成功与失败都给）。 */
++  onRunReceipt?: (receipt: RunReceipt) => void
++  /** 运行阶段进度：后端按落盘文件上报，不猜时间。 */
++  onProgress?: (progress: { stage: number; total: number; label: string; elapsed: number }) => void
+ }
+ 
+ const remember = (options: ShouyiStreamOptions, conversationId: string) => {
+@@ -66,6 +106,20 @@ const parseLine = (line: string): JsonRecord | null => {
+   }
+ }
+ 
++/**
++ * 门禁错误对用户是可操作的"未完成"状态，不是系统故障；裸抛 Python 异常名用户看不懂。
++ * 只映射已知代码，其余保留原文并可回查。
++ */
++const GATE_MESSAGES: Record<string, TranslationMessage> = {
++  INCOMPLETE_COMPETING_TRIPLE: { key: 'gateIncompleteTriple' },
++  NOT_READY: { key: 'gateNotReady' },
++}
++
++const explainFailure = (raw: string): TranslationMessage => {
++  const code = Object.keys(GATE_MESSAGES).find((key) => raw.includes(key))
++  return code ? GATE_MESSAGES[code] : { key: 'gateUnknown', params: { detail: raw } }
++}
++
+ const readCompleted = (event: CompletedEvent): MessageStreamEvent[] => {
+   const result = event.result
+   if (result.state !== 'COMPLETED') {
+@@ -73,7 +127,7 @@ const readCompleted = (event: CompletedEvent): MessageStreamEvent[] => {
+       typeof result.error === 'string' && result.error
+         ? result.error
+         : `守一运行未完成（state=${String(result.state)}）`
+-    throw new ApiError('stream', detail)
++    throw new ApiError('stream', explainFailure(detail))
+   }
+   const answer = result.answer
+   if (typeof answer !== 'string' || answer === '') {
+@@ -160,9 +214,19 @@ export async function* streamShouyiMessage(
+       case 'completed': {
+         if (isRecord(event.result)) {
+           completed = { kind: 'completed', result: event.result }
++          options.onRunReceipt?.(buildReceipt(event.result, event.run_id))
+         }
+         return
+       }
++      case 'progress': {
++        options.onProgress?.({
++          stage: Number(event.stage) || 0,
++          total: Number(event.total) || 4,
++          label: typeof event.label === 'string' ? event.label : '',
++          elapsed: Number(event.elapsed_s) || 0,
++        })
++        return
++      }
+       default:
+         // model_route / agent_step / stage_a_* / synthetic_api0 等进度事件不伪装成 token。
+         return
+diff --git a/src/services/chat/progress.ts b/src/services/chat/progress.ts
+new file mode 100644
+index 0000000..eb7d5a1
+--- /dev/null
++++ b/src/services/chat/progress.ts
+@@ -0,0 +1,21 @@
++import { create } from 'zustand'
++
++export type RunProgress = { stage: number; total: number; label: string; elapsed: number }
++
++/** 运行阶段进度：后端按落盘文件报"走到第几步"，前端只负责显示，不猜时间。 */
++export const useProgress = create<{
++  map: Record<string, RunProgress>
++  set: (sessionId: string, value: RunProgress | null) => void
++}>((set) => ({
++  map: {},
++  set: (sessionId, value) =>
++    set((state) => {
++      const map = { ...state.map }
++      if (value) {
++        map[sessionId] = value
++      } else {
++        delete map[sessionId]
++      }
++      return { map }
++    }),
++}))
+diff --git a/src/services/chat/refinement.ts b/src/services/chat/refinement.ts
+new file mode 100644
+index 0000000..e589454
+--- /dev/null
++++ b/src/services/chat/refinement.ts
+@@ -0,0 +1,21 @@
++import { create } from 'zustand'
++
++export type RefinementOption = { id?: string; label?: string; response_options?: string[] }
++
++/** 本轮 run 自带 refinement_options：优先于通用补问，直接进对话流。 */
++export const useRefinement = create<{
++  map: Record<string, RefinementOption[]>
++  set: (sessionId: string, options: RefinementOption[] | null) => void
++}>((set) => ({
++  map: {},
++  set: (sessionId, options) =>
++    set((state) => {
++      const map = { ...state.map }
++      if (options && options.length) {
++        map[sessionId] = options
++      } else {
++        delete map[sessionId]
++      }
++      return { map }
++    }),
++}))
+diff --git a/src/services/chat/store.ts b/src/services/chat/store.ts
+index f0c3f30..6d8f7f8 100644
+--- a/src/services/chat/store.ts
++++ b/src/services/chat/store.ts
+@@ -5,6 +5,7 @@ import { ApiError, streamMessage } from '../api/client.js'
+ import { streamShouyiMessage } from '../api/shouyi.js'
+ import { SHOUYI_ENABLED } from '../shouyiMode.js'
+ import type { ChatModel, CreateMessageRequest } from '../api/types.js'
++import type { RunReceipt } from './types.js'
+ import { extractFileIds, getFileErrorCode, isRetryableApiError } from '../api/errors.js'
+ import {
+   cancelUpload,
+@@ -14,6 +15,8 @@ import {
+   useUploads,
+ } from '../attachments.js'
+ import { useSettings } from '../settings.js'
++import { useProgress } from './progress.js'
++import { useRefinement } from './refinement.js'
+ import { appendBranch, getVisibleMessages, normalizeSession, selectVersion } from './branches.js'
+ import * as db from './db.js'
+ import {
+@@ -986,13 +989,19 @@ const waitForRetry = (attempt: number, signal: AbortSignal) =>
+  * 补传失败时回复记为 upload 错误，可重试。
+  * 服务端判定 file_id 失效时重新补传后重发，退避重试且次数有上限，超过则按原始报错收尾。
+  */
++/** 长流看门狗：单飞服务被占、代理断流或服务端卡住时，避免界面永久停在"正在分析"且无法重发。 */
++const STREAM_WATCHDOG_MS = 8 * 60 * 1000
++
+ const streamReply = async (sessionId: string, initial: AssistantMessage, request: Request) => {
+   const controller = new AbortController()
++  // 触发后走 controller.signal.aborted 分支，按已停止收尾并释放 streaming，至少让用户可重试。
++  const watchdog = setTimeout(() => controller.abort(), STREAM_WATCHDOG_MS)
+   if (!getSession(sessionId)?.title) {
+     titleRequests.add(controller)
+   }
+   set((state) => ({ streaming: { ...state.streaming, [sessionId]: controller } }))
+   let reply = initial
++  let receipt: RunReceipt | undefined
+   let frame = 0
+   const flush = () => {
+     cancelAnimationFrame(frame)
+@@ -1042,6 +1051,13 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
+                 )
+                 persist(sessionId)
+               },
++              onRunReceipt: (next) => {
++                receipt = next
++                useRefinement.getState().set(sessionId, next.diagnosis?.refinement_options ?? null)
++              },
++              onProgress: (next) => {
++                useProgress.getState().set(sessionId, next)
++              },
+             })
+           : streamMessage(
+               useSettings.getState().apiKey ?? '',
+@@ -1127,9 +1143,14 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
+       }
+     }
+   } finally {
++    clearTimeout(watchdog)
++    useProgress.getState().set(sessionId, null)
+     titleRequests.delete(controller)
+     streamFlushes.delete(sessionId)
+     cancelAnimationFrame(frame)
++    if (receipt) {
++      reply = { ...reply, receipt }
++    }
+     updateReply(sessionId, reply)
+     set((state) => ({
+       streaming: Object.fromEntries(
+diff --git a/src/services/chat/types.ts b/src/services/chat/types.ts
+index 0c7fcaf..7a68651 100644
+--- a/src/services/chat/types.ts
++++ b/src/services/chat/types.ts
+@@ -73,6 +73,50 @@ export type ReplyBlock = ThinkingPart | TextPart | ServerToolBlock
+  */
+ export type ReplyStatus = 'pending' | 'streaming' | 'done' | 'stopped' | 'error'
+ 
++/**
++ * 一次守一运行的工程回执：只记录"跑了什么、用的哪版、花了多少"，不表达医学结论。
++ * 用于界面展示与导出，便于事后核对；medical_acceptance 恒为 false 时也必须如实展示。
++ */
++export type RunReceipt = {
++  runId?: string
++  conversationId?: string
++  state?: string
++  engineeringState?: string
++  queryMode?: string
++  caseCode?: string
++  mainCalls?: number
++  elapsedSec?: number
++  usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number }
++  runDir?: string
++  graphSha256?: string
++  workflowSha256?: string
++  medicalAcceptance?: boolean
++  /** 诊断输出结构：病名/证型/处方/来源/竞争（可折叠） */
++  diagnosis?: DiagnosisBlock
++  collectedAt: string
++}
++
++export type DiagnosisFactRef = { id: string; text?: string; role: 'support' | 'oppose' | 'pending' }
++
++export type DiagnosisBlock = {
++  western?: { name?: string; status?: string; candidates?: string[] } | null
++  tcm?: { pattern?: string; status?: string; candidates?: string[]; reason?: string } | null
++  prescription?: {
++    disease?: string | null
++    syndrome?: string | null
++    formula?: string | null
++    members?: Array<{ name?: string; dose?: string | number | null; spec?: string | null }> | null
++    administration?: string | null
++    course_doses?: string | number | null
++    course_reason?: string | null
++  } | null
++  diagnosis_inputs?: Array<{ name_raw?: string; source?: string; fact_ids?: string[] }>
++  hypotheses?: Array<{ disease?: string; state?: string; support_fact_ids?: string[]; oppose_fact_ids?: string[]; pending_fact_ids?: string[] }>
++  refinement_options?: Array<{ id?: string; label?: string; response_options?: string[] }>
++  alternatives?: unknown[]
++  competition_reason?: string | null
++}
++
+ export type AssistantMessage = MessageBranch & {
+   id: string
+   role: 'assistant'
+@@ -88,6 +132,8 @@ export type AssistantMessage = MessageBranch & {
+   /** 是否允许作为续写前缀；仍需满足回复状态与内容限制。 */
+   prefix: boolean
+   status: ReplyStatus
++  /** 守一运行回执；非守一模式或未收到 completed 时缺省 */
++  receipt?: RunReceipt
+   /** 可识别的内容块按接收顺序排列；续写产生的块追加在已有块之后 */
+   blocks: ReplyBlock[]
+   stopReason?: StopReason

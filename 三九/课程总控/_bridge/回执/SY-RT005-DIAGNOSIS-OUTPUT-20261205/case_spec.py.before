@@ -1,0 +1,115 @@
+"""Prospective inputs. The original comparator is kept in a separate file."""
+from contextlib import closing, contextmanager
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+RECORDS = ROOT.parent
+ASSETS = RECORDS / "SY-R4-UC2-DISEASE-ADDRESS-01"
+sys.path.insert(0, str(RECORDS / "SY-R4-WQ2-SIMPLE-01"))
+import run_simple as r4
+import stage_a
+import runtime
+
+SOURCE_URL = "https://www.jxszyy.com/channel/397/26570.html"
+RESEARCH_GRAPH_OVERRIDE = None
+
+IDENTITY = "江西省中医院公开工作室医案《眩晕案例一》"
+VISITS = {
+    "V1": {
+        "query": "男性，近60岁。反复头晕约10年，本次加重约半月。既往外院住院记录高血压及脑血管供血不足。"
+                 "出院时血压140/80 mmHg，仍然头晕，使用既往降压药。平素畏寒，乏力，睡眠欠佳，易烦躁。"
+                 "能正常进食。夜间便溏每日约3次，排便前肠鸣，无腹痛，排尿正常。既往记录血脂及血糖无异常、无颈椎病。"
+                 "舌淡而润，舌缘有齿痕，舌中略有浮黄苔，脉沉滑。",
+        "independent_anchors": ("头晕", "高血压", "便溏", "畏寒", "睡眠欠佳"),
+    },
+    "V2": {
+        "query": "复诊。头晕较前显著减轻，睡眠改善，夜间便溏降至1次，肠鸣消失。左肩周胀痛明显。"
+                 "舌淡润、边有齿痕，舌中略有浮黄苔，脉沉滑。本诊未提供血压复测值或其他客观评估。",
+        "independent_anchors": ("头晕", "睡眠改善", "便溏", "肠鸣消失", "肩周胀痛"),
+    },
+}
+
+
+def input_route(anchors):
+    # For this red-team runner the frozen independent anchors are audited before sending the prompt.
+    # Repeated surface mentions never create new units. No additional inference.
+    count = len({x.strip() for x in anchors if x.strip()})
+    return {0: "EMPTY", 1: "ONE_ANCHOR", 2: "TWO_ANCHORS"}.get(count, "FULL_CLINICAL")
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+ARM_STAGE_A_ENTRY_ADDENDUM = (
+    "【R9入口强化】Stage A须一次完整提取全部患者原文事实（含部位、程度、时相、诱因、明确阴性、舌脉、客观检查及实际用药与反馈），"
+    "逐项写入clinical_facts并赋予稳定ID；严格区分已观察原文事实、病理假说与未证实的预期症状，不得将推测或文献条件冒充患者事实。"
+    "竞争D–Z–H须覆盖主病、共病、兼证及治疗靶点，通过goal_ids挂接唯一treatment_goals账本；后续阶段直接引用首次事实ID，不默认再切分或改写原始症状。"
+)
+
+@contextmanager
+def worker(visit, context, output):
+    original = runtime.ROOT
+    runtime.ROOT = ASSETS
+    try:
+        exclude_ids = list(visit.get("exclude_case_ids") or [])
+        with closing(r4.Worker(visit["query"],context,r4.Journal(output/"host.jsonl"),
+                               project=False,exclude_case_ids=exclude_ids,graph_override=RESEARCH_GRAPH_OVERRIDE)) as host:
+            yield host
+    finally:
+        runtime.ROOT = original
+
+
+
+@contextmanager
+def research_graph(binding):
+    """Explicit per-run isolated generation selection. Never changes config or CURRENT."""
+    global RESEARCH_GRAPH_OVERRIDE
+    if binding.get("scope")!="ISOLATED_RESEARCH_NOT_CURRENT":raise ValueError("GRAPH_OVERRIDE_SCOPE_REQUIRED")
+    prior=RESEARCH_GRAPH_OVERRIDE;RESEARCH_GRAPH_OVERRIDE=dict(binding)
+    try:yield
+    finally:RESEARCH_GRAPH_OVERRIDE=prior
+
+def planning(visit_key, context, output, model, *, compact=False, arm='A'):
+    visit = VISITS[visit_key]
+    directive=(
+      "完整复杂病例通常提出3至5组有实质竞争意义的D–Z–H，必要时附E/C。少于3组须给fewer_hypotheses_reason；短知识查询不强凑。"
+      "disease 使用词典可识别的中英文单一病名，分期另写。既往诊断不是当诊确诊。"
+      "兼顾近期症状、长期疾病及整体病机；保留原文时间线、已知事实与推断的区别。每条假说将必须检索的精确方名写入 formula_terms，并在formula_hypotheses列出name与完整ingredients药味假说，后由Graph核对来源版本；不确定的候选仍可保留并写原因。"
+      "症状、鉴别证据按文本溯源，既往药物只作为历史。在线补检至多两条，查询只含通用医学概念。"
+      "先列western_differentials：disease、supporting_facts、counter_or_unknown、decision_changing_tests、priority、state。危险鉴别不强行配方、不占用3至5组方证预算。"
+      "近期与长期表现分别寻找西医病因，异常体征的非特异性、病因、分型及最能改变处置的检查独立说明。"
+      "肤色与重要体征保留原文、不直接翻译为病机或确诊；拟开药与实际服用分开，原文药名和待确认标准名分列。"
+      "病例事实另列clinical_facts数组：id、原文逐字text、明确时点/状态和origin，span可省略但重复原文须定位。目标只列唯一treatment_goals数组：id、goal、state(ACTIVE/RESOLVED/UNKNOWN)、origin、fact_ids及该分支检索词；由你明确目标是否活动/已消退/未知，缺明确状态写UNKNOWN。hypotheses以goal_ids引用；clinical_targets由程序按相同ID兼容投影，不另编第二账本。症状消退不继续作为主动加药目标。只输出JSON。"
+      "反复低血糖等原文明确的安全线索、异常检验、当前实际用药及相互矛盾资料，应完整保留为事实并由你判断是否形成安全目标；不要把发作次数当检验数值，不因既往诊断而忽略仍在持续的用药或症状。资料未提供的不补造。"
+      "整个响应只能有一个根JSON对象；clinical_facts、treatment_goals、modern_medical_analysis、western_differentials、hypotheses、external_queries及其它字段都写在同一对最外层花括号内。不要在分析字段后提前关闭根对象，不输出对象外成员、第二个对象、Markdown或附加说明；不能为满足格式省略事实、鉴别或竞争假说。"
+    )
+    if arm in ("B", "C"):
+        directive += "\n" + ARM_STAGE_A_ENTRY_ADDENDUM
+    full_clinical=input_route(visit["independent_anchors"])=="FULL_CLINICAL"
+    if full_clinical:
+        import json
+        directive+="\n输出结构契约（只约束格式，不预填医学判断）："+json.dumps(stage_a.AB_PLAN_SCHEMA,ensure_ascii=False,separators=(",",":"))
+    with worker(visit, context, output) as host:
+        request=[*host.opened["plan_request"]["messages"],{"role":"user","content":directive}]
+        if compact:
+            # Same observed facts and historical treatment. Keep the actual clinical Workflow untouched.
+            payload={"current_input":visit["query"],"prior_context":context,
+                     "required":{"clinical_facts":[{"id":"S1","text":"literal original input","origin":"current_input"}],"treatment_goals":[{"id":"G1","goal":"model proposed target","state":"ACTIVE|RESOLVED|UNKNOWN","origin":"model_semantic_plan","fact_ids":[]}],"hypotheses":[{"disease":"single optional name","state":"reported|provisional|differential|prior_history",
+                     "pattern_terms":[],"formula_terms":[],"formula_hypotheses":[{"name":"candidate formula","ingredients":["literal herb name"]}],"goal_ids":[],"symptom_terms":[],"evidence":[]}],"external_queries":[]}}
+            request=[{"role":"system","content":"你是守一检索规划器，只构造参考方所需的检索锚点。"
+                      "区分当诊已观察与历史，阶段不写进病名。复杂病例通常3至5组完整D–Z–H，少于3组说明医学理由；formula_hypotheses给name和完整ingredients。兼顾近期、长期及整体病机，不写长推理。"
+                      "先保留西医病因鉴别western_differentials及支持、反证/未知、关键检查，危险鉴别不强行配方。拟开药不等于实际服用，原文药名与待核映射分列，随访不反写初诊。仅在补查能改变排序时给通用医学问题。使用 JSON。"},
+                     {"role":"user","content":r4.canonical(r4.model_safe(payload))}]
+        r4.save(output/"stage_a_messages.json",request)
+        raw=model.generate(request,response_format={"type":"json_object"}).content
+        (output/"native_plan.txt").write_text(raw,encoding="utf-8")
+        plan=r4.parse_object(raw)
+        # Check required raw fields before review/projection; never fill or discard fields to admit JSON.
+        stage_a.validate(plan,full_clinical=input_route(visit["independent_anchors"])=="FULL_CLINICAL",require_ab_contract=input_route(visit["independent_anchors"])=="FULL_CLINICAL")
+        plan=r4.native_facts().review_semantic_plan(visit["query"],plan)
+        stage_a.validate(plan, full_clinical=input_route(visit["independent_anchors"])=="FULL_CLINICAL")
+        r4.save(output/"plan.json",plan)
+        return plan
