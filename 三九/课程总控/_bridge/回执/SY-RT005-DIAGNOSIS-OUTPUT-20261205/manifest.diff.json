@@ -1,0 +1,54 @@
+{
+ "clinical_request_sent": {
+  "before": "None",
+  "after": "False"
+ },
+ "fixture_path": {
+  "before": "None",
+  "after": "/Users/fangxuan/Download"
+ },
+ "fixture_sha256": {
+  "before": "None",
+  "after": "af6fb6f38a7977658e24714c"
+ },
+ "generated_at": {
+  "before": "None",
+  "after": "2026-12-05T11:28:33+08:0"
+ },
+ "graph_path": {
+  "before": "None",
+  "after": "/Users/fangxuan/Download"
+ },
+ "index_path": {
+  "before": "None",
+  "after": "/Users/fangxuan/Download"
+ },
+ "index_sha256": {
+  "before": "None",
+  "after": "0dd4e2e6df33744820eda8c4"
+ },
+ "loaded_modules": {
+  "before": "None",
+  "after": "{'case_spec': {'module':"
+ },
+ "model_calls": {
+  "before": "None",
+  "after": "0"
+ },
+ "r9_repo": {
+  "before": "None",
+  "after": "/Users/fangxuan/Download"
+ },
+ "status": {
+  "before": "READY_FOR_REAL",
+  "after": "READY"
+ },
+ "workflow_path": {
+  "before": "None",
+  "after": "/Users/fangxuan/Download"
+ },
+ "workflow_sha256": {
+  "before": "None",
+  "after": "fa03fb8a5c5ae20a29acc390"
+ }
+}

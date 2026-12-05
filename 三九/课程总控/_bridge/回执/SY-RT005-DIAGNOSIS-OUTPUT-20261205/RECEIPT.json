@@ -1,6 +1,6 @@
 {
  "workorder": "SY-RT005-DIAGNOSIS-OUTPUT-20261205",
- "round": 2,
+ "round": 3,
  "generated_at": "2026-12-05T11:40:00+08:00",
  "first_round_rejected": {
   "reason_1": "契约只写进 stage_a.main，真实路径 process_case.execute→case_spec.planning 未调用（死代码）",
@@ -25,14 +25,16 @@
    "before": "f9eb1e440801dab43c7dc6360e6022d37e032896",
    "round1": "2253595be33cf76abad9908058f0e158ed84381b",
    "round2": "00596933e538afd544d5b93eb0c87b5699ebb6e7",
-   "pushed": false
+   "pushed": false,
+   "round3": "4f07e4021513c29db5496f10a20966343c3a43bc"
   },
   "ui": {
    "path": "/Users/fangxuan/Downloads/SY-UI-DEEPSEEK-REUSE-01/candidate-ui",
    "branch": "codex/ui-deepseek-reuse-01",
    "before": "a9f5f6a1364b48cb66cd36717095dac05822700e",
    "round2": "fb3197c4e2aa0358c83f2b0ec88b1900adc2740b",
-   "pushed": false
+   "pushed": false,
+   "round3": "c6e022ae312787a42890966171898c51781cf731"
   }
  },
  "loaded_paths": {
@@ -54,34 +56,31 @@
  },
  "tests": [
   {
-   "cmd": "venv python test_diagnosis_contract.py",
+   "cmd": "test_diagnosis_contract.py",
    "exit": 0,
-   "total": 13,
-   "failed": 0,
-   "log": "test_contract.rework.log"
+   "total": 17,
+   "failed": 0
   },
   {
-   "cmd": "pytest tests/test_r9_convergence_and_fixes.py tests/test_resp55.py tests/test_choice_json_punctuation.py",
+   "cmd": "pytest tests/{r9,resp55,choice_json}",
    "exit": 0,
    "passed": 62,
-   "subtests": 10,
-   "log": "pytest.rework.log"
+   "subtests": 10
   },
   {
-   "cmd": "node test_diagnosis_text.mjs",
+   "cmd": "node test_diagnosis_pipeline.mjs",
    "exit": 0,
-   "total": 6,
-   "failed": 0,
-   "log": "test_diagnosis_text.log"
+   "total": 18,
+   "failed": 0
   },
   {
-   "cmd": "tsc -p tsconfig.json --noEmit",
+   "cmd": "tsc --noEmit",
    "exit": 0
   },
   {
-   "cmd": "API0 真实 worker 装配 (9136/9137)",
+   "cmd": "API0 selected_options transport (9141)",
    "exit": 0,
-   "result": "COMPLETED"
+   "result": "COMPLETED, value 0 preserved"
   }
  ],
  "regression_found_and_fixed": "复用 pytest 发现我把说明文字拼进 payload 导致 JSONDecodeError（2 条失败），改为 payload 内字段后 62 passed",
@@ -93,7 +92,15 @@
   "my_wrong_branch": "https://github.com/alphafengpaihuai/Desktop.git codex/sy-r4-resp55 = 61b30427b614519c2dba94cddb28981f8068ecc5（课程库，非授权备份，保留为证据，未删除未改写）",
   "note": "本轮未再向任何 codex/* 分支推送；仅推回执分支"
  },
- "readiness": "既有 readiness 报 API0_RECEIPT_MODULE_SHA_MISMATCH:stage_a 与 CODE_SHA_MISMATCH（因本轮改动），未刷新基线、未放宽 SHA",
+ "readiness": {
+  "preflight_ok": true,
+  "generated_manifest": "UI_READY_SNAPSHOT.generated-20261205.json",
+  "old_manifest": "UI_READY_SNAPSHOT.before-20261205-rework.json",
+  "diff": "manifest.diff.json",
+  "service_status": "NOT_READY",
+  "checks_relaxed": false,
+  "blocking": "registered receipt 对应 graph 72e4 与 host_loading_receipt；生产图 b432adfe；run_preflight 不产出该 code_sha256 账本，需有权方重签"
+ },
  "model_calls_this_round": 0,
  "remaining_gaps": [
   "真实临床模型实测仍未进行（按裁决由 Codex 安排）",
