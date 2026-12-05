@@ -1,0 +1,45 @@
+{
+ "receipt": "GRAPH_GAP_RECEIPT",
+ "issue_id": "SY-ISSUE-20261205-04",
+ "generated_at": "2026-12-05T11:00:16+08:00",
+ "graph": {
+  "path": "/Users/fangxuan/Downloads/SY-AGENT-OSS-01_20261128/records/SY-RH02-PRECOMPUTE-V12/zhuye_source_generation_20261204/candidate.sqlite",
+  "bytes": 53940224,
+  "sha256": "b432adfe928051af6f65820099cc350827d7674c0f76b7f332883b2267ed2994"
+ },
+ "finding": "方剂组成中存在大量未标炮制品的裸药名，临床不可直接落地",
+ "counts": {
+  "芍药": {
+   "bare": 49,
+   "specified": 3
+  },
+  "半夏": {
+   "bare": 108,
+   "specified": 307
+  },
+  "大黄": {
+   "bare": 101,
+   "specified": 88
+  },
+  "甘草": {
+   "bare": 507,
+   "specified": 1216
+  },
+  "地黄": {
+   "bare": 10,
+   "specified": 964
+  },
+  "牡蛎": {
+   "bare": 31,
+   "specified": 50
+  },
+  "石膏": {
+   "bare": 46,
+   "specified": 130
+  },
+  "total_paths": 3081
+ },
+ "conclusion": "需要按药材补炮制规格（白芍/赤芍、生/酒/熟大黄、生/炙甘草、生/熟地黄、生/煅牡蛎、生/煅石膏、清/姜/法半夏及猪胆汁制），裸名不得直接输出。",
+ "boundary": "只统计裸名与带规格名的路径数；炮制品与证型的对应关系未审。",
+ "deidentified": true
+}
