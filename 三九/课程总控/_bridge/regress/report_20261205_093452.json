@@ -1,0 +1,64 @@
+{
+ "report": "REGRESSION",
+ "at": "2026-12-05T09:34:52+08:00",
+ "total": 8,
+ "failed": 0,
+ "rows": [
+  {
+   "id": "L01",
+   "input": "梅尼埃病怎么治",
+   "elapsed": 0.1,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L02",
+   "input": "支气管哮喘怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L03",
+   "input": "咳嗽怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L04",
+   "input": "胃炎怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L05",
+   "input": "食管癌怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L06",
+   "input": "小儿便秘怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L07",
+   "input": "一个绝对不存在的病名怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  },
+  {
+   "id": "L08",
+   "input": "失眠怎么治",
+   "elapsed": 0.0,
+   "ok": true,
+   "fails": []
+  }
+ ]
+}

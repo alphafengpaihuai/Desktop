@@ -1,0 +1,1 @@
+{"id":"F01","input":"患者女，46岁，舌痛反复3个月，进食辛辣加重；望诊（舌象）：有裂纹","assert":{"no_enum":true,"contains":["【边界】"],"state_in":["COMPLETED","PARTIAL_REVIEW"],"max_elapsed":600}}

@@ -1,0 +1,8 @@
+{"id":"L01","input":"梅尼埃病怎么治","assert":{"mode":"lookup","contains":["梅尼埃病","检索结果","【边界】"],"no_enum":true}}
+{"id":"L02","input":"支气管哮喘怎么治","assert":{"mode":"lookup","contains":["支气管哮喘","·"],"no_enum":true}}
+{"id":"L03","input":"咳嗽怎么治","assert":{"mode":"lookup","contains":["检索结果"],"no_enum":true}}
+{"id":"L04","input":"胃炎怎么治","assert":{"mode":"lookup","contains":["胃炎"],"no_enum":true}}
+{"id":"L05","input":"食管癌怎么治","assert":{"mode":"lookup","contains":["食管癌"],"no_enum":true}}
+{"id":"L06","input":"小儿便秘怎么治","assert":{"mode":"lookup","contains":["便秘"],"no_enum":true}}
+{"id":"L07","input":"一个绝对不存在的病名怎么治","assert":{"mode":"lookup","contains":["未匹配到病种"],"no_enum":true}}
+{"id":"L08","input":"失眠怎么治","assert":{"mode":"lookup","contains":["检索结果"],"no_enum":true}}
